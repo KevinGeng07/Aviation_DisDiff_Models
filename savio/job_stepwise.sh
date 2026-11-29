@@ -70,6 +70,7 @@ CD_TARGET_DECAY=${CD_TARGET_DECAY:-0.95}
 CD_LOSS=${CD_LOSS:-l2}
 CD_EVAL_STEPS=${CD_EVAL_STEPS:-1}
 OUTPUT_DIR=${OUTPUT_DIR:-$REPO/finished_ckpt/5_stepwise_distillation/$RUN_NAME/model}
+BASE_CONFIG=${BASE_CONFIG:-}         # architecture JSON for a BASE with no student_config.json beside it (e.g. dit_cfm_7M)
 
 echo "Run: $RUN_NAME | method: $METHOD | base: $BASE | lr=$LR (floor ×$MIN_LR_FRAC) | batch=$BATCH_SIZE | seed=$SEED | split_seed=$SPLIT_SEED"
 echo "Loss weighting: turn_weight=$TURN_WEIGHT ($TURN_MODE, threshold ${TURN_THRESHOLD}°) | z_weight=$Z_WEIGHT"
@@ -104,6 +105,7 @@ $PYTHON -u training/train_stepwise.py \
     --nc_path $NC_PATH \
     --method $METHOD \
     --base $BASE \
+    ${BASE_CONFIG:+--base_config "$BASE_CONFIG"} \
     --output_dir "$OUTPUT_DIR" \
     --lr $LR \
     --min_lr_frac $MIN_LR_FRAC \

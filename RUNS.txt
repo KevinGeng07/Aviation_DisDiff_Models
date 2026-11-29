@@ -1,3 +1,18 @@
+GRU 1L RUN:
+
+To match the DiT's α = 0.5 (recommended), retrain first:
+bash savio/submit_distill_run.sh --name gru3_1L_256_a0.5 --student configs/students/gru3_1L_256.json --alpha 0.5
+--save_dir finished_ckpt/3_gru/gru3_1L_256_a0.5
+Once that finishes (there will be a best.pt in finished_ckpt/3_gru/gru3_1L_256_a0.5/model/), run:
+sbatch --job-name=progressive_gru3_1L_256_a0.5_s8e40 --time=24:00:00
+--export=ALL,METHOD=progressive,BASE=finished_ckpt/3_gru/gru3_1L_256_a0.5,RUN_NAME=progressive_gru3_1L_256_a0.5_s
+8e40,START_STEPS=8,EPOCHS_PER_ROUND=40,MIN_LR_FRAC=0.5 savio/job_stepwise.sh
+
+
+
+
+
+
 1. On your Mac, compress the teacher checkpoints and push everything. Compressing lets the teachers go through git:
 cd ~/Aviation_DisDiff_Models
 python finished_ckpt/compress_ckpts.py 1_teacher
