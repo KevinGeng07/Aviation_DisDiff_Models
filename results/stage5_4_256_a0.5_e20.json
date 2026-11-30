@@ -1,0 +1,71 @@
+{
+  "settings": {
+    "ckpt": "best.pt",
+    "n_samples": 20,
+    "n_steps": [
+      20
+    ],
+    "n_runs": 1000,
+    "max_batches": null,
+    "nc_path": "/global/scratch/users/kevingeng/aviation-bayen/data/trajectories_adsblol_seq86_stage2.nc"
+  },
+  "device": "NVIDIA GeForce RTX 2080 Ti",
+  "n_windows": 63016,
+  "results": {
+    "progressive_4_256_a0.5_e20_1step": {
+      "steps": 1.0,
+      "minADE": 479.2226994093018,
+      "minFDE": 648.5462823615728,
+      "avgADE": 1153.3394996533618,
+      "avgFDE": 2582.419184587049,
+      "params": 5016838.0,
+      "lat_mean_ms": 4.0568085657432675,
+      "lat_median_ms": 4.037451930344105,
+      "lat_p95_ms": 4.095645621418953
+    },
+    "progressive_4_256_a0.5_e20_2step": {
+      "steps": 2.0,
+      "minADE": 375.14882320623434,
+      "minFDE": 601.1092780194217,
+      "avgADE": 1076.3333260600482,
+      "avgFDE": 2523.9358002208764,
+      "params": 5016838.0,
+      "lat_mean_ms": 9.776096057146788,
+      "lat_median_ms": 9.738374035805464,
+      "lat_p95_ms": 9.889510180801153
+    },
+    "progressive_4_256_a0.5_e20_4step": {
+      "steps": 4.0,
+      "minADE": 331.57687799837043,
+      "minFDE": 583.6176547827387,
+      "avgADE": 1041.0538812501488,
+      "avgFDE": 2481.8705813553306,
+      "params": 5016838.0,
+      "lat_mean_ms": 15.257691122591496,
+      "lat_median_ms": 15.224785078316927,
+      "lat_p95_ms": 15.368914231657982
+    },
+    "progressive_4_256_a0.5_e20_8step": {
+      "steps": 8.0,
+      "minADE": 314.38449193148864,
+      "minFDE": 574.10941516837,
+      "avgADE": 1026.031351040807,
+      "avgFDE": 2463.121671542247,
+      "params": 5016838.0,
+      "lat_mean_ms": 30.005453472025692,
+      "lat_median_ms": 29.97145871631801,
+      "lat_p95_ms": 30.215503252111375
+    },
+    "progressive_4_256_a0.5_e20_16step": {
+      "steps": 16.0,
+      "minADE": 306.4240461685822,
+      "minFDE": 568.1506795676148,
+      "avgADE": 1018.9694008143765,
+      "avgFDE": 2455.906670032214,
+      "params": 5016838.0,
+      "lat_mean_ms": 59.034037503413856,
+      "lat_median_ms": 58.999530505388975,
+      "lat_p95_ms": 59.48076087515801
+    }
+  }
+}
