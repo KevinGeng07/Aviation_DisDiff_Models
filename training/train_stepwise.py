@@ -690,7 +690,7 @@ if __name__ == "__main__":
                              "(consistency: only the teacher's reference minFDE uses it)")
     parser.add_argument("--min_steps", type=int, default=1,
                         help="Stop once the student reaches this many steps")
-    parser.add_argument("--epochs_per_round", type=int, default=10)
+    parser.add_argument("--epochs_per_round", type=int, default=20)
     parser.add_argument("--batch_size", type=int, default=256)
     parser.add_argument("--lr", type=float, default=5e-5,
                         help="Peak LR of every round (after warmup)")
