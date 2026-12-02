@@ -1,0 +1,477 @@
+Python: /global/home/users/kevingeng/.conda/envs/adsb/bin/python
+torch 2.14.1+cu130 | netCDF4 1.7.4
+CUDA available: True
+Device: NVIDIA GeForce RTX 2080 Ti
+Run: progressive_gru3_1L_256_a0.5 | method: progressive | base: finished_ckpt/3_gru/gru3_1L_256_a0.5 | lr=5e-5 (floor ×0.2) | batch=256 | seed=42 | split_seed=42
+Loss weighting: turn_weight=0 (continuous, threshold 45°) | z_weight=1
+Progressive: steps 32 → 1 | epochs/round=10
+Output: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5/model
+Progressive distillation on cuda → /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5/model
+Base (student init): Loaded finished_ckpt/3_gru/gru3_1L_256_a0.5/model/best.pt (epoch 99, val_fde 973.4777822018808) | {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Teacher: the base model
+
+=== Round: 32 → 16 steps (/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5/model/steps_16) ===
+  teacher @ 32 steps: 978.8m | student init @ 16 steps (no distillation): 971.0m
+    epoch 001 | batch 500/4,490 | loss 0.00128 | 6.3 it/s
+    epoch 001 | batch 1,000/4,490 | loss 0.00128 | 6.3 it/s
+    epoch 001 | batch 1,500/4,490 | loss 0.00141 | 6.3 it/s
+    epoch 001 | batch 2,000/4,490 | loss 0.00141 | 6.3 it/s
+    epoch 001 | batch 2,500/4,490 | loss 0.00138 | 6.3 it/s
+    epoch 001 | batch 3,000/4,490 | loss 0.00134 | 6.3 it/s
+    epoch 001 | batch 3,500/4,490 | loss 0.00131 | 6.3 it/s
+    epoch 001 | batch 4,000/4,490 | loss 0.00128 | 6.3 it/s
+  [16 steps] epoch 001 | train 0.001293 | val 0.000245 | minFDE 985.8m (teacher@32 978.8m, init 971.0m)  ✓ best
+    epoch 002 | batch 500/4,490 | loss 0.00098 | 6.3 it/s
+    epoch 002 | batch 1,000/4,490 | loss 0.00107 | 6.3 it/s
+    epoch 002 | batch 1,500/4,490 | loss 0.00107 | 6.3 it/s
+    epoch 002 | batch 2,000/4,490 | loss 0.00110 | 6.3 it/s
+    epoch 002 | batch 2,500/4,490 | loss 0.00114 | 6.3 it/s
+    epoch 002 | batch 3,000/4,490 | loss 0.00119 | 6.3 it/s
+    epoch 002 | batch 3,500/4,490 | loss 0.00117 | 6.3 it/s
+    epoch 002 | batch 4,000/4,490 | loss 0.00117 | 6.3 it/s
+  [16 steps] epoch 002 | train 0.001140 | val 0.000267 | minFDE 988.1m (teacher@32 978.8m, init 971.0m)
+    epoch 003 | batch 500/4,490 | loss 0.00088 | 6.3 it/s
+    epoch 003 | batch 1,000/4,490 | loss 0.00086 | 6.3 it/s
+    epoch 003 | batch 1,500/4,490 | loss 0.00094 | 6.3 it/s
+    epoch 003 | batch 2,000/4,490 | loss 0.00100 | 6.3 it/s
+    epoch 003 | batch 2,500/4,490 | loss 0.00098 | 6.3 it/s
+    epoch 003 | batch 3,000/4,490 | loss 0.00105 | 6.3 it/s
+    epoch 003 | batch 3,500/4,490 | loss 0.00104 | 6.3 it/s
+    epoch 003 | batch 4,000/4,490 | loss 0.00102 | 6.3 it/s
+  [16 steps] epoch 003 | train 0.001003 | val 0.000266 | minFDE 992.5m (teacher@32 978.8m, init 971.0m)
+    epoch 004 | batch 500/4,490 | loss 0.00096 | 6.3 it/s
+    epoch 004 | batch 1,000/4,490 | loss 0.00092 | 6.3 it/s
+    epoch 004 | batch 1,500/4,490 | loss 0.00092 | 6.3 it/s
+    epoch 004 | batch 2,000/4,490 | loss 0.00086 | 6.3 it/s
+    epoch 004 | batch 2,500/4,490 | loss 0.00093 | 6.3 it/s
+    epoch 004 | batch 3,000/4,490 | loss 0.00092 | 6.3 it/s
+    epoch 004 | batch 3,500/4,490 | loss 0.00090 | 6.3 it/s
+    epoch 004 | batch 4,000/4,490 | loss 0.00087 | 6.3 it/s
+  [16 steps] epoch 004 | train 0.000885 | val 0.000192 | minFDE 988.2m (teacher@32 978.8m, init 971.0m)
+    epoch 005 | batch 500/4,490 | loss 0.00065 | 6.3 it/s
+    epoch 005 | batch 1,000/4,490 | loss 0.00062 | 6.3 it/s
+    epoch 005 | batch 1,500/4,490 | loss 0.00067 | 6.3 it/s
+    epoch 005 | batch 2,000/4,490 | loss 0.00066 | 6.3 it/s
+    epoch 005 | batch 2,500/4,490 | loss 0.00070 | 6.3 it/s
+    epoch 005 | batch 3,000/4,490 | loss 0.00068 | 6.3 it/s
+    epoch 005 | batch 3,500/4,490 | loss 0.00069 | 6.3 it/s
+    epoch 005 | batch 4,000/4,490 | loss 0.00067 | 6.3 it/s
+  [16 steps] epoch 005 | train 0.000669 | val 0.000145 | minFDE 986.8m (teacher@32 978.8m, init 971.0m)
+    epoch 006 | batch 500/4,490 | loss 0.00055 | 6.3 it/s
+    epoch 006 | batch 1,000/4,490 | loss 0.00053 | 6.3 it/s
+    epoch 006 | batch 1,500/4,490 | loss 0.00055 | 6.3 it/s
+    epoch 006 | batch 2,000/4,490 | loss 0.00053 | 6.3 it/s
+    epoch 006 | batch 2,500/4,490 | loss 0.00054 | 6.3 it/s
+    epoch 006 | batch 3,000/4,490 | loss 0.00055 | 6.3 it/s
+    epoch 006 | batch 3,500/4,490 | loss 0.00057 | 6.3 it/s
+    epoch 006 | batch 4,000/4,490 | loss 0.00056 | 6.3 it/s
+  [16 steps] epoch 006 | train 0.000553 | val 0.000127 | minFDE 985.4m (teacher@32 978.8m, init 971.0m)  ✓ best
+    epoch 007 | batch 500/4,490 | loss 0.00040 | 6.2 it/s
+    epoch 007 | batch 1,000/4,490 | loss 0.00040 | 6.2 it/s
+    epoch 007 | batch 1,500/4,490 | loss 0.00042 | 6.2 it/s
+    epoch 007 | batch 2,000/4,490 | loss 0.00042 | 6.3 it/s
+    epoch 007 | batch 2,500/4,490 | loss 0.00047 | 6.3 it/s
+    epoch 007 | batch 3,000/4,490 | loss 0.00046 | 6.3 it/s
+    epoch 007 | batch 3,500/4,490 | loss 0.00047 | 6.3 it/s
+    epoch 007 | batch 4,000/4,490 | loss 0.00046 | 6.3 it/s
+  [16 steps] epoch 007 | train 0.000467 | val 0.000113 | minFDE 982.2m (teacher@32 978.8m, init 971.0m)  ✓ best
+    epoch 008 | batch 500/4,490 | loss 0.00040 | 6.2 it/s
+    epoch 008 | batch 1,000/4,490 | loss 0.00038 | 6.2 it/s
+    epoch 008 | batch 1,500/4,490 | loss 0.00037 | 6.2 it/s
+    epoch 008 | batch 2,000/4,490 | loss 0.00037 | 6.2 it/s
+    epoch 008 | batch 2,500/4,490 | loss 0.00038 | 6.2 it/s
+    epoch 008 | batch 3,000/4,490 | loss 0.00039 | 6.2 it/s
+    epoch 008 | batch 3,500/4,490 | loss 0.00039 | 6.2 it/s
+    epoch 008 | batch 4,000/4,490 | loss 0.00039 | 6.2 it/s
+  [16 steps] epoch 008 | train 0.000387 | val 0.000101 | minFDE 984.4m (teacher@32 978.8m, init 971.0m)
+    epoch 009 | batch 500/4,490 | loss 0.00034 | 6.2 it/s
+    epoch 009 | batch 1,000/4,490 | loss 0.00035 | 6.2 it/s
+    epoch 009 | batch 1,500/4,490 | loss 0.00034 | 6.2 it/s
+    epoch 009 | batch 2,000/4,490 | loss 0.00035 | 6.2 it/s
+    epoch 009 | batch 2,500/4,490 | loss 0.00035 | 6.2 it/s
+    epoch 009 | batch 3,000/4,490 | loss 0.00035 | 6.2 it/s
+    epoch 009 | batch 3,500/4,490 | loss 0.00036 | 6.2 it/s
+    epoch 009 | batch 4,000/4,490 | loss 0.00035 | 6.2 it/s
+  [16 steps] epoch 009 | train 0.000351 | val 0.000091 | minFDE 982.9m (teacher@32 978.8m, init 971.0m)
+    epoch 010 | batch 500/4,490 | loss 0.00032 | 6.2 it/s
+    epoch 010 | batch 1,000/4,490 | loss 0.00032 | 6.2 it/s
+    epoch 010 | batch 1,500/4,490 | loss 0.00033 | 6.2 it/s
+    epoch 010 | batch 2,000/4,490 | loss 0.00033 | 6.2 it/s
+    epoch 010 | batch 2,500/4,490 | loss 0.00033 | 6.2 it/s
+    epoch 010 | batch 3,000/4,490 | loss 0.00033 | 6.2 it/s
+    epoch 010 | batch 3,500/4,490 | loss 0.00033 | 6.2 it/s
+    epoch 010 | batch 4,000/4,490 | loss 0.00033 | 6.2 it/s
+  [16 steps] epoch 010 | train 0.000329 | val 0.000085 | minFDE 984.3m (teacher@32 978.8m, init 971.0m)
+
+=== Round: 16 → 8 steps (/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5/model/steps_08) ===
+  teacher @ 16 steps: 982.2m | student init @ 8 steps (no distillation): 976.7m
+    epoch 001 | batch 500/4,490 | loss 0.00106 | 6.2 it/s
+    epoch 001 | batch 1,000/4,490 | loss 0.00093 | 6.2 it/s
+    epoch 001 | batch 1,500/4,490 | loss 0.00096 | 6.2 it/s
+    epoch 001 | batch 2,000/4,490 | loss 0.00099 | 6.2 it/s
+    epoch 001 | batch 2,500/4,490 | loss 0.00100 | 6.2 it/s
+    epoch 001 | batch 3,000/4,490 | loss 0.00097 | 6.2 it/s
+    epoch 001 | batch 3,500/4,490 | loss 0.00096 | 6.2 it/s
+    epoch 001 | batch 4,000/4,490 | loss 0.00098 | 6.2 it/s
+  [8 steps] epoch 001 | train 0.001002 | val 0.000209 | minFDE 994.8m (teacher@16 982.2m, init 976.7m)  ✓ best
+    epoch 002 | batch 500/4,490 | loss 0.00077 | 6.2 it/s
+    epoch 002 | batch 1,000/4,490 | loss 0.00097 | 6.2 it/s
+    epoch 002 | batch 1,500/4,490 | loss 0.00095 | 6.2 it/s
+    epoch 002 | batch 2,000/4,490 | loss 0.00103 | 6.2 it/s
+    epoch 002 | batch 2,500/4,490 | loss 0.00104 | 6.2 it/s
+    epoch 002 | batch 3,000/4,490 | loss 0.00103 | 6.2 it/s
+    epoch 002 | batch 3,500/4,490 | loss 0.00097 | 6.2 it/s
+    epoch 002 | batch 4,000/4,490 | loss 0.00094 | 6.2 it/s
+  [8 steps] epoch 002 | train 0.000952 | val 0.000207 | minFDE 994.5m (teacher@16 982.2m, init 976.7m)  ✓ best
+    epoch 003 | batch 500/4,490 | loss 0.00072 | 6.2 it/s
+    epoch 003 | batch 1,000/4,490 | loss 0.00074 | 6.2 it/s
+    epoch 003 | batch 1,500/4,490 | loss 0.00078 | 6.2 it/s
+    epoch 003 | batch 2,000/4,490 | loss 0.00081 | 6.2 it/s
+    epoch 003 | batch 2,500/4,490 | loss 0.00079 | 6.2 it/s
+    epoch 003 | batch 3,000/4,490 | loss 0.00082 | 6.2 it/s
+    epoch 003 | batch 3,500/4,490 | loss 0.00081 | 6.2 it/s
+    epoch 003 | batch 4,000/4,490 | loss 0.00079 | 6.2 it/s
+  [8 steps] epoch 003 | train 0.000796 | val 0.000280 | minFDE 996.2m (teacher@16 982.2m, init 976.7m)
+    epoch 004 | batch 500/4,490 | loss 0.00136 | 6.2 it/s
+    epoch 004 | batch 1,000/4,490 | loss 0.00098 | 6.2 it/s
+    epoch 004 | batch 1,500/4,490 | loss 0.00091 | 6.2 it/s
+    epoch 004 | batch 2,000/4,490 | loss 0.00086 | 6.2 it/s
+    epoch 004 | batch 2,500/4,490 | loss 0.00085 | 6.2 it/s
+    epoch 004 | batch 3,000/4,490 | loss 0.00081 | 6.2 it/s
+    epoch 004 | batch 3,500/4,490 | loss 0.00078 | 6.2 it/s
+    epoch 004 | batch 4,000/4,490 | loss 0.00079 | 6.2 it/s
+  [8 steps] epoch 004 | train 0.000777 | val 0.000200 | minFDE 993.9m (teacher@16 982.2m, init 976.7m)  ✓ best
+    epoch 005 | batch 500/4,490 | loss 0.00064 | 6.2 it/s
+    epoch 005 | batch 1,000/4,490 | loss 0.00055 | 6.2 it/s
+    epoch 005 | batch 1,500/4,490 | loss 0.00056 | 6.2 it/s
+    epoch 005 | batch 2,000/4,490 | loss 0.00054 | 6.2 it/s
+    epoch 005 | batch 2,500/4,490 | loss 0.00057 | 6.2 it/s
+    epoch 005 | batch 3,000/4,490 | loss 0.00062 | 6.2 it/s
+    epoch 005 | batch 3,500/4,490 | loss 0.00062 | 6.2 it/s
+    epoch 005 | batch 4,000/4,490 | loss 0.00062 | 6.2 it/s
+  [8 steps] epoch 005 | train 0.000610 | val 0.000144 | minFDE 988.1m (teacher@16 982.2m, init 976.7m)  ✓ best
+    epoch 006 | batch 500/4,490 | loss 0.00046 | 6.2 it/s
+    epoch 006 | batch 1,000/4,490 | loss 0.00043 | 6.3 it/s
+    epoch 006 | batch 1,500/4,490 | loss 0.00045 | 6.3 it/s
+    epoch 006 | batch 2,000/4,490 | loss 0.00048 | 6.3 it/s
+    epoch 006 | batch 2,500/4,490 | loss 0.00049 | 6.3 it/s
+    epoch 006 | batch 3,000/4,490 | loss 0.00048 | 6.3 it/s
+    epoch 006 | batch 3,500/4,490 | loss 0.00047 | 6.3 it/s
+    epoch 006 | batch 4,000/4,490 | loss 0.00048 | 6.3 it/s
+  [8 steps] epoch 006 | train 0.000481 | val 0.000142 | minFDE 989.8m (teacher@16 982.2m, init 976.7m)
+    epoch 007 | batch 500/4,490 | loss 0.00036 | 6.2 it/s
+    epoch 007 | batch 1,000/4,490 | loss 0.00039 | 6.2 it/s
+    epoch 007 | batch 1,500/4,490 | loss 0.00037 | 6.2 it/s
+    epoch 007 | batch 2,000/4,490 | loss 0.00038 | 6.3 it/s
+    epoch 007 | batch 2,500/4,490 | loss 0.00038 | 6.3 it/s
+    epoch 007 | batch 3,000/4,490 | loss 0.00040 | 6.3 it/s
+    epoch 007 | batch 3,500/4,490 | loss 0.00040 | 6.3 it/s
+    epoch 007 | batch 4,000/4,490 | loss 0.00039 | 6.3 it/s
+  [8 steps] epoch 007 | train 0.000388 | val 0.000104 | minFDE 988.0m (teacher@16 982.2m, init 976.7m)  ✓ best
+    epoch 008 | batch 500/4,490 | loss 0.00032 | 6.2 it/s
+    epoch 008 | batch 1,000/4,490 | loss 0.00037 | 6.3 it/s
+    epoch 008 | batch 1,500/4,490 | loss 0.00035 | 6.3 it/s
+    epoch 008 | batch 2,000/4,490 | loss 0.00034 | 6.3 it/s
+    epoch 008 | batch 2,500/4,490 | loss 0.00036 | 6.3 it/s
+    epoch 008 | batch 3,000/4,490 | loss 0.00035 | 6.3 it/s
+    epoch 008 | batch 3,500/4,490 | loss 0.00035 | 6.3 it/s
+    epoch 008 | batch 4,000/4,490 | loss 0.00034 | 6.3 it/s
+  [8 steps] epoch 008 | train 0.000336 | val 0.000093 | minFDE 987.2m (teacher@16 982.2m, init 976.7m)  ✓ best
+    epoch 009 | batch 500/4,490 | loss 0.00027 | 6.2 it/s
+    epoch 009 | batch 1,000/4,490 | loss 0.00028 | 6.2 it/s
+    epoch 009 | batch 1,500/4,490 | loss 0.00029 | 6.2 it/s
+    epoch 009 | batch 2,000/4,490 | loss 0.00029 | 6.3 it/s
+    epoch 009 | batch 2,500/4,490 | loss 0.00028 | 6.3 it/s
+    epoch 009 | batch 3,000/4,490 | loss 0.00029 | 6.3 it/s
+    epoch 009 | batch 3,500/4,490 | loss 0.00029 | 6.3 it/s
+    epoch 009 | batch 4,000/4,490 | loss 0.00029 | 6.3 it/s
+  [8 steps] epoch 009 | train 0.000286 | val 0.000091 | minFDE 987.6m (teacher@16 982.2m, init 976.7m)
+    epoch 010 | batch 500/4,490 | loss 0.00027 | 6.2 it/s
+    epoch 010 | batch 1,000/4,490 | loss 0.00027 | 6.2 it/s
+    epoch 010 | batch 1,500/4,490 | loss 0.00028 | 6.2 it/s
+    epoch 010 | batch 2,000/4,490 | loss 0.00028 | 6.2 it/s
+    epoch 010 | batch 2,500/4,490 | loss 0.00028 | 6.2 it/s
+    epoch 010 | batch 3,000/4,490 | loss 0.00028 | 6.2 it/s
+    epoch 010 | batch 3,500/4,490 | loss 0.00028 | 6.2 it/s
+    epoch 010 | batch 4,000/4,490 | loss 0.00028 | 6.2 it/s
+  [8 steps] epoch 010 | train 0.000277 | val 0.000082 | minFDE 986.9m (teacher@16 982.2m, init 976.7m)  ✓ best
+
+=== Round: 8 → 4 steps (/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5/model/steps_04) ===
+  teacher @ 8 steps: 986.9m | student init @ 4 steps (no distillation): 991.3m
+    epoch 001 | batch 500/4,490 | loss 0.00110 | 6.2 it/s
+    epoch 001 | batch 1,000/4,490 | loss 0.00130 | 6.2 it/s
+    epoch 001 | batch 1,500/4,490 | loss 0.00132 | 6.2 it/s
+    epoch 001 | batch 2,000/4,490 | loss 0.00127 | 6.2 it/s
+    epoch 001 | batch 2,500/4,490 | loss 0.00128 | 6.2 it/s
+    epoch 001 | batch 3,000/4,490 | loss 0.00128 | 6.2 it/s
+    epoch 001 | batch 3,500/4,490 | loss 0.00129 | 6.2 it/s
+    epoch 001 | batch 4,000/4,490 | loss 0.00126 | 6.2 it/s
+  [4 steps] epoch 001 | train 0.001277 | val 0.000466 | minFDE 1011.2m (teacher@8 986.9m, init 991.3m)  ✓ best
+    epoch 002 | batch 500/4,490 | loss 0.00137 | 6.2 it/s
+    epoch 002 | batch 1,000/4,490 | loss 0.00131 | 6.2 it/s
+    epoch 002 | batch 1,500/4,490 | loss 0.00126 | 6.2 it/s
+    epoch 002 | batch 2,000/4,490 | loss 0.00126 | 6.2 it/s
+    epoch 002 | batch 2,500/4,490 | loss 0.00127 | 6.2 it/s
+    epoch 002 | batch 3,000/4,490 | loss 0.00129 | 6.2 it/s
+    epoch 002 | batch 3,500/4,490 | loss 0.00130 | 6.2 it/s
+    epoch 002 | batch 4,000/4,490 | loss 0.00126 | 6.2 it/s
+  [4 steps] epoch 002 | train 0.001248 | val 0.000354 | minFDE 1005.5m (teacher@8 986.9m, init 991.3m)  ✓ best
+    epoch 003 | batch 500/4,490 | loss 0.00132 | 6.2 it/s
+    epoch 003 | batch 1,000/4,490 | loss 0.00116 | 6.2 it/s
+    epoch 003 | batch 1,500/4,490 | loss 0.00111 | 6.2 it/s
+    epoch 003 | batch 2,000/4,490 | loss 0.00111 | 6.2 it/s
+    epoch 003 | batch 2,500/4,490 | loss 0.00111 | 6.2 it/s
+    epoch 003 | batch 3,000/4,490 | loss 0.00109 | 6.2 it/s
+    epoch 003 | batch 3,500/4,490 | loss 0.00107 | 6.2 it/s
+    epoch 003 | batch 4,000/4,490 | loss 0.00107 | 6.2 it/s
+  [4 steps] epoch 003 | train 0.001075 | val 0.000384 | minFDE 1007.9m (teacher@8 986.9m, init 991.3m)
+    epoch 004 | batch 500/4,490 | loss 0.00089 | 6.2 it/s
+    epoch 004 | batch 1,000/4,490 | loss 0.00093 | 6.2 it/s
+    epoch 004 | batch 1,500/4,490 | loss 0.00093 | 6.2 it/s
+    epoch 004 | batch 2,000/4,490 | loss 0.00093 | 6.2 it/s
+    epoch 004 | batch 2,500/4,490 | loss 0.00095 | 6.2 it/s
+    epoch 004 | batch 3,000/4,490 | loss 0.00094 | 6.2 it/s
+    epoch 004 | batch 3,500/4,490 | loss 0.00094 | 6.2 it/s
+    epoch 004 | batch 4,000/4,490 | loss 0.00092 | 6.2 it/s
+  [4 steps] epoch 004 | train 0.000913 | val 0.000303 | minFDE 1010.2m (teacher@8 986.9m, init 991.3m)
+    epoch 005 | batch 500/4,490 | loss 0.00080 | 6.2 it/s
+    epoch 005 | batch 1,000/4,490 | loss 0.00081 | 6.2 it/s
+    epoch 005 | batch 1,500/4,490 | loss 0.00081 | 6.2 it/s
+    epoch 005 | batch 2,000/4,490 | loss 0.00082 | 6.2 it/s
+    epoch 005 | batch 2,500/4,490 | loss 0.00083 | 6.2 it/s
+    epoch 005 | batch 3,000/4,490 | loss 0.00082 | 6.2 it/s
+    epoch 005 | batch 3,500/4,490 | loss 0.00080 | 6.2 it/s
+    epoch 005 | batch 4,000/4,490 | loss 0.00080 | 6.2 it/s
+  [4 steps] epoch 005 | train 0.000797 | val 0.000231 | minFDE 1005.0m (teacher@8 986.9m, init 991.3m)  ✓ best
+    epoch 006 | batch 500/4,490 | loss 0.00063 | 6.2 it/s
+    epoch 006 | batch 1,000/4,490 | loss 0.00060 | 6.2 it/s
+    epoch 006 | batch 1,500/4,490 | loss 0.00063 | 6.2 it/s
+    epoch 006 | batch 2,000/4,490 | loss 0.00065 | 6.2 it/s
+    epoch 006 | batch 2,500/4,490 | loss 0.00063 | 6.2 it/s
+    epoch 006 | batch 3,000/4,490 | loss 0.00062 | 6.2 it/s
+    epoch 006 | batch 3,500/4,490 | loss 0.00063 | 6.2 it/s
+    epoch 006 | batch 4,000/4,490 | loss 0.00064 | 6.2 it/s
+  [4 steps] epoch 006 | train 0.000647 | val 0.000298 | minFDE 1008.2m (teacher@8 986.9m, init 991.3m)
+    epoch 007 | batch 500/4,490 | loss 0.00048 | 6.2 it/s
+    epoch 007 | batch 1,000/4,490 | loss 0.00050 | 6.2 it/s
+    epoch 007 | batch 1,500/4,490 | loss 0.00051 | 6.2 it/s
+    epoch 007 | batch 2,000/4,490 | loss 0.00051 | 6.2 it/s
+    epoch 007 | batch 2,500/4,490 | loss 0.00052 | 6.2 it/s
+    epoch 007 | batch 3,000/4,490 | loss 0.00052 | 6.2 it/s
+    epoch 007 | batch 3,500/4,490 | loss 0.00052 | 6.2 it/s
+    epoch 007 | batch 4,000/4,490 | loss 0.00051 | 6.2 it/s
+  [4 steps] epoch 007 | train 0.000522 | val 0.000209 | minFDE 1003.2m (teacher@8 986.9m, init 991.3m)  ✓ best
+    epoch 008 | batch 500/4,490 | loss 0.00046 | 6.2 it/s
+    epoch 008 | batch 1,000/4,490 | loss 0.00045 | 6.2 it/s
+    epoch 008 | batch 1,500/4,490 | loss 0.00043 | 6.2 it/s
+    epoch 008 | batch 2,000/4,490 | loss 0.00043 | 6.2 it/s
+    epoch 008 | batch 2,500/4,490 | loss 0.00043 | 6.2 it/s
+    epoch 008 | batch 3,000/4,490 | loss 0.00043 | 6.2 it/s
+    epoch 008 | batch 3,500/4,490 | loss 0.00043 | 6.2 it/s
+    epoch 008 | batch 4,000/4,490 | loss 0.00043 | 6.2 it/s
+  [4 steps] epoch 008 | train 0.000436 | val 0.000203 | minFDE 1001.0m (teacher@8 986.9m, init 991.3m)  ✓ best
+    epoch 009 | batch 500/4,490 | loss 0.00038 | 6.2 it/s
+    epoch 009 | batch 1,000/4,490 | loss 0.00038 | 6.2 it/s
+    epoch 009 | batch 1,500/4,490 | loss 0.00038 | 6.2 it/s
+    epoch 009 | batch 2,000/4,490 | loss 0.00037 | 6.2 it/s
+    epoch 009 | batch 2,500/4,490 | loss 0.00037 | 6.2 it/s
+    epoch 009 | batch 3,000/4,490 | loss 0.00037 | 6.2 it/s
+    epoch 009 | batch 3,500/4,490 | loss 0.00038 | 6.2 it/s
+    epoch 009 | batch 4,000/4,490 | loss 0.00038 | 6.2 it/s
+  [4 steps] epoch 009 | train 0.000379 | val 0.000194 | minFDE 1003.1m (teacher@8 986.9m, init 991.3m)
+    epoch 010 | batch 500/4,490 | loss 0.00037 | 6.2 it/s
+    epoch 010 | batch 1,000/4,490 | loss 0.00037 | 6.2 it/s
+    epoch 010 | batch 1,500/4,490 | loss 0.00037 | 6.2 it/s
+    epoch 010 | batch 2,000/4,490 | loss 0.00037 | 6.2 it/s
+    epoch 010 | batch 2,500/4,490 | loss 0.00037 | 6.2 it/s
+    epoch 010 | batch 3,000/4,490 | loss 0.00037 | 6.2 it/s
+    epoch 010 | batch 3,500/4,490 | loss 0.00037 | 6.2 it/s
+    epoch 010 | batch 4,000/4,490 | loss 0.00037 | 6.2 it/s
+  [4 steps] epoch 010 | train 0.000365 | val 0.000172 | minFDE 1000.9m (teacher@8 986.9m, init 991.3m)  ✓ best
+
+=== Round: 4 → 2 steps (/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5/model/steps_02) ===
+  teacher @ 4 steps: 1000.9m | student init @ 2 steps (no distillation): 1022.8m
+    epoch 001 | batch 500/4,490 | loss 0.00263 | 6.2 it/s
+    epoch 001 | batch 1,000/4,490 | loss 0.00257 | 6.2 it/s
+    epoch 001 | batch 1,500/4,490 | loss 0.00256 | 6.2 it/s
+    epoch 001 | batch 2,000/4,490 | loss 0.00253 | 6.2 it/s
+    epoch 001 | batch 2,500/4,490 | loss 0.00256 | 6.2 it/s
+    epoch 001 | batch 3,000/4,490 | loss 0.00255 | 6.2 it/s
+    epoch 001 | batch 3,500/4,490 | loss 0.00254 | 6.2 it/s
+    epoch 001 | batch 4,000/4,490 | loss 0.00251 | 6.2 it/s
+  [2 steps] epoch 001 | train 0.002500 | val 0.001375 | minFDE 1042.9m (teacher@4 1000.9m, init 1022.8m)  ✓ best
+    epoch 002 | batch 500/4,490 | loss 0.00235 | 6.2 it/s
+    epoch 002 | batch 1,000/4,490 | loss 0.00239 | 6.2 it/s
+    epoch 002 | batch 1,500/4,490 | loss 0.00234 | 6.2 it/s
+    epoch 002 | batch 2,000/4,490 | loss 0.00238 | 6.2 it/s
+    epoch 002 | batch 2,500/4,490 | loss 0.00238 | 6.2 it/s
+    epoch 002 | batch 3,000/4,490 | loss 0.00236 | 6.2 it/s
+    epoch 002 | batch 3,500/4,490 | loss 0.00235 | 6.2 it/s
+    epoch 002 | batch 4,000/4,490 | loss 0.00235 | 6.2 it/s
+  [2 steps] epoch 002 | train 0.002354 | val 0.001191 | minFDE 1041.6m (teacher@4 1000.9m, init 1022.8m)  ✓ best
+    epoch 003 | batch 500/4,490 | loss 0.00200 | 6.2 it/s
+    epoch 003 | batch 1,000/4,490 | loss 0.00196 | 6.2 it/s
+    epoch 003 | batch 1,500/4,490 | loss 0.00197 | 6.2 it/s
+    epoch 003 | batch 2,000/4,490 | loss 0.00206 | 6.2 it/s
+    epoch 003 | batch 2,500/4,490 | loss 0.00207 | 6.2 it/s
+    epoch 003 | batch 3,000/4,490 | loss 0.00209 | 6.2 it/s
+    epoch 003 | batch 3,500/4,490 | loss 0.00208 | 6.2 it/s
+    epoch 003 | batch 4,000/4,490 | loss 0.00208 | 6.2 it/s
+  [2 steps] epoch 003 | train 0.002102 | val 0.001188 | minFDE 1045.8m (teacher@4 1000.9m, init 1022.8m)
+    epoch 004 | batch 500/4,490 | loss 0.00213 | 6.2 it/s
+    epoch 004 | batch 1,000/4,490 | loss 0.00203 | 6.2 it/s
+    epoch 004 | batch 1,500/4,490 | loss 0.00199 | 6.2 it/s
+    epoch 004 | batch 2,000/4,490 | loss 0.00192 | 6.2 it/s
+    epoch 004 | batch 2,500/4,490 | loss 0.00191 | 6.2 it/s
+    epoch 004 | batch 3,000/4,490 | loss 0.00187 | 6.2 it/s
+    epoch 004 | batch 3,500/4,490 | loss 0.00191 | 6.2 it/s
+    epoch 004 | batch 4,000/4,490 | loss 0.00191 | 6.2 it/s
+  [2 steps] epoch 004 | train 0.001887 | val 0.000991 | minFDE 1044.2m (teacher@4 1000.9m, init 1022.8m)
+    epoch 005 | batch 500/4,490 | loss 0.00152 | 6.2 it/s
+    epoch 005 | batch 1,000/4,490 | loss 0.00156 | 6.2 it/s
+    epoch 005 | batch 1,500/4,490 | loss 0.00160 | 6.2 it/s
+    epoch 005 | batch 2,000/4,490 | loss 0.00164 | 6.2 it/s
+    epoch 005 | batch 2,500/4,490 | loss 0.00164 | 6.2 it/s
+    epoch 005 | batch 3,000/4,490 | loss 0.00164 | 6.2 it/s
+    epoch 005 | batch 3,500/4,490 | loss 0.00163 | 6.2 it/s
+    epoch 005 | batch 4,000/4,490 | loss 0.00164 | 6.2 it/s
+  [2 steps] epoch 005 | train 0.001641 | val 0.000947 | minFDE 1041.0m (teacher@4 1000.9m, init 1022.8m)  ✓ best
+    epoch 006 | batch 500/4,490 | loss 0.00136 | 6.2 it/s
+    epoch 006 | batch 1,000/4,490 | loss 0.00135 | 6.2 it/s
+    epoch 006 | batch 1,500/4,490 | loss 0.00136 | 6.2 it/s
+    epoch 006 | batch 2,000/4,490 | loss 0.00135 | 6.2 it/s
+    epoch 006 | batch 2,500/4,490 | loss 0.00137 | 6.2 it/s
+    epoch 006 | batch 3,000/4,490 | loss 0.00138 | 6.2 it/s
+    epoch 006 | batch 3,500/4,490 | loss 0.00137 | 6.2 it/s
+    epoch 006 | batch 4,000/4,490 | loss 0.00137 | 6.2 it/s
+  [2 steps] epoch 006 | train 0.001368 | val 0.000840 | minFDE 1043.4m (teacher@4 1000.9m, init 1022.8m)
+    epoch 007 | batch 500/4,490 | loss 0.00112 | 6.2 it/s
+    epoch 007 | batch 1,000/4,490 | loss 0.00114 | 6.2 it/s
+    epoch 007 | batch 1,500/4,490 | loss 0.00115 | 6.2 it/s
+    epoch 007 | batch 2,000/4,490 | loss 0.00114 | 6.2 it/s
+    epoch 007 | batch 2,500/4,490 | loss 0.00116 | 6.2 it/s
+    epoch 007 | batch 3,000/4,490 | loss 0.00116 | 6.2 it/s
+    epoch 007 | batch 3,500/4,490 | loss 0.00115 | 6.2 it/s
+    epoch 007 | batch 4,000/4,490 | loss 0.00116 | 6.2 it/s
+  [2 steps] epoch 007 | train 0.001148 | val 0.000745 | minFDE 1036.6m (teacher@4 1000.9m, init 1022.8m)  ✓ best
+    epoch 008 | batch 500/4,490 | loss 0.00101 | 6.2 it/s
+    epoch 008 | batch 1,000/4,490 | loss 0.00103 | 6.2 it/s
+    epoch 008 | batch 1,500/4,490 | loss 0.00100 | 6.3 it/s
+    epoch 008 | batch 2,000/4,490 | loss 0.00099 | 6.3 it/s
+    epoch 008 | batch 2,500/4,490 | loss 0.00099 | 6.3 it/s
+    epoch 008 | batch 3,000/4,490 | loss 0.00099 | 6.3 it/s
+    epoch 008 | batch 3,500/4,490 | loss 0.00098 | 6.3 it/s
+    epoch 008 | batch 4,000/4,490 | loss 0.00098 | 6.3 it/s
+  [2 steps] epoch 008 | train 0.000981 | val 0.000711 | minFDE 1033.0m (teacher@4 1000.9m, init 1022.8m)  ✓ best
+    epoch 009 | batch 500/4,490 | loss 0.00090 | 6.2 it/s
+    epoch 009 | batch 1,000/4,490 | loss 0.00089 | 6.3 it/s
+    epoch 009 | batch 1,500/4,490 | loss 0.00089 | 6.3 it/s
+    epoch 009 | batch 2,000/4,490 | loss 0.00089 | 6.3 it/s
+    epoch 009 | batch 2,500/4,490 | loss 0.00089 | 6.3 it/s
+    epoch 009 | batch 3,000/4,490 | loss 0.00089 | 6.3 it/s
+    epoch 009 | batch 3,500/4,490 | loss 0.00089 | 6.3 it/s
+    epoch 009 | batch 4,000/4,490 | loss 0.00089 | 6.3 it/s
+  [2 steps] epoch 009 | train 0.000889 | val 0.000650 | minFDE 1033.0m (teacher@4 1000.9m, init 1022.8m)
+    epoch 010 | batch 500/4,490 | loss 0.00085 | 6.2 it/s
+    epoch 010 | batch 1,000/4,490 | loss 0.00085 | 6.2 it/s
+    epoch 010 | batch 1,500/4,490 | loss 0.00084 | 6.3 it/s
+    epoch 010 | batch 2,000/4,490 | loss 0.00084 | 6.3 it/s
+    epoch 010 | batch 2,500/4,490 | loss 0.00083 | 6.3 it/s
+    epoch 010 | batch 3,000/4,490 | loss 0.00083 | 6.3 it/s
+    epoch 010 | batch 3,500/4,490 | loss 0.00084 | 6.3 it/s
+    epoch 010 | batch 4,000/4,490 | loss 0.00084 | 6.3 it/s
+  [2 steps] epoch 010 | train 0.000839 | val 0.000616 | minFDE 1031.8m (teacher@4 1000.9m, init 1022.8m)  ✓ best
+
+=== Round: 2 → 1 steps (/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5/model/steps_01) ===
+  teacher @ 2 steps: 1031.8m | student init @ 1 steps (no distillation): 1204.0m
+    epoch 001 | batch 500/4,490 | loss 0.00517 | 6.2 it/s
+    epoch 001 | batch 1,000/4,490 | loss 0.00513 | 6.2 it/s
+    epoch 001 | batch 1,500/4,490 | loss 0.00502 | 6.2 it/s
+    epoch 001 | batch 2,000/4,490 | loss 0.00489 | 6.2 it/s
+    epoch 001 | batch 2,500/4,490 | loss 0.00481 | 6.2 it/s
+    epoch 001 | batch 3,000/4,490 | loss 0.00479 | 6.2 it/s
+    epoch 001 | batch 3,500/4,490 | loss 0.00474 | 6.2 it/s
+    epoch 001 | batch 4,000/4,490 | loss 0.00472 | 6.2 it/s
+  [1 steps] epoch 001 | train 0.004706 | val 0.002708 | minFDE 1146.6m (teacher@2 1031.8m, init 1204.0m)  ✓ best
+    epoch 002 | batch 500/4,490 | loss 0.00422 | 6.2 it/s
+    epoch 002 | batch 1,000/4,490 | loss 0.00424 | 6.2 it/s
+    epoch 002 | batch 1,500/4,490 | loss 0.00421 | 6.2 it/s
+    epoch 002 | batch 2,000/4,490 | loss 0.00418 | 6.2 it/s
+    epoch 002 | batch 2,500/4,490 | loss 0.00426 | 6.2 it/s
+    epoch 002 | batch 3,000/4,490 | loss 0.00432 | 6.2 it/s
+    epoch 002 | batch 3,500/4,490 | loss 0.00428 | 6.2 it/s
+    epoch 002 | batch 4,000/4,490 | loss 0.00429 | 6.2 it/s
+  [1 steps] epoch 002 | train 0.004263 | val 0.002307 | minFDE 1139.1m (teacher@2 1031.8m, init 1204.0m)  ✓ best
+    epoch 003 | batch 500/4,490 | loss 0.00383 | 6.2 it/s
+    epoch 003 | batch 1,000/4,490 | loss 0.00392 | 6.2 it/s
+    epoch 003 | batch 1,500/4,490 | loss 0.00388 | 6.2 it/s
+    epoch 003 | batch 2,000/4,490 | loss 0.00389 | 6.2 it/s
+    epoch 003 | batch 2,500/4,490 | loss 0.00395 | 6.2 it/s
+    epoch 003 | batch 3,000/4,490 | loss 0.00395 | 6.2 it/s
+    epoch 003 | batch 3,500/4,490 | loss 0.00392 | 6.2 it/s
+    epoch 003 | batch 4,000/4,490 | loss 0.00392 | 6.2 it/s
+  [1 steps] epoch 003 | train 0.003916 | val 0.002273 | minFDE 1138.5m (teacher@2 1031.8m, init 1204.0m)  ✓ best
+    epoch 004 | batch 500/4,490 | loss 0.00368 | 6.2 it/s
+    epoch 004 | batch 1,000/4,490 | loss 0.00360 | 6.2 it/s
+    epoch 004 | batch 1,500/4,490 | loss 0.00359 | 6.2 it/s
+    epoch 004 | batch 2,000/4,490 | loss 0.00361 | 6.2 it/s
+    epoch 004 | batch 2,500/4,490 | loss 0.00361 | 6.2 it/s
+    epoch 004 | batch 3,000/4,490 | loss 0.00359 | 6.2 it/s
+    epoch 004 | batch 3,500/4,490 | loss 0.00356 | 6.2 it/s
+    epoch 004 | batch 4,000/4,490 | loss 0.00354 | 6.2 it/s
+  [1 steps] epoch 004 | train 0.003524 | val 0.002110 | minFDE 1130.7m (teacher@2 1031.8m, init 1204.0m)  ✓ best
+    epoch 005 | batch 500/4,490 | loss 0.00320 | 6.2 it/s
+    epoch 005 | batch 1,000/4,490 | loss 0.00305 | 6.2 it/s
+    epoch 005 | batch 1,500/4,490 | loss 0.00306 | 6.2 it/s
+    epoch 005 | batch 2,000/4,490 | loss 0.00309 | 6.2 it/s
+    epoch 005 | batch 2,500/4,490 | loss 0.00310 | 6.2 it/s
+    epoch 005 | batch 3,000/4,490 | loss 0.00311 | 6.2 it/s
+    epoch 005 | batch 3,500/4,490 | loss 0.00310 | 6.2 it/s
+    epoch 005 | batch 4,000/4,490 | loss 0.00311 | 6.2 it/s
+  [1 steps] epoch 005 | train 0.003100 | val 0.001962 | minFDE 1129.6m (teacher@2 1031.8m, init 1204.0m)  ✓ best
+    epoch 006 | batch 500/4,490 | loss 0.00265 | 6.2 it/s
+    epoch 006 | batch 1,000/4,490 | loss 0.00264 | 6.2 it/s
+    epoch 006 | batch 1,500/4,490 | loss 0.00267 | 6.2 it/s
+    epoch 006 | batch 2,000/4,490 | loss 0.00274 | 6.2 it/s
+    epoch 006 | batch 2,500/4,490 | loss 0.00271 | 6.2 it/s
+    epoch 006 | batch 3,000/4,490 | loss 0.00272 | 6.2 it/s
+    epoch 006 | batch 3,500/4,490 | loss 0.00273 | 6.2 it/s
+    epoch 006 | batch 4,000/4,490 | loss 0.00271 | 6.2 it/s
+  [1 steps] epoch 006 | train 0.002713 | val 0.001883 | minFDE 1124.1m (teacher@2 1031.8m, init 1204.0m)  ✓ best
+    epoch 007 | batch 500/4,490 | loss 0.00246 | 6.2 it/s
+    epoch 007 | batch 1,000/4,490 | loss 0.00237 | 6.2 it/s
+    epoch 007 | batch 1,500/4,490 | loss 0.00241 | 6.2 it/s
+    epoch 007 | batch 2,000/4,490 | loss 0.00239 | 6.2 it/s
+    epoch 007 | batch 2,500/4,490 | loss 0.00240 | 6.2 it/s
+    epoch 007 | batch 3,000/4,490 | loss 0.00239 | 6.2 it/s
+    epoch 007 | batch 3,500/4,490 | loss 0.00238 | 6.2 it/s
+    epoch 007 | batch 4,000/4,490 | loss 0.00237 | 6.2 it/s
+  [1 steps] epoch 007 | train 0.002365 | val 0.001759 | minFDE 1122.8m (teacher@2 1031.8m, init 1204.0m)  ✓ best
+    epoch 008 | batch 500/4,490 | loss 0.00214 | 6.2 it/s
+    epoch 008 | batch 1,000/4,490 | loss 0.00214 | 6.2 it/s
+    epoch 008 | batch 1,500/4,490 | loss 0.00214 | 6.2 it/s
+    epoch 008 | batch 2,000/4,490 | loss 0.00213 | 6.2 it/s
+    epoch 008 | batch 2,500/4,490 | loss 0.00214 | 6.2 it/s
+    epoch 008 | batch 3,000/4,490 | loss 0.00212 | 6.2 it/s
+    epoch 008 | batch 3,500/4,490 | loss 0.00211 | 6.2 it/s
+    epoch 008 | batch 4,000/4,490 | loss 0.00212 | 6.2 it/s
+  [1 steps] epoch 008 | train 0.002116 | val 0.001729 | minFDE 1117.7m (teacher@2 1031.8m, init 1204.0m)  ✓ best
+    epoch 009 | batch 500/4,490 | loss 0.00198 | 6.2 it/s
+    epoch 009 | batch 1,000/4,490 | loss 0.00197 | 6.2 it/s
+    epoch 009 | batch 1,500/4,490 | loss 0.00198 | 6.2 it/s
+    epoch 009 | batch 2,000/4,490 | loss 0.00197 | 6.2 it/s
+    epoch 009 | batch 2,500/4,490 | loss 0.00197 | 6.2 it/s
+    epoch 009 | batch 3,000/4,490 | loss 0.00196 | 6.2 it/s
+    epoch 009 | batch 3,500/4,490 | loss 0.00196 | 6.2 it/s
+    epoch 009 | batch 4,000/4,490 | loss 0.00196 | 6.2 it/s
+  [1 steps] epoch 009 | train 0.001956 | val 0.001641 | minFDE 1117.2m (teacher@2 1031.8m, init 1204.0m)  ✓ best
+    epoch 010 | batch 500/4,490 | loss 0.00192 | 6.2 it/s
+    epoch 010 | batch 1,000/4,490 | loss 0.00191 | 6.2 it/s
+    epoch 010 | batch 1,500/4,490 | loss 0.00189 | 6.2 it/s
+    epoch 010 | batch 2,000/4,490 | loss 0.00189 | 6.2 it/s
+    epoch 010 | batch 2,500/4,490 | loss 0.00189 | 6.2 it/s
+    epoch 010 | batch 3,000/4,490 | loss 0.00188 | 6.2 it/s
+    epoch 010 | batch 3,500/4,490 | loss 0.00188 | 6.2 it/s
+    epoch 010 | batch 4,000/4,490 | loss 0.00187 | 6.2 it/s
+  [1 steps] epoch 010 | train 0.001875 | val 0.001605 | minFDE 1115.2m (teacher@2 1031.8m, init 1204.0m)  ✓ best
+Job finished at Mon Nov 30 21:02:12 PST 2026 with exit code 0
