@@ -1,0 +1,1 @@
+10 vs. 20 epochs per run doesn't have a large influence on results.

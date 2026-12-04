@@ -1,0 +1,37 @@
+Python: /global/home/users/kevingeng/.conda/envs/adsb/bin/python
+torch 2.14.1+cu130 | netCDF4 1.7.4
+CUDA available: True
+Device: NVIDIA GeForce RTX 2080 Ti
+Run: progressive_gru3_1L_256_a0.5_e20 | method: progressive | base: finished_ckpt/3_gru/gru3_1L_256_a0.5 | lr=5e-5 (floor ×0.2) | batch=256 | seed=42 | split_seed=42
+Loss weighting: turn_weight=0 (continuous, threshold 45°) | z_weight=1
+Progressive: steps 32 → 1 | epochs/round=20
+Output: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model
+Progressive distillation on cuda → /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model
+Base (student init): Loaded finished_ckpt/3_gru/gru3_1L_256_a0.5/model/best.pt (epoch 99, val_fde 973.4777822018808) | {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Teacher: the base model
+
+=== Round: 32 → 16 steps (/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_16) ===
+  already done (best minFDE 980.9m), skipping
+
+=== Round: 16 → 8 steps (/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_08) ===
+  already done (best minFDE 985.4m), skipping
+
+=== Round: 8 → 4 steps (/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04) ===
+  already done (best minFDE 999.5m), skipping
+
+=== Round: 4 → 2 steps (/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_02) ===
+  already done (best minFDE 1025.9m), skipping
+
+=== Round: 2 → 1 steps (/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_01) ===
+  resumed round at epoch 19
+  teacher @ 2 steps: 1025.9m | student init @ 1 steps (no distillation): 1200.2m
+    epoch 020 | batch 500/4,490 | loss 0.00159 | 6.1 it/s
+    epoch 020 | batch 1,000/4,490 | loss 0.00162 | 6.1 it/s
+    epoch 020 | batch 1,500/4,490 | loss 0.00160 | 6.1 it/s
+    epoch 020 | batch 2,000/4,490 | loss 0.00159 | 6.1 it/s
+    epoch 020 | batch 2,500/4,490 | loss 0.00159 | 6.1 it/s
+    epoch 020 | batch 3,000/4,490 | loss 0.00158 | 6.1 it/s
+    epoch 020 | batch 3,500/4,490 | loss 0.00158 | 6.1 it/s
+    epoch 020 | batch 4,000/4,490 | loss 0.00159 | 6.1 it/s
+  [1 steps] epoch 020 | train 0.001588 | val 0.001346 | minFDE 1099.8m (teacher@2 1025.9m, init 1200.2m)
+Job finished at Wed Dec  2 21:37:44 PST 2026 with exit code 0
