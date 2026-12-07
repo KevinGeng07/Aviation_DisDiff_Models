@@ -2,25 +2,58 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import math
-from torchinfo import summary
+
+LORA_DTYPES = {"fp32": None, "fp16": torch.float16, "bf16": torch.bfloat16}
+
 
 class MLP_LoRA(nn.Module):
-    def __init__(self, hidden_dim, alpha, rank, dropout=0.1):
+    """scale · B(dropout(A(x))). dtype "fp16" / "bf16" runs the adapter in that precision: the
+    weights and input are rounded to it in forward (the parameters stay fp32 master copies, so
+    training is ordinary mixed precision) and the output comes back in the input's dtype."""
+
+    def __init__(self, hidden_dim, alpha, rank, dropout=0.1, out_dim=None, dtype="fp32"):
         super().__init__()
 
+        if dtype not in LORA_DTYPES:
+            raise ValueError(f"LoRA dtype {dtype!r}; choose from {list(LORA_DTYPES)}")
+        self.compute_dtype = LORA_DTYPES[dtype]
         self.scale = alpha / rank
 
         self.LoRA_A = nn.Linear(hidden_dim, rank, bias=False)
         self.dropout = nn.Dropout(p=dropout)
-        self.LoRA_B = nn.Linear(rank, hidden_dim, bias=False)
+        self.LoRA_B = nn.Linear(rank, out_dim or hidden_dim, bias=False)
 
         nn.init.kaiming_uniform_(self.LoRA_A.weight, a=math.sqrt(5))
         nn.init.zeros_(self.LoRA_B.weight)
 
     def forward(self, hidden_state):
-        dynamic_state = self.LoRA_B(self.dropout(self.LoRA_A(hidden_state)))
+        dt = self.compute_dtype
+        if dt is None:
+            dynamic_state = self.LoRA_B(self.dropout(self.LoRA_A(hidden_state)))
+            return self.scale * dynamic_state
 
-        return self.scale * dynamic_state
+        low = F.linear(hidden_state.to(dt), self.LoRA_A.weight.to(dt))
+        dynamic_state = F.linear(self.dropout(low), self.LoRA_B.weight.to(dt))
+        return (self.scale * dynamic_state).to(hidden_state.dtype)
+
+
+
+class LoRA_MLP(nn.Module):
+    """Frozen base MLP + one MLP_LoRA adapter in parallel: base(x) + lora(x).
+    Same layout as MoE_LoRA (frozen `base`, adapter on the MLP's input), i.e. MoE_LoRA with a
+    single always-on expert, so a model can switch between the two without changing the base."""
+
+    def __init__(self, base_mlp, hidden_dim, alpha, rank, dropout=0.1, dtype="fp32"):
+        super().__init__()
+
+        self.base = base_mlp
+        for p in self.base.parameters(): # freeze base MLP parameters.
+            p.requires_grad = False
+
+        self.lora = MLP_LoRA(hidden_dim, alpha, rank, dropout, dtype=dtype)
+
+    def forward(self, hidden_state):
+        return self.base(hidden_state) + self.lora(hidden_state)
 
 
 
@@ -82,18 +115,21 @@ class MoE_LoRA(nn.Module):
         return static_state + dynamic_state
 
 
-model = MoE_LoRA(
-    n_experts=8,
-    top_k=2,
-    base_mlp=nn.Sequential(
-        nn.Linear(100, 256),
-        nn.GELU(),
-        nn.Linear(256, 100)
-    ),
-    hidden_dim=100,
-    alpha=8,
-    rank=16,
-    dropout=0.1
-)
+if __name__ == "__main__":
+    from torchinfo import summary
 
-summary(model, input_size=(16, 1, 64, 100))
+    model = MoE_LoRA(
+        n_experts=8,
+        top_k=2,
+        base_mlp=nn.Sequential(
+            nn.Linear(100, 256),
+            nn.GELU(),
+            nn.Linear(256, 100)
+        ),
+        hidden_dim=100,
+        alpha=8,
+        rank=16,
+        dropout=0.1
+    )
+
+    summary(model, input_size=(16, 1, 64, 100))

@@ -99,12 +99,13 @@ def fake_quant_act(x, prec):
 
 
 def quant_targets(model, keep_sensitive):
-    """Names of the 2-D weight parameters to quantize (skips embedding tables)."""
+    """Names of the 2-D weight parameters to quantize (skips embedding tables, and LoRA adapters,
+    which stay full precision: a LoRA model's int8 = int8 base + fp32 LoRA)."""
     embeds = {n for n, m in model.named_modules() if isinstance(m, nn.Embedding)}
     names = []
     for n, p in model.named_parameters():
         owner = n.rsplit(".", 1)[0] if "." in n else ""
-        if p.ndim != 2 or "weight" not in n.rsplit(".", 1)[-1] or owner in embeds:
+        if p.ndim != 2 or "weight" not in n.rsplit(".", 1)[-1] or owner in embeds or ".lora." in n:
             continue
         if keep_sensitive and any(k in n.split(".") for k in SENSITIVE):
             continue

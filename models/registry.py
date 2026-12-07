@@ -23,6 +23,7 @@ ARCHS = {
     "gru_swi_dit_2": "models.GRU_Swi_DiT_2",
     "gru_swi_dit_3": "models.GRU_Swi_DiT_3",
     "swi_dit_rope":  "models.Swi_DiT_RoPE",     # model kwarg rope = "index" | "timestamp"
+    "swi_dit_lora":  "models.Swi_DiT_LoRA",     # frozen SWI_DiT + LoRA on each block's SwiGLU
     "dit_cfm":       "models.DiT_CFM",          # CITRIS TrajectoryFlowV5 (GELU DiT), CFM
 }
 

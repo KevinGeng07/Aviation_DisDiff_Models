@@ -1,0 +1,74 @@
+#!/bin/bash
+# ---------------------------------------------------------------------------
+# SLURM job script: stage 7 — LoRA fine-tuning on a frozen, rounded base (QLoRA-style), then its eval
+#   1. training/train_lora.py   rounds the base to $QUANT once, freezes it, trains LoRA in $LORA_DTYPE
+#                               → finished_ckpt/7_lora/lora_<dtype>_<base>/model/best.pt
+#   2. eval/precision_eval.py   scores the deployed model (its "fp32" row = rounded base + LoRA)
+#                               → results/eval/stage_6_precision/lora_<dtype>_<base>_<N>step.json
+#
+# Usage (on Savio, from the repo root):
+#   B=finished_ckpt/6_qat/qat_int8_progressive_4_256_a0.5/model
+#   T=finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_08
+#   for D in fp32 fp16; do
+#     sbatch --job-name=lora_${D} --export=ALL,QUANT=int8,LORA_DTYPE=$D,TEACHER=$T savio/stage7_lora.sh $B
+#   done
+#   GRU3: add CONFIG=configs/LoRAs/gru3_1L_256_lora_r16.json
+# Resubmitting the same command resumes (training from last.pt; eval skips finished variants).
+# ---------------------------------------------------------------------------
+#SBATCH --job-name=stage7_lora
+#SBATCH --account=ac_mixedav
+#SBATCH --partition=savio3_gpu
+#SBATCH --qos=gtx2080_gpu3_normal
+#SBATCH --gres=gpu:GTX2080TI:1
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --time=16:00:00
+#SBATCH --output=logs/%x_%j.out      # %x = job name, %j = job id
+#SBATCH --error=logs/%x_%j.err
+
+mkdir -p logs
+
+module load anaconda3
+source activate adsb
+PYTHON=$HOME/.conda/envs/adsb/bin/python
+
+[ $# -eq 1 ] || { echo "Usage: sbatch --export=ALL,QUANT=int8,LORA_DTYPE=fp16,TEACHER=<…/steps_08> savio/stage7_lora.sh <base folder>"; exit 1; }
+BASE=$1
+[ -n "$TEACHER" ] || { echo "Set TEACHER (the 2N-step progressive round, e.g. …/model/steps_08)"; exit 1; }
+
+NC_PATH=/global/scratch/users/kevingeng/aviation-bayen/data/trajectories_adsblol_seq86_stage2.nc
+REPO=${REPO:-$SLURM_SUBMIT_DIR}
+cd "$REPO"
+
+CONFIG=${CONFIG:-configs/LoRAs/swi_dit_4L_256_lora_r16.json}   # base arch + LoRA shape
+QUANT=${QUANT:-int8}               # none | int8 | int4 | fp8 (match the QAT precision of BASE)
+LORA_DTYPE=${LORA_DTYPE:-fp32}     # fp32 | fp16
+GROUP_SIZE=${GROUP_SIZE:-64}       # int4 inputs per scale (match QAT)
+TARGET=${TARGET:-two_step}         # two_step (TEACHER = 2N-step round) | match (TEACHER = fp32 N-step model)
+EPOCHS=${EPOCHS:-10}
+LR=${LR:-1e-4}
+BATCH_SIZE=${BATCH_SIZE:-256}
+SEED=${SEED:-42}
+
+LABEL=$(basename "$BASE"); [ "$LABEL" = model ] && LABEL=$(basename "$(dirname "$BASE")")
+case "$LABEL" in *"$QUANT"*|none) TAG= ;; *) TAG=_${QUANT}base ;; esac
+[ "$QUANT" = none ] && TAG=
+OUT=${OUTPUT_DIR:-$REPO/finished_ckpt/7_lora/lora_${LORA_DTYPE}_${LABEL}${TAG}/model}
+
+$PYTHON -c "import torch; print('torch', torch.__version__, '| CUDA', torch.cuda.is_available(), '|', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'cpu')" \
+    || { echo "Environment check failed (see .err log)"; exit 1; }
+echo "LoRA $LORA_DTYPE on $QUANT base $BASE | config $CONFIG | target $TARGET $TEACHER | epochs $EPOCHS | lr $LR → $OUT"
+
+$PYTHON -u training/train_lora.py \
+    --nc_path $NC_PATH --config "$CONFIG" --base "$BASE" --base_quant $QUANT --group_size $GROUP_SIZE \
+    --lora_dtype $LORA_DTYPE --target $TARGET --teacher "$TEACHER" --epochs $EPOCHS --lr $LR \
+    --batch_size $BATCH_SIZE --seed $SEED --output_dir "$OUT" \
+    --num_workers ${SLURM_CPUS_PER_TASK:-2} || { echo "LoRA training failed"; exit 1; }
+
+echo "=== Eval of the LoRA model (fp32 row = ${QUANT} base + ${LORA_DTYPE} LoRA, as deployed) ==="
+$PYTHON -u eval/precision_eval.py "$OUT" --precisions fp32 --no_latency \
+    --nc_path $NC_PATH --num_workers ${SLURM_CPUS_PER_TASK:-2}
+STATUS=$?
+echo "Job finished at $(date) with exit code $STATUS"
+exit $STATUS

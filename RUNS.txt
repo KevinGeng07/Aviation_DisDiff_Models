@@ -1,3 +1,21 @@
+UNFINISHED:
+B=finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_04
+for P in int8 int4; do
+sbatch --job-name=qat_$P --time=06:00:00 --export=ALL,PREC=$P,EPOCHS=20 savio/stage6_qat.sh $B
+done
+
+2. GRU3 4-step: PTQ on all data types, plus QAT int8 and int4:
+G=finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04
+
+sbatch --job-name=ptq_gru3 savio/stage6_precision.sh $G
+
+for P in int8 int4; do sbatch --job-name=qat_gru3_$P --export=ALL,PREC=$P savio/stage6_qat.sh $G; done
+
+
+
+
+
+
 GRU 1L RUN:
 
 To match the DiT's α = 0.5 (recommended), retrain first:
