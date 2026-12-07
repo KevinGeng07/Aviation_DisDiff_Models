@@ -1,0 +1,1 @@
+Usage: sbatch --export=ALL,PREC=int8 savio/stage6_qat.sh <model folder>
