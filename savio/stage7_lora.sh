@@ -13,6 +13,8 @@
 #     sbatch --job-name=lora_${D} --export=ALL,QUANT=int8,LORA_DTYPE=$D,TEACHER=$T savio/stage7_lora.sh $B
 #   done
 #   GRU3: add CONFIG=configs/LoRAs/gru3_1L_256_lora_r16.json
+#   One LoRA shared by every FFN: CONFIG=configs/LoRAs/swi_dit_4L_256_shared_lora.json (rank/alpha in it)
+#   fp32 / fp16 base: BASE = the progressive round (…/steps_04) with QUANT=none / QUANT=fp16
 # Resubmitting the same command resumes (training from last.pt; eval skips finished variants).
 # ---------------------------------------------------------------------------
 #SBATCH --job-name=stage7_lora
@@ -42,7 +44,7 @@ REPO=${REPO:-$SLURM_SUBMIT_DIR}
 cd "$REPO"
 
 CONFIG=${CONFIG:-configs/LoRAs/swi_dit_4L_256_lora_r16.json}   # base arch + LoRA shape
-QUANT=${QUANT:-int8}               # none | int8 | int4 | fp8 (match the QAT precision of BASE)
+QUANT=${QUANT:-int8}               # none (fp32) | fp16 | int8 | int4 | fp8 (match the QAT precision of BASE)
 LORA_DTYPE=${LORA_DTYPE:-fp32}     # fp32 | fp16
 GROUP_SIZE=${GROUP_SIZE:-64}       # int4 inputs per scale (match QAT)
 TARGET=${TARGET:-two_step}         # two_step (TEACHER = 2N-step round) | match (TEACHER = fp32 N-step model)
@@ -51,18 +53,17 @@ LR=${LR:-1e-4}
 BATCH_SIZE=${BATCH_SIZE:-256}
 SEED=${SEED:-42}
 
-LABEL=$(basename "$BASE"); [ "$LABEL" = model ] && LABEL=$(basename "$(dirname "$BASE")")
-case "$LABEL" in *"$QUANT"*|none) TAG= ;; *) TAG=_${QUANT}base ;; esac
-[ "$QUANT" = none ] && TAG=
-OUT=${OUTPUT_DIR:-$REPO/finished_ckpt/7_lora/lora_${LORA_DTYPE}_${LABEL}${TAG}/model}
 
 $PYTHON -c "import torch; print('torch', torch.__version__, '| CUDA', torch.cuda.is_available(), '|', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'cpu')" \
     || { echo "Environment check failed (see .err log)"; exit 1; }
+ARGS=(--nc_path $NC_PATH --config "$CONFIG" --base "$BASE" --base_quant $QUANT --group_size $GROUP_SIZE
+      --lora_dtype $LORA_DTYPE --target $TARGET --teacher "$TEACHER")
+# output folder: lora[_shared][_r<rank>a<alpha>]_<dtype>_<base>[_<prec>base], named by train_lora.py
+OUT=${OUTPUT_DIR:-$($PYTHON training/train_lora.py "${ARGS[@]}" --print_out_dir | tail -1)}
+[ -n "$OUT" ] || { echo "Could not work out the output folder"; exit 1; }
 echo "LoRA $LORA_DTYPE on $QUANT base $BASE | config $CONFIG | target $TARGET $TEACHER | epochs $EPOCHS | lr $LR → $OUT"
 
-$PYTHON -u training/train_lora.py \
-    --nc_path $NC_PATH --config "$CONFIG" --base "$BASE" --base_quant $QUANT --group_size $GROUP_SIZE \
-    --lora_dtype $LORA_DTYPE --target $TARGET --teacher "$TEACHER" --epochs $EPOCHS --lr $LR \
+$PYTHON -u training/train_lora.py "${ARGS[@]}" --epochs $EPOCHS --lr $LR \
     --batch_size $BATCH_SIZE --seed $SEED --output_dir "$OUT" \
     --num_workers ${SLURM_CPUS_PER_TASK:-2} || { echo "LoRA training failed"; exit 1; }
 

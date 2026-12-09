@@ -6,7 +6,7 @@ The architecture is the base's TrajectoryDiT unchanged, except that every SwiGLU
 a chosen block (SWI_DiT: `ff`; GRU3: the GRU block's `ff` and the transformer block's
 `ff_1`/`ff_2`/`ff_3`) becomes LoRA_MLP(ff) from models/MoE_LoRA.py:
 
-    ff(h)  →  ff_frozen(h) + scale · B(dropout(A(h)))        A: d_model → rank, B: rank → d_model
+    ff(h)  →  ff_frozen(h) + scale · B(dropout(A(input_dropout(h))))        A: d_model → rank, B: rank → d_model
 
 B starts at zero, so before training the model outputs exactly what the base model does.
 LoRA_MLP has the same layout as MoE_LoRA (frozen `base` + adapter on the MLP input), so moving to
@@ -16,12 +16,14 @@ Config (configs/LoRAs/*.json), loaded with models/registry.py like every other m
 
     {"arch": "swi_dit_lora",
      "base_checkpoint": "<run folder / progressive round / .pt>",   # used by from_config()
-     "base_quant": null,          # or "int8" / "int4" / "fp8": round the frozen base once at load
+     "base_quant": null,          # or "fp16" / "int8" / "int4" / "fp8": round the frozen base once at load
      "base_group_size": 64,       #   (int4 inputs per scale)
      "model": {"base_arch": "swi_dit",        # or "gru_swi_dit_3" (any registry arch)
                ...the base model's kwargs..., "lora_rank": 16, "lora_alpha": 32,
-               "lora_dropout": 0.05, "lora_blocks": null,             # null = every block
-               "lora_dtype": "fp32"}}       # or "fp16": adapter weights + matmuls in fp16
+               "lora_input_dropout": 0.1,             # dropout on h before A
+               "lora_dropout": 0.05, "lora_blocks": null,             # between A and B; null = every block
+               "lora_dtype": "fp32",        # or "fp16": adapter weights + matmuls in fp16
+               "lora_shared": false}}       # true: ONE A/B pair used by every adapted FFN
 
 Usage:
     from models.Swi_DiT_LoRA import from_config
@@ -48,28 +50,33 @@ ROOT = Path(__file__).resolve().parent.parent
 class LoRAMixin:
     """Methods added to the base TrajectoryDiT class (see TrajectoryDiT() below)."""
 
-    def _add_lora(self, rank, alpha, dropout, blocks, dtype):
+    def _add_lora(self, rank, alpha, dropout, blocks, dtype, input_dropout, shared=False):
         n_blocks = len(self.blocks)
         self.lora_blocks = list(range(n_blocks)) if blocks is None else list(blocks)
         bad = [i for i in self.lora_blocks if not 0 <= i < n_blocks]
         if bad:
             raise ValueError(f"lora_blocks {bad} out of range for {n_blocks} blocks")
-        self.lora_paths = []
+        self.lora_paths, self.lora_shared, adapter = [], bool(shared), None
         for i in self.lora_blocks:
             block = self.blocks[i]
             for name, child in list(block.named_children()):
                 if type(child).__name__ == "SwiGLU":
                     d_model = next(m.in_features for m in child.modules() if isinstance(m, nn.Linear))
-                    setattr(block, name, self.wrap_ff(child, d_model, rank, alpha, dropout, dtype))
+                    wrapped = self.wrap_ff(child, d_model, rank, alpha, dropout, dtype, input_dropout, adapter)
+                    if shared:
+                        adapter = wrapped.lora          # every later FFN reuses this one A/B pair
+                    setattr(block, name, wrapped)
                     self.lora_paths.append(f"blocks.{i}.{name}")
         if not self.lora_paths:
             raise ValueError("no SwiGLU feed-forward found in the chosen blocks")
         self.freeze_base()
 
     @staticmethod
-    def wrap_ff(ff, d_model, rank, alpha, dropout, dtype="fp32"):
-        """The adapter around one SwiGLU (swap in MoE_LoRA here for mixture of experts)."""
-        return LoRA_MLP(ff, hidden_dim=d_model, alpha=alpha, rank=rank, dropout=dropout, dtype=dtype)
+    def wrap_ff(ff, d_model, rank, alpha, dropout, dtype="fp32", input_dropout=0.1, adapter=None):
+        """The adapter around one SwiGLU (swap in MoE_LoRA here for mixture of experts).
+        adapter: an existing MLP_LoRA to share instead of making a new one."""
+        return LoRA_MLP(ff, hidden_dim=d_model, alpha=alpha, rank=rank, dropout=dropout, dtype=dtype,
+                        input_dropout=input_dropout, adapter=adapter)
 
     # ── base weights ───────────────────────────────────────────────────────
     def freeze_base(self):
@@ -95,12 +102,21 @@ class LoRAMixin:
         self.freeze_base()
 
     def quantize_base(self, prec, group_size=64):
-        """Round the frozen base weights to `prec` (int8 / int4 / fp8) once, in place, with
-        eval/precision_eval.py's quantizer; LoRA is not rounded. Training the LoRA after this makes
+        """Round the frozen base weights to `prec` once, in place; LoRA is not rounded.
+        int8 / int4 / fp8: eval/precision_eval.py's quantizer on the 2-D weight matrices (embedding
+        tables stay fp32), exactly as PTQ / QAT do. fp16 / bf16: every base parameter is rounded to
+        that format (stored as fp16; activations still run in fp32 — weight storage only). Training the LoRA after this makes
         it learn on top of the weights you deploy (QLoRA-style), including their rounding error.
         Idempotent: re-quantizing already-rounded weights gives the same values."""
         from eval.precision_eval import fake_quant, quant_targets     # skips .lora. weights
         params = dict(self.named_parameters())
+        if prec in ("fp16", "bf16"):
+            dt = {"fp16": torch.float16, "bf16": torch.bfloat16}[prec]
+            targets = [n for n in params if ".lora." not in n]
+            with torch.no_grad():
+                for n in targets:
+                    params[n].copy_(params[n].to(dt).to(params[n].dtype))
+            return targets
         targets = quant_targets(self, keep_sensitive=False)
         with torch.no_grad():
             for n in targets:
@@ -119,7 +135,8 @@ _CLASSES = {}
 
 
 def TrajectoryDiT(base_arch="swi_dit", lora_rank=16, lora_alpha=32, lora_dropout=0.05,
-                  lora_blocks=None, lora_dtype="fp32", **base_kwargs):
+                  lora_blocks=None, lora_dtype="fp32", lora_input_dropout=0.1, lora_shared=False,
+                  **base_kwargs):
     """The base arch's TrajectoryDiT(**base_kwargs) with LoRA added (registry entry point)."""
     from models.registry import ARCHS
     if base_arch == "swi_dit_lora" or base_arch not in ARCHS:
@@ -128,7 +145,8 @@ def TrajectoryDiT(base_arch="swi_dit", lora_rank=16, lora_alpha=32, lora_dropout
         Base = importlib.import_module(ARCHS[base_arch]).TrajectoryDiT
         _CLASSES[base_arch] = type(f"LoRA_{Base.__module__.split('.')[-1]}", (LoRAMixin, Base), {})
     model = _CLASSES[base_arch](**base_kwargs)
-    model._add_lora(lora_rank, lora_alpha, lora_dropout, lora_blocks, lora_dtype)
+    model._add_lora(lora_rank, lora_alpha, lora_dropout, lora_blocks, lora_dtype, lora_input_dropout,
+                    lora_shared)
     return model
 
 
@@ -153,7 +171,7 @@ def from_config(config, device="cpu"):
     n_train = sum(p.numel() for p in model.trainable_parameters())
     n_all = sum(p.numel() for p in model.parameters())
     print(f"LoRA on {cfg['model'].get('base_arch', 'swi_dit')}: base {base} (epoch {ckpt.get('epoch')}) | "
-          f"adapters on {model.lora_paths} | {n_train:,} trainable / {n_all:,} params ({n_train / n_all:.2%})"
+          f"{'ONE shared adapter on' if model.lora_shared else 'adapters on'} {model.lora_paths} | {n_train:,} trainable / {n_all:,} params ({n_train / n_all:.2%})"
           + (f" | base {quant} ({len(targets)} weight tensors)" if quant else " | base fp32")
           + f" | LoRA {cfg['model'].get('lora_dtype', 'fp32')}")
     return model, ckpt.get("n_steps")

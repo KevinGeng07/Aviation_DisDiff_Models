@@ -7,11 +7,12 @@ LORA_DTYPES = {"fp32": None, "fp16": torch.float16, "bf16": torch.bfloat16}
 
 
 class MLP_LoRA(nn.Module):
-    """scale · B(dropout(A(x))). dtype "fp16" / "bf16" runs the adapter in that precision: the
+    """scale · B(dropout(A(input_dropout(x)))). input_dropout (default p=0.1) acts on the adapter's
+    input only; the frozen base still sees the clean x. dtype "fp16" / "bf16" runs the adapter in that precision: the
     weights and input are rounded to it in forward (the parameters stay fp32 master copies, so
     training is ordinary mixed precision) and the output comes back in the input's dtype."""
 
-    def __init__(self, hidden_dim, alpha, rank, dropout=0.1, out_dim=None, dtype="fp32"):
+    def __init__(self, hidden_dim, alpha, rank, dropout=0.1, out_dim=None, dtype="fp32", input_dropout=0.1):
         super().__init__()
 
         if dtype not in LORA_DTYPES:
@@ -19,6 +20,7 @@ class MLP_LoRA(nn.Module):
         self.compute_dtype = LORA_DTYPES[dtype]
         self.scale = alpha / rank
 
+        self.input_dropout = nn.Dropout(p=input_dropout)
         self.LoRA_A = nn.Linear(hidden_dim, rank, bias=False)
         self.dropout = nn.Dropout(p=dropout)
         self.LoRA_B = nn.Linear(rank, out_dim or hidden_dim, bias=False)
@@ -28,6 +30,7 @@ class MLP_LoRA(nn.Module):
 
     def forward(self, hidden_state):
         dt = self.compute_dtype
+        hidden_state = self.input_dropout(hidden_state)
         if dt is None:
             dynamic_state = self.LoRA_B(self.dropout(self.LoRA_A(hidden_state)))
             return self.scale * dynamic_state
@@ -43,14 +46,17 @@ class LoRA_MLP(nn.Module):
     Same layout as MoE_LoRA (frozen `base`, adapter on the MLP's input), i.e. MoE_LoRA with a
     single always-on expert, so a model can switch between the two without changing the base."""
 
-    def __init__(self, base_mlp, hidden_dim, alpha, rank, dropout=0.1, dtype="fp32"):
+    def __init__(self, base_mlp, hidden_dim, alpha, rank, dropout=0.1, dtype="fp32", input_dropout=0.1,
+                 adapter=None):
         super().__init__()
 
         self.base = base_mlp
         for p in self.base.parameters(): # freeze base MLP parameters.
             p.requires_grad = False
 
-        self.lora = MLP_LoRA(hidden_dim, alpha, rank, dropout, dtype=dtype)
+        # adapter: an existing MLP_LoRA to reuse (one shared A/B across several MLPs); else a new one
+        self.lora = adapter if adapter is not None else \
+            MLP_LoRA(hidden_dim, alpha, rank, dropout, dtype=dtype, input_dropout=input_dropout)
 
     def forward(self, hidden_state):
         return self.base(hidden_state) + self.lora(hidden_state)

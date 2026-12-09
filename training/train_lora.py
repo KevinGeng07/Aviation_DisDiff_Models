@@ -75,18 +75,48 @@ def base_label(path):
     return (p.parent if p.name == "model" else p).name.removeprefix("distill_")
 
 
+def run_name(cfg, target="two_step"):
+    """lora[_shared][_r<rank>a<alpha>]_<lora dtype>_<base>[_<prec>base][_<target>]  (rank/alpha tag
+    only when not the default 16/32, target tag only when not two_step, so earlier runs keep their
+    folder names)."""
+    m, quant, base = cfg["model"], cfg.get("base_quant"), str(cfg["base_checkpoint"])
+    r, a = m.get("lora_rank", 16), m.get("lora_alpha", 32)
+    return ("lora" + ("_shared" if m.get("lora_shared") else "")
+            + ("" if (r, a) == (16, 32) else f"_r{r}a{a:g}")
+            + f"_{m.get('lora_dtype', 'fp32')}_{base_label(base)}"
+            + (f"_{quant}base" if quant and quant not in base else "")
+            + ("" if target == "two_step" else f"_{target}"))
+
+
+def resolve_config(args):
+    """The configs/LoRAs template with the command-line overrides applied."""
+    cfg = json.loads(Path(args.config).read_text())
+    cfg["base_checkpoint"] = args.base or cfg["base_checkpoint"]
+    if args.base_quant is not None:
+        cfg["base_quant"] = None if args.base_quant == "none" else args.base_quant
+    cfg["base_group_size"] = args.group_size
+    for k in ("lora_dtype", "lora_rank", "lora_alpha"):
+        if getattr(args, k) is not None:
+            cfg["model"][k] = getattr(args, k)
+    return cfg
+
+
 def size_report(model, cfg):
     """Deployed weight memory (MB): rounded base at its precision + LoRA at lora_dtype."""
     from eval.precision_eval import quant_targets
     bits = {"int8": 8, "int4": 4, "fp8": 8, None: 32}
     quant, gs = cfg.get("base_quant"), cfg.get("base_group_size", 64)
-    params = dict(model.named_parameters())
+    params = dict(model.named_parameters())     # a shared adapter is counted once
+    lora = sum(p.numel() for n, p in params.items() if ".lora." in n)
+    lora_bytes = 2 if cfg["model"].get("lora_dtype", "fp32") in ("fp16", "bf16") else 4
+    total = sum(p.numel() for p in params.values())
+    if quant in ("fp16", "bf16"):
+        return {"base_mb": (total - lora) * 2 / 2**20, "lora_mb": lora * lora_bytes / 2**20,
+                "fp32_mb": total * 4 / 2**20}
     targets = set(quant_targets(model, keep_sensitive=False)) if quant else set()
     q = sum(params[n].numel() for n in targets)
     scales = sum(params[n].shape[0] * (params[n].shape[1] // gs if quant == "int4" else 1) * 2 for n in targets)
-    lora = sum(p.numel() for n, p in params.items() if ".lora." in n)
-    rest = sum(p.numel() for p in params.values()) - q - lora
-    lora_bytes = 2 if cfg["model"].get("lora_dtype", "fp32") in ("fp16", "bf16") else 4
+    rest = total - q - lora
     return {"base_mb": (q * bits[quant] / 8 + scales + rest * 4) / 2**20,
             "lora_mb": lora * lora_bytes / 2**20,
             "fp32_mb": sum(p.numel() for p in params.values()) * 4 / 2**20}
@@ -96,14 +126,14 @@ def main(args):
     set_seed(args.seed)
     device = torch.device(args.device if torch.cuda.is_available() else "cpu")
 
-    cfg = json.loads(Path(args.config).read_text())
-    cfg["base_checkpoint"] = args.base or cfg["base_checkpoint"]
-    if args.base_quant is not None:
-        cfg["base_quant"] = None if args.base_quant == "none" else args.base_quant
-    cfg["base_group_size"] = args.group_size
-    for k in ("lora_dtype", "lora_rank", "lora_alpha"):
-        if getattr(args, k) is not None:
-            cfg["model"][k] = getattr(args, k)
+    cfg = resolve_config(args)
+    label = run_name(cfg, args.target)
+    out_dir = Path(args.output_dir or ROOT / "finished_ckpt" / "7_lora" / label / "model")
+    if args.print_out_dir:
+        print(out_dir)
+        return
+    if not args.nc_path:
+        sys.exit("--nc_path is required")
     lora_dtype = cfg["model"].get("lora_dtype", "fp32")
     quant = cfg.get("base_quant")
 
@@ -121,10 +151,9 @@ def main(args):
     del base_ckpt
     if base_qat and base_qat.get("prec") != quant:
         print(f"WARNING: the base was QAT-trained for {base_qat.get('prec')} but --base_quant is {quant}")
+    elif not base_qat and quant in ("int8", "int4", "fp8"):
+        print(f"NOTE: the base is not a QAT checkpoint, so its {quant} rounding is plain PTQ")
 
-    label = f"lora_{lora_dtype}_{base_label(cfg['base_checkpoint'])}" + (f"_{quant}base" if quant and
-                                                                          quant not in str(cfg['base_checkpoint']) else "")
-    out_dir = Path(args.output_dir or ROOT / "finished_ckpt" / "7_lora" / label / "model")
     out_dir.mkdir(parents=True, exist_ok=True)
     cfg["name"] = label
     (out_dir / "student_config.json").write_text(json.dumps(cfg, indent=2))
@@ -251,11 +280,12 @@ def main(args):
 
 def build_parser():
     p = argparse.ArgumentParser(description="LoRA fine-tuning on a frozen (optionally quantized) base")
-    p.add_argument("--nc_path", required=True)
+    p.add_argument("--nc_path", default=None)
     p.add_argument("--config", required=True, help="configs/LoRAs/*.json template (base arch + LoRA shape)")
     p.add_argument("--base", default=None, help="base checkpoint folder / .pt (default: the config's)")
-    p.add_argument("--base_quant", choices=("none", "int8", "int4", "fp8"), default=None,
-                   help="round the frozen base to this once (default: the config's base_quant)")
+    p.add_argument("--base_quant", choices=("none", "fp16", "bf16", "int8", "int4", "fp8"), default=None,
+                   help="round the frozen base to this once (default: the config's base_quant); "
+                        "none = fp32 base")
     p.add_argument("--group_size", type=int, default=64, help="int4 base: inputs per scale (match QAT)")
     p.add_argument("--lora_dtype", choices=("fp32", "fp16", "bf16"), default=None)
     p.add_argument("--lora_rank", type=int, default=None)
@@ -284,6 +314,7 @@ def build_parser():
     p.add_argument("--num_workers", type=int, default=None)
     p.add_argument("--subset", type=int, default=None, help="limit to N samples (quick test)")
     p.add_argument("--device", default="cuda")
+    p.add_argument("--print_out_dir", action="store_true", help="print the output folder and exit")
     return p
 
 
