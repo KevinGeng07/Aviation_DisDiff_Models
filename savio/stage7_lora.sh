@@ -4,7 +4,7 @@
 #   1. training/train_lora.py   rounds the base to $QUANT once, freezes it, trains LoRA in $LORA_DTYPE
 #                               → finished_ckpt/7_lora/lora_<dtype>_<base>/model/best.pt
 #   2. eval/precision_eval.py   scores the deployed model (its "fp32" row = rounded base + LoRA)
-#                               → results/eval/stage_6_precision/lora_<dtype>_<base>_<N>step.json
+#                               → results/eval/stage_7_lora_ptq/runs/<run name>_<N>step.json
 #
 # Usage (on Savio, from the repo root):
 #   B=finished_ckpt/6_qat/qat_int8_progressive_4_256_a0.5/model
@@ -69,7 +69,7 @@ $PYTHON -u training/train_lora.py "${ARGS[@]}" --epochs $EPOCHS --lr $LR \
 
 echo "=== Eval of the LoRA model (fp32 row = ${QUANT} base + ${LORA_DTYPE} LoRA, as deployed) ==="
 $PYTHON -u eval/precision_eval.py "$OUT" --precisions fp32 --no_latency \
-    --nc_path $NC_PATH --num_workers ${SLURM_CPUS_PER_TASK:-2}
+    --out_dir results/eval/stage_7_lora_ptq/runs --nc_path $NC_PATH --num_workers ${SLURM_CPUS_PER_TASK:-2}
 STATUS=$?
 echo "Job finished at $(date) with exit code $STATUS"
 exit $STATUS

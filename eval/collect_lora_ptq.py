@@ -1,123 +1,138 @@
 """
-Collect the PTQ + LoRA test evals into one file per (architecture, LoRA type):
+Collect the PTQ + LoRA test evals into one file per (architecture, LoRA type), no GPU needed:
 
-    results/eval/stage_7_lora_ptq/<arch>_<split|shared>[_match].json      4 files per target
+    results/eval/stage_7_lora_ptq/{4_256,gru3}_{split,shared}.json
 
 Each file holds the 4 precision configurations (int8 / int4 PTQ base x fp32 / fp16 LoRA) plus the
-no-LoRA references from the base model's precision sweep (fp32, PTQ int8, PTQ int4), all on the
-test split against the ground-truth trajectories.
+no-LoRA references from the base model's precision sweep (fp32, PTQ int8, PTQ int4). Every number
+is the test split scored against the ground-truth trajectories (eval/precision_eval.py's "fp32" row
+of the LoRA model = rounded base + LoRA, as deployed).
 
-Inputs (written by savio/stage7_lora.sh, one per training run):
-    finished_ckpt/7_lora/lora[_shared]_<fp32|fp16>_<base>_4step_<int8|int4>base[_match]/model
-    results/eval/stage_6_precision/<that run name>_4step.json
+The input JSON of every configuration is listed in FILES below (file names, looked up in
+results/eval/stage_7_lora_ptq/runs/, then results/eval/stage_6_precision/ where older runs wrote
+them). Where several names are listed, the first found is used (the 4_256 split runs were saved
+under the old `steps_04` names; either name works).
 
-Usage (from the repo root):
-    python eval/collect_lora_ptq.py                          # two_step runs, all 4 files
-    python eval/collect_lora_ptq.py --target match           # the TARGET=match runs
-    python eval/collect_lora_ptq.py --run_missing --nc_path …  # first eval finished runs that have no JSON (GPU)
+Usage (from the repo root, login node is fine):
+    python eval/collect_lora_ptq.py
 """
 import argparse
 import json
-import subprocess
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LORA_DIR = ROOT / "finished_ckpt" / "7_lora"
-PREC_DIR = ROOT / "results" / "eval" / "stage_6_precision"
-
-ARCHS = {"4_256": "progressive_4_256_a0.5", "gru3": "progressive_gru3_1L_256_a0.5_e20"}
-KINDS = {"split": "lora", "shared": "lora_shared"}       # split = one adapter per FFN
-CONFIGS = [(q, d) for q in ("int8", "int4") for d in ("fp32", "fp16")]
-METRICS = ("minADE", "minFDE", "avgADE", "avgFDE", "minFDE_turn", "avgFDE_turn")
+E = "results/eval/stage_6_precision"
+LAT = "results/eval/stage_7_lora_ptq/runs_latency"  # re-evals with fp32 + fp16 rows and latency (preferred)
+RUNS = "results/eval/stage_7_lora_ptq/runs"         # where savio/stage7_lora.sh writes each run's eval
+SEARCH = [LAT, RUNS, E]                             # older runs wrote to stage_6_precision
+REF_SEARCH = [f"{E}/runs", E]
 
 
-def rel(path):
-    path = Path(path).resolve()
-    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+def locate(name, dirs=SEARCH):
+    """Repo-relative path of the first dir in `dirs` holding `name`, or None."""
+    return next((f"{d}/{name}" for d in dirs if (ROOT / d / name).exists()), None)
+BASES = {"4_256": "progressive_4_256_a0.5", "gru3": "progressive_gru3_1L_256_a0.5_e20"}
+
+# no-LoRA reference: the base model's precision sweep (fp32 / int8 / int4 rows)
+REFERENCES = {
+    "4_256": "progressive_4_256_a0.5_4step.json",
+    "gru3":  "progressive_gru3_1L_256_a0.5_e20_4step.json",
+}
+
+# (arch, LoRA type) -> config -> eval JSON(s) of that run, first existing one wins
+FILES = {
+    ("4_256", "split"): {
+        "int8_base+fp32_lora": ["lora_fp32_progressive_4_256_a0.5_4step_int8base_4step.json",
+                                "lora_fp32_steps_04_int8base_4step.json"],
+        "int8_base+fp16_lora": ["lora_fp16_progressive_4_256_a0.5_4step_int8base_4step.json",
+                                "lora_fp16_steps_04_int8base_4step.json"],
+        "int4_base+fp32_lora": ["lora_fp32_progressive_4_256_a0.5_4step_int4base_4step.json",
+                                "lora_fp32_steps_04_int4base_4step.json"],
+        "int4_base+fp16_lora": ["lora_fp16_progressive_4_256_a0.5_4step_int4base_4step.json",
+                                "lora_fp16_steps_04_int4base_4step.json"],
+    },
+    ("4_256", "shared"): {
+        "int8_base+fp32_lora": ["lora_shared_fp32_progressive_4_256_a0.5_4step_int8base_4step.json"],
+        "int8_base+fp16_lora": ["lora_shared_fp16_progressive_4_256_a0.5_4step_int8base_4step.json"],
+        "int4_base+fp32_lora": ["lora_shared_fp32_progressive_4_256_a0.5_4step_int4base_4step.json"],
+        "int4_base+fp16_lora": ["lora_shared_fp16_progressive_4_256_a0.5_4step_int4base_4step.json"],
+    },
+    ("gru3", "split"): {
+        "int8_base+fp32_lora": ["lora_fp32_progressive_gru3_1L_256_a0.5_e20_4step_int8base_4step.json"],
+        "int8_base+fp16_lora": ["lora_fp16_progressive_gru3_1L_256_a0.5_e20_4step_int8base_4step.json"],
+        "int4_base+fp32_lora": ["lora_fp32_progressive_gru3_1L_256_a0.5_e20_4step_int4base_4step.json"],
+        "int4_base+fp16_lora": ["lora_fp16_progressive_gru3_1L_256_a0.5_e20_4step_int4base_4step.json"],
+    },
+    ("gru3", "shared"): {
+        "int8_base+fp32_lora": ["lora_shared_fp32_progressive_gru3_1L_256_a0.5_e20_4step_int8base_4step.json"],
+        "int8_base+fp16_lora": ["lora_shared_fp16_progressive_gru3_1L_256_a0.5_e20_4step_int8base_4step.json"],
+        "int4_base+fp32_lora": ["lora_shared_fp32_progressive_gru3_1L_256_a0.5_e20_4step_int4base_4step.json"],
+        "int4_base+fp16_lora": ["lora_shared_fp16_progressive_gru3_1L_256_a0.5_e20_4step_int4base_4step.json"],
+    },
+}
 
 
-def run_name(kind, dtype, base, quant, target):
-    return f"{KINDS[kind]}_{dtype}_{base}_4step_{quant}base" + ("" if target == "two_step" else f"_{target}")
+def accuracy(path, row="fp32"):
+    res = json.loads((ROOT / path).read_text())["results"][row]
+    return dict(res["accuracy"]), res.get("size_mb")      # every metric precision_eval saved
 
 
-def train_info(folder):
-    """Deployed size and val minFDE from the checkpoint (needs torch; skipped if unavailable)."""
-    try:
-        import torch
-        ck = torch.load(folder / "best.pt", map_location="cpu", weights_only=False)
-    except Exception:
+def references(arch):
+    path = locate(REFERENCES[arch], REF_SEARCH)
+    if path is None:
         return {}
-    tc = ck.get("train_config", {})
-    sizes = tc.get("sizes_mb", {})
-    return {"epoch": ck.get("epoch"), "deployed_mb": sizes.get("base_mb", 0) + sizes.get("lora_mb", 0) or None,
-            "lora_mb": sizes.get("lora_mb"), "val_minFDE_best": ck.get("best_fde"),
-            "val_minFDE_no_lora": tc.get("start_val_fde"), "val_minFDE_teacher": tc.get("teacher_val_fde")}
-
-
-def references(base, prec_dir):
-    """No-LoRA rows from the base model's precision sweep (eval/precision_eval.py on …/steps_04)."""
-    f = prec_dir / f"{base}_4step.json"
-    if not f.exists():
-        return {}, f
-    res = json.loads(f.read_text())["results"]
+    res = json.loads((ROOT / path).read_text())["results"]
     names = {"fp32": "fp32 (no LoRA)", "int8": "int8 PTQ (no LoRA)", "int4": "int4 PTQ (no LoRA)"}
-    return {names[p]: {"size_mb": res[p].get("size_mb"), **{m: res[p]["accuracy"][m] for m in METRICS}}
-            for p in names if p in res and "accuracy" in res[p]}, f
+    out = {}
+    for p, label in names.items():
+        if p in res and "accuracy" in res[p]:
+            acc, mb = accuracy(path, p)
+            out[label] = {"file": path, "size_mb": mb, **acc}
+    return out
 
 
 def main(args):
-    lora_dir, prec_dir, out_dir = Path(args.lora_dir), Path(args.prec_dir), Path(args.out_dir)
+    out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    missing_all = []
-    for arch, base in ARCHS.items():
-        refs, ref_file = references(base, prec_dir)
-        for kind in KINDS:
-            rows, missing = {}, []
-            for quant, dtype in CONFIGS:
-                name = run_name(kind, dtype, base, quant, args.target)
-                folder = lora_dir / name / "model"
-                res_file = prec_dir / f"{name}_4step.json"
-                if not res_file.exists() and args.run_missing and (folder / "done").exists():
-                    print(f"evaluating {rel(folder)}")
-                    subprocess.run([sys.executable, "-u", str(ROOT / "eval" / "precision_eval.py"), str(folder),
-                                    "--precisions", "fp32", "--no_latency", "--nc_path", args.nc_path,
-                                    "--num_workers", str(args.num_workers), "--out_dir", str(prec_dir)],
-                                   check=True)
-                key = f"{quant}_base+{dtype}_lora"
-                if not res_file.exists():
-                    state = "training done, not evaluated" if (folder / "done").exists() else \
-                            "training not finished" if folder.exists() else "no run folder"
-                    missing.append(f"{key}: {name} ({state})")
-                    continue
-                acc = json.loads(res_file.read_text())["results"]["fp32"]["accuracy"]
-                rows[key] = {"run": name, **{m: acc[m] for m in METRICS}, **train_info(folder)}
-            out = Path(str(out_dir / f"{arch}_{kind}") + ("" if args.target == "two_step" else f"_{args.target}") + ".json")
-            out.write_text(json.dumps({"arch": arch, "base": base, "lora": kind, "target": args.target,
-                                       "split": "test (ground truth)", "references": refs,
-                                       "reference_file": rel(ref_file),
-                                       "configs": rows, "missing": missing}, indent=2))
-            print(f"\n== {rel(out)}  ({len(rows)}/4 configs)")
-            print(f"  {'config':28} {'minADE':>8} {'minFDE':>8} {'minFDE_turn':>12} {'MB':>7}")
-            for k, r in {**refs, **rows}.items():
-                mb = r.get("deployed_mb") or r.get("size_mb")
-                print(f"  {k:28} {r['minADE']:8.1f} {r['minFDE']:8.1f} {r['minFDE_turn']:12.1f} "
-                      f"{mb if mb is None else round(mb, 2)!s:>7}")
-            for m in missing:
-                print(f"  MISSING {m}")
-            missing_all += missing
-    if missing_all:
-        print(f"\n{len(missing_all)} configs missing (rerun with --run_missing to eval finished ones)")
+    n_missing = 0
+    for (arch, kind), configs in FILES.items():
+        refs, rows, missing = references(arch), {}, {}
+        for key, paths in configs.items():
+            found = next((f for f in map(locate, paths) if f), None)
+            if found is None:
+                missing[key] = paths
+                continue
+            res = json.loads((ROOT / found).read_text())["results"]
+            row = {"file": found, **res["fp32"]["accuracy"]}         # deployed: rounded base + LoRA
+            if res["fp32"].get("latency"):
+                row["latency"] = res["fp32"]["latency"]
+            if "fp16" in res and "accuracy" in res["fp16"]:              # same model cast to fp16
+                row["fp16_cast"] = {k: res["fp16"][k] for k in ("size_mb", "accuracy", "latency")
+                                    if k in res["fp16"]}
+            rows[key] = row
+        out = out_dir / f"{arch}_{kind}.json"
+        out.write_text(json.dumps({"arch": arch, "base": BASES[arch], "lora": kind,
+                                   "split": "test (ground truth)", "references": refs,
+                                   "configs": rows, "missing": missing}, indent=2))
+        n_missing += len(missing)
+        print(f"\n== {out}  ({len(rows)}/4 configs)")
+        print(f"  {'config':22} {'minADE':>8} {'minFDE':>8} {'avgFDE':>8} {'minFDE_turn':>12} {'ms/win':>7}"
+              f" {'fp16 minADE':>12} {'fp16 ms':>8}")
+        for k, r in {**refs, **rows}.items():
+            lat = (r.get("latency") or {}).get("ms_per_window")
+            f16 = r.get("fp16_cast") or {}
+            f16_ade = (f16.get("accuracy") or {}).get("minADE")
+            f16_lat = (f16.get("latency") or {}).get("ms_per_window")
+            fmt = lambda x, n: "" if x is None else f"{x:.{n}f}"
+            print(f"  {k:22} {r['minADE']:8.1f} {r['minFDE']:8.1f} {r['avgFDE']:8.1f} {r['minFDE_turn']:12.1f} "
+                  f"{fmt(lat, 3):>7} {fmt(f16_ade, 1):>12} {fmt(f16_lat, 3):>8}")
+        for k, paths in missing.items():
+            print(f"  MISSING {k}: {paths[0]}")
+    if n_missing:
+        print(f"\n{n_missing} configs have no eval file yet (listed under 'missing' in each JSON)")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--target", choices=("two_step", "match"), default="two_step")
     p.add_argument("--out_dir", default=str(ROOT / "results" / "eval" / "stage_7_lora_ptq"))
-    p.add_argument("--run_missing", action="store_true",
-                   help="run eval/precision_eval.py on finished runs that have no test JSON yet (GPU)")
-    p.add_argument("--nc_path", default=str(ROOT / "Data" / "trajectories_adsblol_seq86_stage2.nc"))
-    p.add_argument("--num_workers", type=int, default=2)
-    p.add_argument("--lora_dir", default=str(LORA_DIR), help="where the LoRA run folders are")
-    p.add_argument("--prec_dir", default=str(PREC_DIR), help="where the per-run test JSONs are")
     main(p.parse_args())

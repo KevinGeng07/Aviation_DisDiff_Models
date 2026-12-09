@@ -1,0 +1,83 @@
+{
+  "arch": "gru3",
+  "base": "progressive_gru3_1L_256_a0.5_e20",
+  "lora": "shared",
+  "split": "test (ground truth)",
+  "references": {
+    "fp32 (no LoRA)": {
+      "file": "results/eval/stage_6_precision/progressive_gru3_1L_256_a0.5_e20_4step.json",
+      "size_mb": 19.137718200683594,
+      "minADE": 329.0110686252425,
+      "minFDE": 573.6033407097256,
+      "avgADE": 1019.5597883870763,
+      "avgFDE": 2430.390135045068,
+      "minFDE_turn": 1333.8311191719572,
+      "avgFDE_turn": 4903.398938489629,
+      "minADE_std": 548.2991165736157,
+      "minADE_p1": 45.55651378631592,
+      "minADE_p99": 2598.449865722654,
+      "minFDE_std": 1171.9639302689786,
+      "minFDE_p1": 12.855564498901368,
+      "minFDE_p99": 5688.702929687495,
+      "avgADE_std": 1323.9794988434558,
+      "avgFDE_std": 3144.8661891083316,
+      "minFDE_turn_std": 1869.2615719130588,
+      "avgFDE_turn_std": 4258.306686731924
+    },
+    "int8 PTQ (no LoRA)": {
+      "file": "results/eval/stage_6_precision/progressive_gru3_1L_256_a0.5_e20_4step.json",
+      "size_mb": 4.912631988525391,
+      "minADE": 350.4270708995285,
+      "minFDE": 576.6346857221777,
+      "avgADE": 1043.9849344437325,
+      "avgFDE": 2441.4690590732907,
+      "minFDE_turn": 1336.45471904018,
+      "avgFDE_turn": 4912.520500597001,
+      "minADE_std": 544.0847326720202,
+      "minADE_p1": 66.67826805114746,
+      "minADE_p99": 2626.1121459960937,
+      "minFDE_std": 1171.936220117259,
+      "minFDE_p1": 14.13259539604187,
+      "minFDE_p99": 5659.995019531249,
+      "avgADE_std": 1319.8120662828549,
+      "avgFDE_std": 3147.473168612561,
+      "minFDE_turn_std": 1870.4483433867904,
+      "avgFDE_turn_std": 4262.0165962263045
+    },
+    "int4 PTQ (no LoRA)": {
+      "file": "results/eval/stage_6_precision/progressive_gru3_1L_256_a0.5_e20_4step.json",
+      "size_mb": 2.6514358520507812,
+      "minADE": 1422.9536537595611,
+      "minFDE": 1219.0694514525576,
+      "avgADE": 2222.03480837208,
+      "avgFDE": 3606.8390398866954,
+      "minFDE_turn": 1852.7060323909589,
+      "avgFDE_turn": 5709.776388833996,
+      "minADE_std": 614.5603189163752,
+      "minADE_p1": 769.4587554931641,
+      "minADE_p99": 3632.266406249999,
+      "minFDE_std": 1353.5726123545282,
+      "minFDE_p1": 73.52882652282715,
+      "minFDE_p99": 6634.3787353515545,
+      "avgADE_std": 1307.0200651581215,
+      "avgFDE_std": 3100.3488694792495,
+      "minFDE_turn_std": 2075.241909666565,
+      "avgFDE_turn_std": 4366.662254386037
+    }
+  },
+  "configs": {},
+  "missing": {
+    "int8_base+fp32_lora": [
+      "results/eval/stage_6_precision/lora_shared_fp32_progressive_gru3_1L_256_a0.5_e20_4step_int8base_4step.json"
+    ],
+    "int8_base+fp16_lora": [
+      "results/eval/stage_6_precision/lora_shared_fp16_progressive_gru3_1L_256_a0.5_e20_4step_int8base_4step.json"
+    ],
+    "int4_base+fp32_lora": [
+      "results/eval/stage_6_precision/lora_shared_fp32_progressive_gru3_1L_256_a0.5_e20_4step_int4base_4step.json"
+    ],
+    "int4_base+fp16_lora": [
+      "results/eval/stage_6_precision/lora_shared_fp16_progressive_gru3_1L_256_a0.5_e20_4step_int4base_4step.json"
+    ]
+  }
+}

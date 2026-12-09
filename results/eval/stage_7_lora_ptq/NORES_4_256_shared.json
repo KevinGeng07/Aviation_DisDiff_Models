@@ -1,0 +1,83 @@
+{
+  "arch": "4_256",
+  "base": "progressive_4_256_a0.5",
+  "lora": "shared",
+  "split": "test (ground truth)",
+  "references": {
+    "fp32 (no LoRA)": {
+      "file": "results/eval/stage_6_precision/progressive_4_256_a0.5_4step.json",
+      "size_mb": 19.137718200683594,
+      "minADE": 333.42841816711234,
+      "minFDE": 584.9043988146364,
+      "avgADE": 1043.5348142919556,
+      "avgFDE": 2486.1447873233583,
+      "minFDE_turn": 1345.751355684955,
+      "avgFDE_turn": 4976.110526489591,
+      "minADE_std": 548.3587759216133,
+      "minADE_p1": 48.20702075958252,
+      "minADE_p99": 2569.602124023429,
+      "minFDE_std": 1167.4271991424118,
+      "minFDE_p1": 14.261675882339476,
+      "minFDE_p99": 5592.5529785156195,
+      "avgADE_std": 1346.0231657808451,
+      "avgFDE_std": 3194.2458338636798,
+      "minFDE_turn_std": 1814.4164470795872,
+      "avgFDE_turn_std": 4274.820829405902
+    },
+    "int8 PTQ (no LoRA)": {
+      "file": "results/eval/stage_6_precision/progressive_4_256_a0.5_4step.json",
+      "size_mb": 4.912631988525391,
+      "minADE": 345.85595748066464,
+      "minFDE": 586.4727807843444,
+      "avgADE": 1057.92074650436,
+      "avgFDE": 2497.0179230274853,
+      "minFDE_turn": 1343.4557489551178,
+      "avgFDE_turn": 4978.114891541303,
+      "minADE_std": 545.1812278316178,
+      "minADE_p1": 64.12241706848144,
+      "minADE_p99": 2565.461474609373,
+      "minFDE_std": 1164.2799728741104,
+      "minFDE_p1": 14.68368330001831,
+      "minFDE_p99": 5597.390820312495,
+      "avgADE_std": 1342.3686023466562,
+      "avgFDE_std": 3191.6125006662305,
+      "minFDE_turn_std": 1808.5787012315384,
+      "avgFDE_turn_std": 4267.9387817414245
+    },
+    "int4 PTQ (no LoRA)": {
+      "file": "results/eval/stage_6_precision/progressive_4_256_a0.5_4step.json",
+      "size_mb": 2.6514358520507812,
+      "minADE": 1198.2401493891432,
+      "minFDE": 1007.9946101238178,
+      "avgADE": 1949.4424991024105,
+      "avgFDE": 3193.445939820839,
+      "minFDE_turn": 1550.068389309569,
+      "avgFDE_turn": 5310.604820785213,
+      "minADE_std": 588.2666977682327,
+      "minADE_p1": 624.5076049804687,
+      "minADE_p99": 3303.1229248046866,
+      "minFDE_std": 1214.1861721088724,
+      "minFDE_p1": 49.89587993621826,
+      "minFDE_p99": 5842.700708007812,
+      "avgADE_std": 1267.3985177210702,
+      "avgFDE_std": 3037.5326242439937,
+      "minFDE_turn_std": 1842.249844952136,
+      "avgFDE_turn_std": 4229.80854894482
+    }
+  },
+  "configs": {},
+  "missing": {
+    "int8_base+fp32_lora": [
+      "results/eval/stage_6_precision/lora_shared_fp32_progressive_4_256_a0.5_4step_int8base_4step.json"
+    ],
+    "int8_base+fp16_lora": [
+      "results/eval/stage_6_precision/lora_shared_fp16_progressive_4_256_a0.5_4step_int8base_4step.json"
+    ],
+    "int4_base+fp32_lora": [
+      "results/eval/stage_6_precision/lora_shared_fp32_progressive_4_256_a0.5_4step_int4base_4step.json"
+    ],
+    "int4_base+fp16_lora": [
+      "results/eval/stage_6_precision/lora_shared_fp16_progressive_4_256_a0.5_4step_int4base_4step.json"
+    ]
+  }
+}
