@@ -1,0 +1,3 @@
+torch 2.14.1+cu130 | CUDA True | NVIDIA GeForce RTX 2080 Ti
+LoRA fp32 on int8 base finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04 | config configs/LoRAs/gru3_1L_256_shared_lora.json | target two_step finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_08 | epochs 10 | lr 1e-4 → /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/7_lora/lora_fp32_steps_04_int8base/model
+LoRA training failed

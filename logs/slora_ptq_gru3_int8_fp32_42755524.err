@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/training/train_lora.py", line 291, in <module>
+    main(build_parser().parse_args())
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/training/train_lora.py", line 99, in main
+    cfg = json.loads(Path(args.config).read_text())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/LoRAs/gru3_1L_256_shared_lora.json'

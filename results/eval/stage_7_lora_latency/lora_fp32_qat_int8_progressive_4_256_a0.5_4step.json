@@ -1,0 +1,100 @@
+{
+  "model": "lora_fp32_qat_int8_progressive_4_256_a0.5_4step",
+  "folder": "finished_ckpt/7_lora/lora_fp32_qat_int8_progressive_4_256_a0.5/model",
+  "settings": {
+    "ckpt": "best.pt",
+    "nc_path": "/global/scratch/users/kevingeng/aviation-bayen/data/trajectories_adsblol_seq86_stage2.nc",
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "group_size": 64,
+    "accuracy": {
+      "n_samples": 20,
+      "max_batches": null,
+      "turn_deg": 45.0
+    },
+    "latency": {
+      "n_calls": 1000,
+      "batch_size": 64,
+      "n_samples": 1,
+      "n_warmup": 50
+    },
+    "bf16_native": false
+  },
+  "steps": 4,
+  "params": 5049606,
+  "n_windows": 63016,
+  "n_turning": 15023,
+  "results": {
+    "fp32": {
+      "precision": "fp32",
+      "simulated": false,
+      "quantized_fraction": 0.0,
+      "size_mb": 19.262718200683594,
+      "accuracy": {
+        "minADE": 335.8759237485321,
+        "minFDE": 585.0120038648419,
+        "avgADE": 1046.7928740939801,
+        "avgFDE": 2489.749148963656,
+        "minFDE_turn": 1343.9066110024526,
+        "avgFDE_turn": 4976.103091925714,
+        "minADE_std": 548.5648486614631,
+        "minADE_p1": 50.649838066101076,
+        "minADE_p99": 2571.7347412109375,
+        "minFDE_std": 1167.3612799720352,
+        "minFDE_p1": 13.83392686843872,
+        "minFDE_p99": 5578.249267578125,
+        "avgADE_std": 1346.7242544735955,
+        "avgFDE_std": 3194.3009929110153,
+        "minFDE_turn_std": 1812.5329702341423,
+        "avgFDE_turn_std": 4270.782267410372
+      },
+      "latency": {
+        "mean_ms": 31.863695804029703,
+        "std_ms": 0.07169745983523938,
+        "min_ms": 31.757561024278402,
+        "p50_ms": 31.863417709246278,
+        "p90_ms": 31.917332345619798,
+        "p95_ms": 32.052359357476234,
+        "p99_ms": 32.08536509424448,
+        "max_ms": 32.28930616751313,
+        "ms_per_window": 0.4978702469379641,
+        "windows_per_s": 2008.5554542579496
+      }
+    },
+    "fp16": {
+      "precision": "fp16",
+      "simulated": false,
+      "quantized_fraction": 1.0,
+      "size_mb": 9.631359100341797,
+      "accuracy": {
+        "minADE": 336.6718720013196,
+        "minFDE": 584.9880982607592,
+        "avgADE": 1047.427971139026,
+        "avgFDE": 2490.2835966882417,
+        "minFDE_turn": 1343.6385233397332,
+        "avgFDE_turn": 4976.402796701308,
+        "minADE_std": 548.2984486239191,
+        "minADE_p1": 52.20201148986816,
+        "minADE_p99": 2572.9809448242167,
+        "minFDE_std": 1167.3268839382954,
+        "minFDE_p1": 14.175071716308594,
+        "minFDE_p99": 5573.690332031247,
+        "avgADE_std": 1346.5616010616602,
+        "avgFDE_std": 3194.2555827514134,
+        "minFDE_turn_std": 1812.2212041464236,
+        "avgFDE_turn_std": 4270.501406777355
+      },
+      "latency": {
+        "mean_ms": 27.461206425447017,
+        "std_ms": 0.1422253853810744,
+        "min_ms": 27.33492199331522,
+        "p50_ms": 27.4441740475595,
+        "p90_ms": 27.514908695593476,
+        "p95_ms": 27.551451232284307,
+        "p99_ms": 27.86154734902084,
+        "max_ms": 29.354683123528957,
+        "ms_per_window": 0.42908135039760964,
+        "windows_per_s": 2330.5603915745737
+      }
+    }
+  }
+}
