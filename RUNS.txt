@@ -1,3 +1,11 @@
+AFTER SMOKE TEST:
+sbatch --dependency=afterany$IDS --job-name=collect_moe_e3 --partition=savio3_gpu --qos=gtx2080_gpu3_normal \
+--gres=gpu:GTX2080TI:1 --cpus-per-task=2 --time=00:10:00 --output=logs/%x_%j.out --wrap="$HOME/.conda/envs/adsb/bin/python \
+eval/collect_moelora.py --ckpt_dir finished_ckpt/7_moelora/smoke_e3 --eval_dir results/eval/stage_7_moelora/smoke_e3/runs --out_dir \
+results/eval/stage_7_moelora/smoke_e3"
+
+
+
 UNFINISHED:
 B=finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_04
 for P in int8 int4; do
