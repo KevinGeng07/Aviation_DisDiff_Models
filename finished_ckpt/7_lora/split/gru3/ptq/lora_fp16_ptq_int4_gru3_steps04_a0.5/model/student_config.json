@@ -17,6 +17,7 @@
     "ff_expansion": 3,
     "lora_rank": 16,
     "lora_alpha": 32,
+    "lora_input_dropout": 0.1,
     "lora_dropout": 0.05,
     "lora_blocks": null,
     "lora_dtype": "fp16"
