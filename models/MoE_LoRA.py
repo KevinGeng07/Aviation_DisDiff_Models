@@ -64,78 +64,97 @@ class LoRA_MLP(nn.Module):
 
 
 class MoE_Gate(nn.Module):
+    """Noisy top-k router (Shazeer et al. 2017): per token, softmax over the top_k expert logits,
+    zeros elsewhere. Gaussian noise (scale softplus(noise_linear(x))) is added in training only, so
+    eval routing is deterministic. Always runs in fp32 (tiny, and routing is sensitive to rounding).
+
+    After each training forward, `aux_loss` holds the Switch-Transformer load-balancing loss
+    n_experts · Σ_e f_e · P_e (f_e: share of routed slots that went to expert e, P_e: mean router
+    probability of e); it is 1 when the load is perfectly even, and keeps the experts from collapsing
+    onto a few."""
+
     def __init__(self, hidden_dim, n_experts, top_k):
         super().__init__()
-
-        self.gate_linear = nn.Linear(in_features=hidden_dim, out_features=n_experts, bias=False)
-        self.noise_linear = nn.Linear(in_features=hidden_dim, out_features=n_experts, bias=False)
-
-        self.top_k = top_k
+        if not 1 <= top_k <= n_experts:
+            raise ValueError(f"top_k {top_k} must be in 1..n_experts ({n_experts})")
+        self.gate_linear = nn.Linear(hidden_dim, n_experts, bias=False)
+        self.noise_linear = nn.Linear(hidden_dim, n_experts, bias=False)
+        self.n_experts, self.top_k = n_experts, top_k
+        self.aux_loss = None
 
     def forward(self, hidden_state):
-        logits = self.gate_linear(hidden_state)
-
+        x = hidden_state.float()
+        clean = self.gate_linear(x)
+        logits = clean
         if self.training:
-            # randn = uniform. like original implementation.
-            logits += torch.randn_like(logits) * F.softplus(self.noise_linear(hidden_state))
+            logits = clean + torch.randn_like(clean) * F.softplus(self.noise_linear(x))
+        vals, idx = torch.topk(logits, self.top_k, dim=-1)
+        mask = torch.zeros_like(logits).scatter_(-1, idx, F.softmax(vals, dim=-1))
+        if self.training:
+            flat = mask.reshape(-1, self.n_experts)
+            f = (flat > 0).float().mean(0) / self.top_k
+            P = F.softmax(clean, dim=-1).reshape(-1, self.n_experts).mean(0)
+            self.aux_loss = self.n_experts * (f * P).sum()
+        else:
+            self.aux_loss = None
+        return mask                                            # (..., n_experts), rows sum to 1
 
-        expert_vals, idx = torch.topk(logits, self.top_k, dim=-1)
 
-        expert_probs = F.softmax(expert_vals, dim=-1)
+class MoE_Adapter(nn.Module):
+    """Mixture of LoRA experts: Σ_e g_e(x) · scale · B_e(dropout(A_e(input_dropout(x)))), g = top-k router.
 
-        expert_mask = torch.zeros_like(logits)
-        expert_mask.scatter_(-1, idx, expert_probs)
+    All experts are computed densely in two batched einsums (the experts are tiny: n·rank is at most
+    a few hundred, far cheaper than gathering tokens per expert) and the unselected ones get weight 0,
+    so the output is exactly the sparse top-k mixture. Every B_e starts at zero → output 0 at init.
+    dtype "fp16" / "bf16": expert matmuls in that precision (fp32 master weights), router in fp32."""
 
-        return expert_mask
-
-
-
-class MoE_LoRA(nn.Module):
-    def __init__(self, n_experts, top_k, base_mlp, hidden_dim, alpha, rank, dropout=0.1):
+    def __init__(self, hidden_dim, n_experts, top_k, alpha, rank, dropout=0.05, dtype="fp32", input_dropout=0.1):
         super().__init__()
-
-        self.base = base_mlp
-        for p in self.base.parameters(): # freeze base MLP parameters.
-            p.requires_grad = False
-
-        self.experts = nn.ModuleList([MLP_LoRA(hidden_dim, alpha, rank, dropout) for _ in range(n_experts)])
-
+        if dtype not in LORA_DTYPES:
+            raise ValueError(f"LoRA dtype {dtype!r}; choose from {list(LORA_DTYPES)}")
+        self.compute_dtype = LORA_DTYPES[dtype]
+        self.scale = alpha / rank
+        self.input_dropout = nn.Dropout(p=input_dropout)
+        self.dropout = nn.Dropout(p=dropout)
+        self.A = nn.Parameter(torch.empty(n_experts, rank, hidden_dim))
+        self.B = nn.Parameter(torch.zeros(n_experts, hidden_dim, rank))
+        for e in range(n_experts):                             # same init as nn.Linear / MLP_LoRA
+            nn.init.kaiming_uniform_(self.A.data[e], a=math.sqrt(5))
         self.gate = MoE_Gate(hidden_dim, n_experts, top_k)
 
     def forward(self, hidden_state):
-        static_state = self.base(hidden_state)
+        g = self.gate(hidden_state)                            # (..., E) fp32
+        dt = self.compute_dtype or hidden_state.dtype
+        h = self.input_dropout(hidden_state).to(dt)
+        low = torch.einsum("...d,erd->...er", h, self.A.to(dt))
+        low = self.dropout(low) * g.to(dt).unsqueeze(-1)       # weight each expert's rank-r code
+        out = torch.einsum("...er,edr->...d", low, self.B.to(dt))
+        return (self.scale * out).to(hidden_state.dtype)
 
-        dynamic_state = torch.zeros_like(hidden_state)
 
-        moe_probs = self.gate(hidden_state)
-        for idx in range(len(self.experts)):
-            selected = moe_probs[..., idx] > 0 # representes the selected samples.
-            print(selected.shape)
-            
-            if not selected.any(): continue
+class MoE_LoRA(nn.Module):
+    """Frozen base MLP + a MoE_Adapter in parallel: base(x) + lora(x). Same layout as LoRA_MLP
+    (frozen `base`, adapter under `lora`), so freezing / quantize_base / lora_state_dict treat both alike."""
 
-            # selecting samples for every expert causes sparsity over zeroing tokens (dense multiplication). 
-            weights = moe_probs[..., idx][selected].unsqueeze(-1)
-            dynamic_state[selected] += self.experts[idx](hidden_state[selected]) * weights
+    def __init__(self, n_experts, top_k, base_mlp, hidden_dim, alpha, rank, dropout=0.05, dtype="fp32",
+                 input_dropout=0.1):
+        super().__init__()
+        self.base = base_mlp
+        for p in self.base.parameters():
+            p.requires_grad = False
+        self.lora = MoE_Adapter(hidden_dim, n_experts, top_k, alpha, rank, dropout, dtype, input_dropout)
 
-        return static_state + dynamic_state
+    def forward(self, hidden_state):
+        return self.base(hidden_state) + self.lora(hidden_state)
 
 
 if __name__ == "__main__":
-    from torchinfo import summary
-
-    model = MoE_LoRA(
-        n_experts=8,
-        top_k=2,
-        base_mlp=nn.Sequential(
-            nn.Linear(100, 256),
-            nn.GELU(),
-            nn.Linear(256, 100)
-        ),
-        hidden_dim=100,
-        alpha=8,
-        rank=16,
-        dropout=0.1
-    )
-
-    summary(model, input_size=(16, 1, 64, 100))
+    base = nn.Sequential(nn.Linear(100, 256), nn.GELU(), nn.Linear(256, 100))
+    for dt in ("fp32", "fp16"):
+        m = MoE_LoRA(n_experts=8, top_k=2, base_mlp=base, hidden_dim=100, alpha=32, rank=16, dtype=dt)
+        x = torch.randn(4, 43, 100)
+        assert torch.allclose(m(x), base(x))                   # B = 0 → identical to the base at init
+        nn.init.normal_(m.lora.B)
+        m.train(); y = m(x)
+        print(dt, y.shape, y.dtype, "aux", round(m.lora.gate.aux_loss.item(), 3),
+              "| experts/token", int((m.lora.gate(x) > 0).sum(-1).max()))

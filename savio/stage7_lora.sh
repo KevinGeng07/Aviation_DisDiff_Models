@@ -4,7 +4,7 @@
 #   1. training/train_lora.py   rounds the base to $QUANT once, freezes it, trains LoRA in $LORA_DTYPE
 #                               → finished_ckpt/7_lora/lora_<dtype>_<base>/model/best.pt
 #   2. eval/precision_eval.py   scores the deployed model (its "fp32" row = rounded base + LoRA)
-#                               → results/eval/stage_7_lora_ptq/runs/<run name>_<N>step.json
+#                               → $EVAL_DIR/<run name>_<N>step.json (default results/eval/stage_7_lora_ptq/runs)
 #
 # Usage (on Savio, from the repo root):
 #   B=finished_ckpt/6_qat/qat_int8_progressive_4_256_a0.5/model
@@ -15,6 +15,7 @@
 #   GRU3: add CONFIG=configs/LoRAs/gru3_1L_256_lora_r16.json
 #   One LoRA shared by every FFN: CONFIG=configs/LoRAs/swi_dit_4L_256_shared_lora.json (rank/alpha in it)
 #   fp32 / fp16 base: BASE = the progressive round (…/steps_04) with QUANT=none / QUANT=fp16
+#   MoE-LoRA: EXPERTS=8,TOP_K=2,RANK=16 (alpha = 2·rank) and EVAL_DIR=results/eval/stage_7_moelora/runs
 # Resubmitting the same command resumes (training from last.pt; eval skips finished variants).
 # ---------------------------------------------------------------------------
 #SBATCH --job-name=stage7_lora
@@ -52,12 +53,15 @@ EPOCHS=${EPOCHS:-10}
 LR=${LR:-1e-4}
 BATCH_SIZE=${BATCH_SIZE:-256}
 SEED=${SEED:-42}
+EVAL_DIR=${EVAL_DIR:-results/eval/stage_7_lora_ptq/runs}
 
 
 $PYTHON -c "import torch; print('torch', torch.__version__, '| CUDA', torch.cuda.is_available(), '|', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'cpu')" \
     || { echo "Environment check failed (see .err log)"; exit 1; }
 ARGS=(--nc_path $NC_PATH --config "$CONFIG" --base "$BASE" --base_quant $QUANT --group_size $GROUP_SIZE
       --lora_dtype $LORA_DTYPE --target $TARGET --teacher "$TEACHER")
+[ -n "$EXPERTS" ] && ARGS+=(--lora_experts $EXPERTS --lora_top_k ${TOP_K:-2})   # MoE-LoRA
+[ -n "$RANK" ] && ARGS+=(--lora_rank $RANK)
 # output folder: lora[_shared][_r<rank>a<alpha>]_<dtype>_<base>[_<prec>base], named by train_lora.py
 OUT=${OUTPUT_DIR:-$($PYTHON training/train_lora.py "${ARGS[@]}" --print_out_dir | tail -1)}
 [ -n "$OUT" ] || { echo "Could not work out the output folder"; exit 1; }
@@ -69,7 +73,7 @@ $PYTHON -u training/train_lora.py "${ARGS[@]}" --epochs $EPOCHS --lr $LR \
 
 echo "=== Eval of the LoRA model (fp32 row = ${QUANT} base + ${LORA_DTYPE} LoRA, as deployed) ==="
 $PYTHON -u eval/precision_eval.py "$OUT" --precisions fp32 --no_latency \
-    --out_dir results/eval/stage_7_lora_ptq/runs --nc_path $NC_PATH --num_workers ${SLURM_CPUS_PER_TASK:-2}
+    --out_dir "$EVAL_DIR" --nc_path $NC_PATH --num_workers ${SLURM_CPUS_PER_TASK:-2}
 STATUS=$?
 echo "Job finished at $(date) with exit code $STATUS"
 exit $STATUS

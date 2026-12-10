@@ -81,6 +81,12 @@ def run_name(cfg, target="two_step"):
     folder names)."""
     m, quant, base = cfg["model"], cfg.get("base_quant"), str(cfg["base_checkpoint"])
     r, a = m.get("lora_rank", 16), m.get("lora_alpha", 32)
+    if m.get("lora_experts"):       # moelora_n<experts>_k<top k>_r<rank>_<dtype>_<base>[_<prec>base]
+        return (f"moelora_n{m['lora_experts']}_k{m.get('lora_top_k', 2)}_r{r}"
+                + ("" if a == 2 * r else f"a{a:g}")
+                + f"_{m.get('lora_dtype', 'fp32')}_{base_label(base)}"
+                + (f"_{quant}base" if quant and quant not in base else "")
+                + ("" if target == "two_step" else f"_{target}"))
     return ("lora" + ("_shared" if m.get("lora_shared") else "")
             + ("" if (r, a) == (16, 32) else f"_r{r}a{a:g}")
             + f"_{m.get('lora_dtype', 'fp32')}_{base_label(base)}"
@@ -95,9 +101,12 @@ def resolve_config(args):
     if args.base_quant is not None:
         cfg["base_quant"] = None if args.base_quant == "none" else args.base_quant
     cfg["base_group_size"] = args.group_size
-    for k in ("lora_dtype", "lora_rank", "lora_alpha"):
+    for k in ("lora_dtype", "lora_rank", "lora_alpha", "lora_experts", "lora_top_k"):
         if getattr(args, k) is not None:
             cfg["model"][k] = getattr(args, k)
+    m = cfg["model"]
+    if args.lora_rank is not None and args.lora_alpha is None:
+        m["lora_alpha"] = 2 * m["lora_rank"]        # keep alpha / rank = 2 (the r16 / a32 default)
     return cfg
 
 
@@ -229,6 +238,9 @@ def main(args):
         total, n_batches = 0.0, 0
         for batch in train_loader:
             loss = batch_loss(model, batch)
+            aux = model.moe_aux_loss()
+            if aux is not None:                     # MoE-LoRA: keep the routers' load balanced
+                loss = loss + args.moe_aux_weight * aux
             optimizer.zero_grad()
             scaler.scale(loss).backward()
             scaler.unscale_(optimizer)
@@ -290,6 +302,9 @@ def build_parser():
     p.add_argument("--lora_dtype", choices=("fp32", "fp16", "bf16"), default=None)
     p.add_argument("--lora_rank", type=int, default=None)
     p.add_argument("--lora_alpha", type=float, default=None)
+    p.add_argument("--lora_experts", type=int, default=None, help="MoE-LoRA: experts per FFN")
+    p.add_argument("--lora_top_k", type=int, default=None, help="MoE-LoRA: experts per token")
+    p.add_argument("--moe_aux_weight", type=float, default=0.01, help="MoE-LoRA load-balancing loss weight")
     p.add_argument("--target", choices=("two_step", "match"), default="two_step")
     p.add_argument("--teacher", required=True,
                    help="two_step: the 2N-step model (…/steps_08); match: the fp32 N-step model")

@@ -1,7 +1,11 @@
 """
-Collect the stage 7 LoRA test evals into one file per (LoRA type, architecture), no GPU needed:
+Collect the stage 7 LoRA test evals into one file per (LoRA type, base method), no GPU needed:
 
-    results/eval/stage_7_lora/{split,shared}_{4_256,gru3}.json
+    results/eval/stage_7_lora/{split,shared}_{ptq,qat}.json
+
+Each file holds both architectures (4_256, gru3), each with its 4 configurations
+(int8 / int4 base x fp32 / fp16 LoRA) and the no-LoRA references for that method
+(ptq files: fp32, PTQ int8, PTQ int4; qat files: fp32, QAT int8, QAT int4).
 
 Runs are found by walking the checkpoint tree (no hard-coded list):
 
@@ -15,9 +19,9 @@ and each run's eval JSON (eval/precision_eval.py, "fp32" row = rounded base + Lo
 read from results/eval/stage_7_lora/runs/<kind>/<run>_4step.json (where the Savio command at the
 bottom of this docstring writes it).
 
-Every file also holds the no-LoRA references for that architecture: fp32, PTQ int8, PTQ int4 (the
-base model's precision sweep) and QAT int8 / int4 (stage 6 QAT runs), so each LoRA row can be read
-against the base it started from. All numbers: test split, ground-truth trajectories.
+The references come from the base model's precision sweep (fp32, PTQ int8 / int4) and the stage 6
+QAT runs (QAT int8 / int4), so each LoRA row can be read against the base it started from.
+All numbers: test split, ground-truth trajectories.
 
 Each run is checked before it is used: its student_config.json must match its name (base arch,
 base_quant, lora_dtype, shared/split). Mismatches are reported under "invalid" and left out.
@@ -110,7 +114,10 @@ def check(run_dir, m):
     return problems
 
 
-def collect(kind, arch):
+METHODS = ("ptq", "qat")
+
+
+def collect(kind, arch, method):
     rows, missing, invalid = {}, {}, {}
     for run_dir in sorted((CKPT / kind / arch).glob("*/*")):
         if not run_dir.is_dir():
@@ -121,7 +128,9 @@ def collect(kind, arch):
             invalid[rel] = ["name does not follow [shared]lora_<dtype>_<ptq|qat>_<prec>_<arch>_steps04_a0.5 "
                             "or sits in the wrong folder"]
             continue
-        key = f"{m['method']} {m['prec']} base + {m['dtype']} LoRA"
+        if m["method"] != method:
+            continue
+        key = f"{m['prec']}_base+{m['dtype']}_lora"
         if (problems := check(run_dir, m)):
             invalid[rel] = problems
             continue
@@ -142,22 +151,33 @@ def main(args):
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     cols = ("minADE", "minFDE", "avgFDE", "minFDE_turn")
+    order = [f"{p}_base+{d}_lora" for p in ("int8", "int4") for d in ("fp32", "fp16")]
+    refs_all = {arch: references(arch) for arch in ARCHS}
     for kind in KINDS:
-        for arch in ARCHS:
-            refs = references(arch)
-            rows, missing, invalid = collect(kind, arch)
-            out = out_dir / f"{kind}_{arch}.json"
-            out.write_text(json.dumps({"lora": kind, "arch": arch, "steps": 4, "split": "test (ground truth)",
-                                       "references": refs, "configs": rows,
-                                       "missing": missing, "invalid": invalid}, indent=2) + "\n")
-            print(f"\n== {out}  ({len(rows)} evaluated, {len(missing)} missing, {len(invalid)} invalid)")
-            print(f"  {'config':32} {'MB':>6} " + " ".join(f"{c:>11}" for c in cols))
-            for k, r in {**refs, **rows}.items():
-                print(f"  {k:32} {r.get('size_mb') or 0:6.2f} " + " ".join(f"{r[c]:11.1f}" for c in cols))
-            for k, v in missing.items():
-                print(f"  MISSING  {k}: {v['expected_eval']}")
-            for k, v in invalid.items():
-                print(f"  INVALID  {k}: {'; '.join(v)}")
+        for method in METHODS:
+            models, n_rows = {}, 0
+            for arch in ARCHS:
+                refs = {k: v for k, v in refs_all[arch].items()
+                        if k.startswith("fp32") or method.upper() in k}
+                rows, missing, invalid = collect(kind, arch, method)
+                rows = {k: rows[k] for k in order if k in rows}
+                n_rows += len(rows)
+                models[arch] = {"references": refs, "configs": rows, "missing": missing, "invalid": invalid}
+            out = out_dir / f"{kind}_{method}.json"
+            out.write_text(json.dumps({"lora": kind, "method": method, "steps": 4,
+                                       "split": "test (ground truth)", "models": models}, indent=2) + "\n")
+            print(f"\n== {out}  ({n_rows}/{4 * len(ARCHS)} configs)")
+            for arch, m in models.items():
+                print(f"  [{arch}]  {'config':26} {'MB':>6} " + " ".join(f"{c:>11}" for c in cols))
+                for k, r in {**m["references"], **m["configs"]}.items():
+                    print(f"  {'':8} {k:26} {r.get('size_mb') or 0:6.2f} "
+                          + " ".join(f"{r[c]:11.1f}" for c in cols))
+                if not m["configs"] and not m["missing"]:
+                    print(f"  {'':8} (no {kind} {method} runs in finished_ckpt/7_lora/{kind}/{arch}/{method}/)")
+                for k, v in m["missing"].items():
+                    print(f"  {'':8} MISSING  {k}: {v['expected_eval']}")
+                for k, v in m["invalid"].items():
+                    print(f"  {'':8} INVALID  {k}: {'; '.join(v)}")
 
 
 if __name__ == "__main__":

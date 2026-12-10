@@ -23,7 +23,9 @@ Config (configs/LoRAs/*.json), loaded with models/registry.py like every other m
                "lora_input_dropout": 0.1,             # dropout on h before A
                "lora_dropout": 0.05, "lora_blocks": null,             # between A and B; null = every block
                "lora_dtype": "fp32",        # or "fp16": adapter weights + matmuls in fp16
-               "lora_shared": false}}       # true: ONE A/B pair used by every adapted FFN
+               "lora_shared": false,        # true: ONE A/B pair used by every adapted FFN
+               "lora_experts": null,        # int: mixture of LoRA experts per FFN (MoE_Adapter), each rank lora_rank
+               "lora_top_k": 2}}            #   experts each token is routed to
 
 Usage:
     from models.Swi_DiT_LoRA import from_config
@@ -42,7 +44,7 @@ from pathlib import Path
 import torch
 import torch.nn as nn
 
-from models.MoE_LoRA import LoRA_MLP
+from models.MoE_LoRA import LoRA_MLP, MoE_LoRA
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -50,7 +52,10 @@ ROOT = Path(__file__).resolve().parent.parent
 class LoRAMixin:
     """Methods added to the base TrajectoryDiT class (see TrajectoryDiT() below)."""
 
-    def _add_lora(self, rank, alpha, dropout, blocks, dtype, input_dropout, shared=False):
+    def _add_lora(self, rank, alpha, dropout, blocks, dtype, input_dropout, shared=False, experts=None, top_k=2):
+        if experts and shared:
+            raise ValueError("lora_experts and lora_shared can't be combined")
+        self.lora_experts, self.lora_top_k = experts, top_k
         n_blocks = len(self.blocks)
         self.lora_blocks = list(range(n_blocks)) if blocks is None else list(blocks)
         bad = [i for i in self.lora_blocks if not 0 <= i < n_blocks]
@@ -62,7 +67,10 @@ class LoRAMixin:
             for name, child in list(block.named_children()):
                 if type(child).__name__ == "SwiGLU":
                     d_model = next(m.in_features for m in child.modules() if isinstance(m, nn.Linear))
-                    wrapped = self.wrap_ff(child, d_model, rank, alpha, dropout, dtype, input_dropout, adapter)
+                    if experts:
+                        wrapped = MoE_LoRA(experts, top_k, child, d_model, alpha, rank, dropout, dtype, input_dropout)
+                    else:
+                        wrapped = self.wrap_ff(child, d_model, rank, alpha, dropout, dtype, input_dropout, adapter)
                     if shared:
                         adapter = wrapped.lora          # every later FFN reuses this one A/B pair
                     setattr(block, name, wrapped)
@@ -123,6 +131,11 @@ class LoRAMixin:
                 params[n].copy_(fake_quant(params[n], prec, group_size).to(params[n].dtype))
         return targets
 
+    def moe_aux_loss(self):
+        """Mean load-balancing loss of every MoE router from the last training forward (0 if none)."""
+        losses = [m.aux_loss for m in self.modules() if getattr(m, "aux_loss", None) is not None]
+        return torch.stack(losses).mean() if losses else None
+
     def trainable_parameters(self):
         return [p for p in self.parameters() if p.requires_grad]
 
@@ -136,7 +149,7 @@ _CLASSES = {}
 
 def TrajectoryDiT(base_arch="swi_dit", lora_rank=16, lora_alpha=32, lora_dropout=0.05,
                   lora_blocks=None, lora_dtype="fp32", lora_input_dropout=0.1, lora_shared=False,
-                  **base_kwargs):
+                  lora_experts=None, lora_top_k=2, **base_kwargs):
     """The base arch's TrajectoryDiT(**base_kwargs) with LoRA added (registry entry point)."""
     from models.registry import ARCHS
     if base_arch == "swi_dit_lora" or base_arch not in ARCHS:
@@ -146,7 +159,7 @@ def TrajectoryDiT(base_arch="swi_dit", lora_rank=16, lora_alpha=32, lora_dropout
         _CLASSES[base_arch] = type(f"LoRA_{Base.__module__.split('.')[-1]}", (LoRAMixin, Base), {})
     model = _CLASSES[base_arch](**base_kwargs)
     model._add_lora(lora_rank, lora_alpha, lora_dropout, lora_blocks, lora_dtype, lora_input_dropout,
-                    lora_shared)
+                    lora_shared, lora_experts, lora_top_k)
     return model
 
 
@@ -171,7 +184,7 @@ def from_config(config, device="cpu"):
     n_train = sum(p.numel() for p in model.trainable_parameters())
     n_all = sum(p.numel() for p in model.parameters())
     print(f"LoRA on {cfg['model'].get('base_arch', 'swi_dit')}: base {base} (epoch {ckpt.get('epoch')}) | "
-          f"{'ONE shared adapter on' if model.lora_shared else 'adapters on'} {model.lora_paths} | {n_train:,} trainable / {n_all:,} params ({n_train / n_all:.2%})"
+          f"{'ONE shared adapter on' if model.lora_shared else f'MoE-LoRA ({model.lora_experts} experts, top-{model.lora_top_k}) on' if model.lora_experts else 'adapters on'} {model.lora_paths} | {n_train:,} trainable / {n_all:,} params ({n_train / n_all:.2%})"
           + (f" | base {quant} ({len(targets)} weight tensors)" if quant else " | base fp32")
           + f" | LoRA {cfg['model'].get('lora_dtype', 'fp32')}")
     return model, ckpt.get("n_steps")
