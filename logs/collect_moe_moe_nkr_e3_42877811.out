@@ -1,0 +1,39 @@
+
+== results/eval/stage_7_moelora/moe_nkr_e3/4_256.json
+  [int8] 0 evaluated, 0 missing | best None
+  config                             ep    total   active      minADE      minFDE      avgFDE minFDE_turn
+  fp32 (no LoRA)                                                333.4       584.9      2486.1      1345.8
+  int8 PTQ (no LoRA)                                            345.9       586.5      2497.0      1343.5
+  int8 PTQ + LoRA r16 (split)                                   334.4       584.6      2488.0      1344.6
+  [int4] 15 evaluated, 0 missing | best n8_k4_r16_fp16
+  config                             ep    total   active      minADE      minFDE      avgFDE minFDE_turn
+  fp32 (no LoRA)                                                333.4       584.9      2486.1      1345.8
+  int4 PTQ (no LoRA)                                           1198.2      1008.0      3193.4      1550.1
+  int4 PTQ + LoRA r16 (split)                                   436.5       613.0      2549.6      1362.4
+  plain_r128_fp16                   3/3  262,144  262,144       426.3       609.6      2542.7      1360.3
+  plain_r32_fp16                    3/3   65,536   65,536       447.7       618.8      2555.1      1366.7
+  plain_r64_fp16                    3/3  131,072  131,072       435.5       612.9      2547.8      1361.0
+  n4_k2_r16_fp16                    3/3  135,168   69,632       429.5       605.2      2537.1      1356.9
+  n4_k2_r8_fp16                     3/3   69,632   36,864       451.6       613.4      2551.2      1362.8
+  n4_k4_r16_fp16                    3/3  135,168  135,168       421.9       606.5      2536.4      1361.9
+  n4_k4_r8_fp16                     3/3   69,632   69,632       440.2       611.8      2545.3      1362.8
+  n6_k2_r16_fp16                    3/3  202,752   71,680       423.5       604.8      2533.8      1358.7
+  n6_k2_r8_fp16                     3/3  104,448   38,912       442.7       609.1      2544.5      1362.0
+  n6_k4_r16_fp16                    3/3  202,752  137,216       415.0       602.8      2530.0      1358.2
+  n6_k4_r8_fp16                     3/3  104,448   71,680       431.6       607.4      2540.5      1360.2
+  n8_k2_r16_fp16                    2/3  270,336   73,728       420.7       604.0      2533.7      1360.9
+  n8_k2_r8_fp16                     3/3  139,264   40,960       435.8       607.1      2538.9      1357.7
+  n8_k4_r16_fp16                    2/3  270,336  139,264       413.3       602.7      2528.3      1360.7
+  n8_k4_r8_fp16                     3/3  139,264   73,728       426.7       605.1      2531.5      1356.5
+
+== results/eval/stage_7_moelora/moe_nkr_e3/gru3.json
+  [int8] 0 evaluated, 0 missing | best None
+  config                             ep    total   active      minADE      minFDE      avgFDE minFDE_turn
+  fp32 (no LoRA)                                                329.0       573.6      2430.4      1333.8
+  int8 PTQ (no LoRA)                                            350.4       576.6      2441.5      1336.5
+  int8 PTQ + LoRA r16 (split)                                   330.0       573.9      2433.7      1334.6
+  [int4] 0 evaluated, 0 missing | best None
+  config                             ep    total   active      minADE      minFDE      avgFDE minFDE_turn
+  fp32 (no LoRA)                                                329.0       573.6      2430.4      1333.8
+  int4 PTQ (no LoRA)                                           1423.0      1219.1      3606.8      1852.7
+  int4 PTQ + LoRA r16 (split)                                   437.3       616.3      2530.0      1363.9

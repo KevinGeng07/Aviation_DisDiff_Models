@@ -1,0 +1,27 @@
+{
+  "name": "moelora_n6_k2_r16_fp16_progressive_4_256_a0.5_4step_int4base",
+  "arch": "swi_dit_lora",
+  "base_checkpoint": "finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_04",
+  "base_ckpt_name": "best.pt",
+  "model": {
+    "base_arch": "swi_dit",
+    "obs_len": 43,
+    "fut_len": 43,
+    "in_dim": 6,
+    "d_model": 256,
+    "n_heads": 8,
+    "n_layers": 4,
+    "dropout": 0.1,
+    "ff_expansion": 3,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_input_dropout": 0.1,
+    "lora_dropout": 0.05,
+    "lora_blocks": null,
+    "lora_dtype": "fp16",
+    "lora_experts": 6,
+    "lora_top_k": 2
+  },
+  "base_quant": "int4",
+  "base_group_size": 64
+}
