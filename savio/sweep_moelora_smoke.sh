@@ -8,6 +8,9 @@
 #   bash savio/sweep_moelora_smoke.sh
 # Override any setting on the command line, e.g.:
 #   QUANT=int8 LORA_DTYPE=fp32 EPOCHS=5 TAG=smoke_int8_e5 bash savio/sweep_moelora_smoke.sh
+# CONFIGS="n:k:r ..." runs exactly those MoE configs instead of the EXPERTS x TOP_K x RANK grid;
+# PLAIN_RANKS="16 32 ..." also trains plain (split) LoRA controls at those ranks, same settings:
+#   TAG=moe_budget_e3 CONFIGS="4:1:8 4:2:8 8:2:4" PLAIN_RANKS="16 32 64" bash savio/sweep_moelora_smoke.sh
 # ---------------------------------------------------------------------------
 set -e
 
@@ -20,6 +23,12 @@ TIME=${TIME:-01:30:00}
 EXPERTS_LIST=${EXPERTS_LIST:-"8 12 16"}
 TOP_K_LIST=${TOP_K_LIST:-"2 4 6"}
 RANK_LIST=${RANK_LIST:-"8 16 24"}
+PLAIN_RANKS=${PLAIN_RANKS:-}
+if [ -z "$CONFIGS" ]; then
+  for N in $EXPERTS_LIST; do for K in $TOP_K_LIST; do for R in $RANK_LIST; do
+    CONFIGS="$CONFIGS $N:$K:$R"
+  done; done; done
+fi
 
 if [ "$ARCH" = gru3 ]; then
   G=finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model
@@ -36,18 +45,23 @@ OUT_DIR=results/eval/stage_7_moelora/$TAG
 mkdir -p logs
 
 IDS=
-for N in $EXPERTS_LIST; do
-  for K in $TOP_K_LIST; do
-    for R in $RANK_LIST; do
-      RUN=moelora_n${N}_k${K}_r${R}_${LORA_DTYPE}_ptq_${QUANT}_${ARCH}_steps04_a0.5
-      J=$(sbatch --parsable --time=$TIME --job-name=moe_${TAG}_n${N}k${K}r${R} \
-        --export=ALL,CONFIG=$CONFIG,QUANT=$QUANT,LORA_DTYPE=$LORA_DTYPE,EXPERTS=$N,TOP_K=$K,RANK=$R,EPOCHS=$EPOCHS,TEACHER=$G/steps_08,OUTPUT_DIR=$CKPT_DIR/$ARCH/ptq/$RUN/model,EVAL_DIR=$EVAL_DIR \
-        savio/stage7_lora.sh $G/steps_04)
-      J=${J%%;*}
-      IDS=$IDS:$J
-      echo "submitted $J  $RUN"
-    done
-  done
+submit() {   # submit <job name> <run folder name> <extra exports>
+  local J
+  J=$(sbatch --parsable --time=$TIME --job-name=$1 \
+    --export=ALL,CONFIG=$CONFIG,QUANT=$QUANT,LORA_DTYPE=$LORA_DTYPE,EPOCHS=$EPOCHS,TEACHER=$G/steps_08,OUTPUT_DIR=$CKPT_DIR/$ARCH/ptq/$2/model,EVAL_DIR=$EVAL_DIR,$3 \
+    savio/stage7_lora.sh $G/steps_04)
+  J=${J%%;*}
+  IDS=$IDS:$J
+  echo "submitted $J  $2"
+}
+for C in $CONFIGS; do
+  IFS=: read N K R <<< "$C"
+  [ -n "$R" ] && [ "$K" -le "$N" ] || { echo "bad config $C (want n:k:r with k <= n)"; exit 1; }
+  submit moe_${TAG}_n${N}k${K}r${R} moelora_n${N}_k${K}_r${R}_${LORA_DTYPE}_ptq_${QUANT}_${ARCH}_steps04_a0.5 \
+    EXPERTS=$N,TOP_K=$K,RANK=$R
+done
+for R in $PLAIN_RANKS; do
+  submit lora_${TAG}_r${R} lora_r${R}_${LORA_DTYPE}_ptq_${QUANT}_${ARCH}_steps04_a0.5 RANK=$R
 done
 
 C=$(sbatch --parsable --dependency=afterany$IDS --job-name=collect_moe_$TAG \
