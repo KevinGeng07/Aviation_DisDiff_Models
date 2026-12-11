@@ -68,10 +68,11 @@ class MoE_Gate(nn.Module):
     zeros elsewhere. Gaussian noise (scale softplus(noise_linear(x))) is added in training only, so
     eval routing is deterministic. Always runs in fp32 (tiny, and routing is sensitive to rounding).
 
-    After each training forward, `aux_loss` holds the Switch-Transformer load-balancing loss
+    Each training forward records the Switch-Transformer load-balancing loss
     n_experts · Σ_e f_e · P_e (f_e: share of routed slots that went to expert e, P_e: mean router
     probability of e); it is 1 when the load is perfectly even, and keeps the experts from collapsing
-    onto a few."""
+    onto a few. `aux_loss` is the mean over the forwards since the last pop_aux_loss() (a shared
+    MoE-LoRA calls one gate once per adapted FFN, so every call counts, not just the last)."""
 
     def __init__(self, hidden_dim, n_experts, top_k):
         super().__init__()
@@ -80,7 +81,16 @@ class MoE_Gate(nn.Module):
         self.gate_linear = nn.Linear(hidden_dim, n_experts, bias=False)
         self.noise_linear = nn.Linear(hidden_dim, n_experts, bias=False)
         self.n_experts, self.top_k = n_experts, top_k
-        self.aux_loss = None
+        self._aux = []
+
+    @property
+    def aux_loss(self):
+        return torch.stack(self._aux).mean() if self._aux else None
+
+    def pop_aux_loss(self):
+        """aux_loss, then forget it (call once per training step)."""
+        loss, self._aux = self.aux_loss, []
+        return loss
 
     def forward(self, hidden_state):
         x = hidden_state.float()
@@ -89,15 +99,22 @@ class MoE_Gate(nn.Module):
         if self.training:
             logits = clean + torch.randn_like(clean) * F.softplus(self.noise_linear(x))
         vals, idx = torch.topk(logits, self.top_k, dim=-1)
-        mask = torch.zeros_like(logits).scatter_(-1, idx, F.softmax(vals, dim=-1))
+        if self.top_k == 1:
+            # Switch-style: the chosen expert's probability under the softmax over ALL experts. A
+            # softmax over the single top value is always 1, which would leave the router with no
+            # gradient from the task loss (only the balancing loss would train it).
+            w = F.softmax(logits, dim=-1).gather(-1, idx)
+        else:
+            w = F.softmax(vals, dim=-1)
+        mask = torch.zeros_like(logits).scatter_(-1, idx, w)
         if self.training:
             flat = mask.reshape(-1, self.n_experts)
             f = (flat > 0).float().mean(0) / self.top_k
             P = F.softmax(clean, dim=-1).reshape(-1, self.n_experts).mean(0)
-            self.aux_loss = self.n_experts * (f * P).sum()
+            self._aux.append(self.n_experts * (f * P).sum())
         else:
-            self.aux_loss = None
-        return mask                                            # (..., n_experts), rows sum to 1
+            self._aux = []
+        return mask                    # (..., n_experts); rows sum to 1 for top_k > 1, < 1 for top_k = 1
 
 
 class MoE_Adapter(nn.Module):
@@ -134,15 +151,17 @@ class MoE_Adapter(nn.Module):
 
 class MoE_LoRA(nn.Module):
     """Frozen base MLP + a MoE_Adapter in parallel: base(x) + lora(x). Same layout as LoRA_MLP
-    (frozen `base`, adapter under `lora`), so freezing / quantize_base / lora_state_dict treat both alike."""
+    (frozen `base`, adapter under `lora`), so freezing / quantize_base / lora_state_dict treat both alike.
+    adapter: an existing MoE_Adapter to reuse (one router + expert bank shared across several MLPs)."""
 
     def __init__(self, n_experts, top_k, base_mlp, hidden_dim, alpha, rank, dropout=0.05, dtype="fp32",
-                 input_dropout=0.1):
+                 input_dropout=0.1, adapter=None):
         super().__init__()
         self.base = base_mlp
         for p in self.base.parameters():
             p.requires_grad = False
-        self.lora = MoE_Adapter(hidden_dim, n_experts, top_k, alpha, rank, dropout, dtype, input_dropout)
+        self.lora = adapter if adapter is not None else \
+            MoE_Adapter(hidden_dim, n_experts, top_k, alpha, rank, dropout, dtype, input_dropout)
 
     def forward(self, hidden_state):
         return self.base(hidden_state) + self.lora(hidden_state)

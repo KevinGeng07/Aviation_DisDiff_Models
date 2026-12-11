@@ -1,0 +1,8 @@
+torch 2.14.1+cu130 | CUDA True | NVIDIA GeForce RTX 2080 Ti
+LoRA fp16 on int4 base finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_04 | config configs/LoRAs/swi_dit_4L_256_lora_r16.json | target two_step finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_08 | epochs 3 | lr 1e-4 → finished_ckpt/7_moelora/moe_budget_e3/4_256/ptq/moelora_n8_k6_r8_fp16_ptq_int4_4_256_steps04_a0.5/model
+NOTE: the base is not a QAT checkpoint, so its int4 rounding is plain PTQ
+LoRA on swi_dit: base /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_04/best.pt (epoch 9) | MoE-LoRA (8 experts, top-6) on ['blocks.0.ff', 'blocks.1.ff', 'blocks.2.ff', 'blocks.3.ff'] | 147,456 trainable / 5,164,294 params (2.86%) | base int4 (31 weight tensors) | LoRA fp16
+Weights: base 2.65 MB (int4) + LoRA 288 KB (fp16) = 2.93 MB (all-fp32 19.70 MB) | 4 Euler steps | split seed 42 → finished_ckpt/7_moelora/moe_budget_e3/4_256/ptq/moelora_n8_k6_r8_fp16_ptq_int4_4_256_steps04_a0.5/model
+Loaded finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_08/best.pt (epoch 9, val_fde 1002.580209350586) | {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Target: two_step from finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_08/best.pt
+val minFDE@5 (4 steps): int4 base, no LoRA 1652.9m | teacher at 4 steps 1004.6m

@@ -21,6 +21,7 @@ Usage (from the repo root):
         --eval_dir results/eval/stage_7_moelora/smoke_e3/runs --out_dir results/eval/stage_7_moelora/smoke_e3
 """
 import argparse
+import os
 import csv
 import json
 import re
@@ -51,7 +52,7 @@ def row(path, variant="fp32"):
     if not path.exists():
         return None
     res = json.loads(path.read_text())["results"].get(variant, {})
-    return {"file": str(path.relative_to(ROOT)), "size_mb": res.get("size_mb"), **res["accuracy"]} \
+    return {"file": os.path.relpath(path, ROOT), "size_mb": res.get("size_mb"), **res["accuracy"]} \
         if "accuracy" in res else None
 
 

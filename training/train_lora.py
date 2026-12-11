@@ -82,7 +82,7 @@ def run_name(cfg, target="two_step"):
     m, quant, base = cfg["model"], cfg.get("base_quant"), str(cfg["base_checkpoint"])
     r, a = m.get("lora_rank", 16), m.get("lora_alpha", 32)
     if m.get("lora_experts"):       # moelora_n<experts>_k<top k>_r<rank>_<dtype>_<base>[_<prec>base]
-        return (f"moelora_n{m['lora_experts']}_k{m.get('lora_top_k', 2)}_r{r}"
+        return ("moelora" + ("_shared" if m.get("lora_shared") else "") + f"_n{m['lora_experts']}_k{m.get('lora_top_k', 2)}_r{r}"
                 + ("" if a == 2 * r else f"a{a:g}")
                 + f"_{m.get('lora_dtype', 'fp32')}_{base_label(base)}"
                 + (f"_{quant}base" if quant and quant not in base else "")
