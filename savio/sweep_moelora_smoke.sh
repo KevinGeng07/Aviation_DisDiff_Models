@@ -65,7 +65,7 @@ for R in $PLAIN_RANKS; do
 done
 
 C=$(sbatch --parsable --dependency=afterany$IDS --job-name=collect_moe_$TAG \
-  --account=ac_mixedav --partition=savio3_gpu --qos=gtx2080_gpu3_normal \
+  --partition=savio3_gpu --qos=gtx2080_gpu3_normal \
   --gres=gpu:GTX2080TI:1 --cpus-per-task=2 --time=00:10:00 \
   --output=logs/%x_%j.out --error=logs/%x_%j.err \
   --wrap="$HOME/.conda/envs/adsb/bin/python eval/collect_moelora.py --ckpt_dir $CKPT_DIR --eval_dir $EVAL_DIR --out_dir $OUT_DIR")
