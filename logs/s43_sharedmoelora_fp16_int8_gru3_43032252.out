@@ -1,0 +1,114 @@
+torch 2.14.1+cu130 | CUDA True | NVIDIA GeForce RTX 2080 Ti
+LoRA fp16 on int8 base finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04 | config configs/LoRAs/gru3_1L_256_shared_lora.json | target two_step finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_08 | epochs 10 | lr 1e-4 → finished_ckpt/7_seed43/moelora/shared/gru3/ptq/sharedmoelora_n12_k6_r16_fp16_ptq_int8_gru3_steps04_a0.5/model
+NOTE: the base is not a QAT checkpoint, so its int8 rounding is plain PTQ
+LoRA on gru_swi_dit_3: base /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04/best.pt (epoch 18) | ONE shared MoE-LoRA (12 experts, top-6) on ['blocks.0.ff', 'blocks.1.ff_1', 'blocks.1.ff_2', 'blocks.1.ff_3'] | 104,448 trainable / 5,121,286 params (2.04%) | base int8 (31 weight tensors) | LoRA fp16
+Weights: base 4.91 MB (int8) + LoRA 204 KB (fp16) = 5.11 MB (all-fp32 19.54 MB) | 4 Euler steps | split seed 42 → finished_ckpt/7_seed43/moelora/shared/gru3/ptq/sharedmoelora_n12_k6_r16_fp16_ptq_int8_gru3_steps04_a0.5/model
+Loaded finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_08/best.pt (epoch 13, val_fde 985.4405288696289) | {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Target: two_step from finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_08/best.pt
+val minFDE@5 (4 steps): int8 base, no LoRA 1017.0m | teacher at 4 steps 998.1m
+    epoch 001 | batch 500/4,490 | loss 0.010424 | 7.4 it/s
+    epoch 001 | batch 1,000/4,490 | loss 0.010351 | 7.4 it/s
+    epoch 001 | batch 1,500/4,490 | loss 0.010330 | 7.4 it/s
+    epoch 001 | batch 2,000/4,490 | loss 0.010316 | 7.4 it/s
+    epoch 001 | batch 2,500/4,490 | loss 0.010308 | 7.4 it/s
+    epoch 001 | batch 3,000/4,490 | loss 0.010302 | 7.4 it/s
+    epoch 001 | batch 3,500/4,490 | loss 0.010298 | 7.4 it/s
+    epoch 001 | batch 4,000/4,490 | loss 0.010295 | 7.4 it/s
+  [LoRA fp16 on int8 base] epoch 001 | train 0.010293 | val 0.000159 | minFDE 1012.9m (no LoRA 1017.0m, teacher 998.1m)  ✓ best
+    epoch 002 | batch 500/4,490 | loss 0.010272 | 7.4 it/s
+    epoch 002 | batch 1,000/4,490 | loss 0.010271 | 7.4 it/s
+    epoch 002 | batch 1,500/4,490 | loss 0.010271 | 7.4 it/s
+    epoch 002 | batch 2,000/4,490 | loss 0.010271 | 7.4 it/s
+    epoch 002 | batch 2,500/4,490 | loss 0.010271 | 7.4 it/s
+    epoch 002 | batch 3,000/4,490 | loss 0.010271 | 7.4 it/s
+    epoch 002 | batch 3,500/4,490 | loss 0.010271 | 7.4 it/s
+    epoch 002 | batch 4,000/4,490 | loss 0.010271 | 7.4 it/s
+  [LoRA fp16 on int8 base] epoch 002 | train 0.010272 | val 0.000158 | minFDE 1012.8m (no LoRA 1017.0m, teacher 998.1m)  ✓ best
+    epoch 003 | batch 500/4,490 | loss 0.010269 | 7.4 it/s
+    epoch 003 | batch 1,000/4,490 | loss 0.010270 | 7.4 it/s
+    epoch 003 | batch 1,500/4,490 | loss 0.010271 | 7.4 it/s
+    epoch 003 | batch 2,000/4,490 | loss 0.010271 | 7.4 it/s
+    epoch 003 | batch 2,500/4,490 | loss 0.010271 | 7.4 it/s
+    epoch 003 | batch 3,000/4,490 | loss 0.010270 | 7.4 it/s
+    epoch 003 | batch 3,500/4,490 | loss 0.010271 | 7.4 it/s
+    epoch 003 | batch 4,000/4,490 | loss 0.010271 | 7.4 it/s
+  [LoRA fp16 on int8 base] epoch 003 | train 0.010271 | val 0.000156 | minFDE 1012.8m (no LoRA 1017.0m, teacher 998.1m)
+    epoch 004 | batch 500/4,490 | loss 0.010268 | 7.4 it/s
+    epoch 004 | batch 1,000/4,490 | loss 0.010270 | 7.4 it/s
+    epoch 004 | batch 1,500/4,490 | loss 0.010269 | 7.4 it/s
+    epoch 004 | batch 2,000/4,490 | loss 0.010269 | 7.4 it/s
+    epoch 004 | batch 2,500/4,490 | loss 0.010269 | 7.4 it/s
+    epoch 004 | batch 3,000/4,490 | loss 0.010269 | 7.4 it/s
+    epoch 004 | batch 3,500/4,490 | loss 0.010269 | 7.4 it/s
+    epoch 004 | batch 4,000/4,490 | loss 0.010269 | 7.4 it/s
+  [LoRA fp16 on int8 base] epoch 004 | train 0.010269 | val 0.000156 | minFDE 1012.5m (no LoRA 1017.0m, teacher 998.1m)  ✓ best
+    epoch 005 | batch 500/4,490 | loss 0.010267 | 7.4 it/s
+    epoch 005 | batch 1,000/4,490 | loss 0.010267 | 7.4 it/s
+    epoch 005 | batch 1,500/4,490 | loss 0.010267 | 7.4 it/s
+    epoch 005 | batch 2,000/4,490 | loss 0.010266 | 7.4 it/s
+    epoch 005 | batch 2,500/4,490 | loss 0.010267 | 7.4 it/s
+    epoch 005 | batch 3,000/4,490 | loss 0.010267 | 7.4 it/s
+    epoch 005 | batch 3,500/4,490 | loss 0.010267 | 7.4 it/s
+    epoch 005 | batch 4,000/4,490 | loss 0.010267 | 7.4 it/s
+  [LoRA fp16 on int8 base] epoch 005 | train 0.010267 | val 0.000155 | minFDE 1012.9m (no LoRA 1017.0m, teacher 998.1m)
+    epoch 006 | batch 500/4,490 | loss 0.010265 | 7.4 it/s
+    epoch 006 | batch 1,000/4,490 | loss 0.010265 | 7.4 it/s
+    epoch 006 | batch 1,500/4,490 | loss 0.010266 | 7.4 it/s
+    epoch 006 | batch 2,000/4,490 | loss 0.010266 | 7.4 it/s
+    epoch 006 | batch 2,500/4,490 | loss 0.010266 | 7.4 it/s
+    epoch 006 | batch 3,000/4,490 | loss 0.010266 | 7.4 it/s
+    epoch 006 | batch 3,500/4,490 | loss 0.010267 | 7.4 it/s
+    epoch 006 | batch 4,000/4,490 | loss 0.010267 | 7.4 it/s
+  [LoRA fp16 on int8 base] epoch 006 | train 0.010267 | val 0.000155 | minFDE 1012.9m (no LoRA 1017.0m, teacher 998.1m)
+    epoch 007 | batch 500/4,490 | loss 0.010274 | 7.4 it/s
+    epoch 007 | batch 1,000/4,490 | loss 0.010273 | 7.4 it/s
+    epoch 007 | batch 1,500/4,490 | loss 0.010270 | 7.4 it/s
+    epoch 007 | batch 2,000/4,490 | loss 0.010270 | 7.4 it/s
+    epoch 007 | batch 2,500/4,490 | loss 0.010269 | 7.4 it/s
+    epoch 007 | batch 3,000/4,490 | loss 0.010268 | 7.4 it/s
+    epoch 007 | batch 3,500/4,490 | loss 0.010268 | 7.4 it/s
+    epoch 007 | batch 4,000/4,490 | loss 0.010268 | 7.4 it/s
+  [LoRA fp16 on int8 base] epoch 007 | train 0.010268 | val 0.000155 | minFDE 1013.0m (no LoRA 1017.0m, teacher 998.1m)
+    epoch 008 | batch 500/4,490 | loss 0.010268 | 7.4 it/s
+    epoch 008 | batch 1,000/4,490 | loss 0.010265 | 7.4 it/s
+    epoch 008 | batch 1,500/4,490 | loss 0.010265 | 7.4 it/s
+    epoch 008 | batch 2,000/4,490 | loss 0.010265 | 7.4 it/s
+    epoch 008 | batch 2,500/4,490 | loss 0.010265 | 7.4 it/s
+    epoch 008 | batch 3,000/4,490 | loss 0.010264 | 7.4 it/s
+    epoch 008 | batch 3,500/4,490 | loss 0.010264 | 7.4 it/s
+    epoch 008 | batch 4,000/4,490 | loss 0.010264 | 7.4 it/s
+  [LoRA fp16 on int8 base] epoch 008 | train 0.010265 | val 0.000154 | minFDE 1012.8m (no LoRA 1017.0m, teacher 998.1m)
+    epoch 009 | batch 500/4,490 | loss 0.010262 | 7.4 it/s
+    epoch 009 | batch 1,000/4,490 | loss 0.010267 | 7.4 it/s
+    epoch 009 | batch 1,500/4,490 | loss 0.010266 | 7.4 it/s
+    epoch 009 | batch 2,000/4,490 | loss 0.010266 | 7.4 it/s
+    epoch 009 | batch 2,500/4,490 | loss 0.010265 | 7.4 it/s
+    epoch 009 | batch 3,000/4,490 | loss 0.010264 | 7.4 it/s
+    epoch 009 | batch 3,500/4,490 | loss 0.010265 | 7.4 it/s
+    epoch 009 | batch 4,000/4,490 | loss 0.010265 | 7.4 it/s
+  [LoRA fp16 on int8 base] epoch 009 | train 0.010265 | val 0.000154 | minFDE 1012.7m (no LoRA 1017.0m, teacher 998.1m)
+    epoch 010 | batch 500/4,490 | loss 0.010261 | 7.4 it/s
+    epoch 010 | batch 1,000/4,490 | loss 0.010262 | 7.4 it/s
+    epoch 010 | batch 1,500/4,490 | loss 0.010263 | 7.4 it/s
+    epoch 010 | batch 2,000/4,490 | loss 0.010263 | 7.4 it/s
+    epoch 010 | batch 2,500/4,490 | loss 0.010264 | 7.4 it/s
+    epoch 010 | batch 3,000/4,490 | loss 0.010264 | 7.4 it/s
+    epoch 010 | batch 3,500/4,490 | loss 0.010264 | 7.4 it/s
+    epoch 010 | batch 4,000/4,490 | loss 0.010264 | 7.4 it/s
+  [LoRA fp16 on int8 base] epoch 010 | train 0.010264 | val 0.000154 | minFDE 1012.7m (no LoRA 1017.0m, teacher 998.1m)
+Done: best val minFDE 1012.5m → finished_ckpt/7_seed43/moelora/shared/gru3/ptq/sharedmoelora_n12_k6_r16_fp16_ptq_int8_gru3_steps04_a0.5/model/best.pt
+=== Eval of the LoRA model (fp32 row = int8 base + fp16 LoRA, as deployed) ===
+Device: NVIDIA GeForce RTX 2080 Ti | variants: fp32
+
+=== finished_ckpt/7_seed43/moelora/shared/gru3/ptq/sharedmoelora_n12_k6_r16_fp16_ptq_int8_gru3_steps04_a0.5/model ===
+Checkpoint: finished_ckpt/7_seed43/moelora/shared/gru3/ptq/sharedmoelora_n12_k6_r16_fp16_ptq_int8_gru3_steps04_a0.5/model/best.pt (epoch 3)
+Model: swi_dit_lora {'base_arch': 'gru_swi_dit_3', 'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3, 'lora_rank': 16, 'lora_alpha': 32, 'lora_input_dropout': 0.1, 'lora_dropout': 0.05, 'lora_blocks': None, 'lora_dtype': 'fp16', 'lora_shared': True, 'lora_experts': 12, 'lora_top_k': 6} | 5,121,286 params
+[fp32] accuracy (4 steps, K=20) | 0% of params low-precision | 19.54 MB
+  batch 1/247 | running minFDE 529.2m  batch 2/247 | running minFDE 469.7m  batch 3/247 | running minFDE 508.7m  batch 4/247 | running minFDE 529.3m  batch 5/247 | running minFDE 523.9m  batch 6/247 | running minFDE 529.6m  batch 7/247 | running minFDE 565.6m  batch 8/247 | running minFDE 555.8m  batch 9/247 | running minFDE 535.3m  batch 10/247 | running minFDE 530.1m  batch 11/247 | running minFDE 507.2m  batch 12/247 | running minFDE 506.8m  batch 13/247 | running minFDE 501.4m  batch 14/247 | running minFDE 494.6m  batch 15/247 | running minFDE 482.3m  batch 16/247 | running minFDE 471.8m  batch 17/247 | running minFDE 464.8m  batch 18/247 | running minFDE 477.5m  batch 19/247 | running minFDE 501.1m  batch 20/247 | running minFDE 498.4m  batch 21/247 | running minFDE 490.5m  batch 22/247 | running minFDE 508.0m  batch 23/247 | running minFDE 530.6m  batch 24/247 | running minFDE 533.4m  batch 25/247 | running minFDE 538.6m  batch 26/247 | running minFDE 590.3m  batch 27/247 | running minFDE 578.5m  batch 28/247 | running minFDE 566.5m  batch 29/247 | running minFDE 571.4m  batch 30/247 | running minFDE 582.6m  batch 31/247 | running minFDE 596.9m  batch 32/247 | running minFDE 594.6m  batch 33/247 | running minFDE 600.6m  batch 34/247 | running minFDE 601.7m  batch 35/247 | running minFDE 608.3m  batch 36/247 | running minFDE 599.0m  batch 37/247 | running minFDE 595.0m  batch 38/247 | running minFDE 592.0m  batch 39/247 | running minFDE 589.5m  batch 40/247 | running minFDE 592.9m  batch 41/247 | running minFDE 588.8m  batch 42/247 | running minFDE 582.7m  batch 43/247 | running minFDE 575.0m  batch 44/247 | running minFDE 571.6m  batch 45/247 | running minFDE 566.0m  batch 46/247 | running minFDE 559.7m  batch 47/247 | running minFDE 561.6m  batch 48/247 | running minFDE 560.1m  batch 49/247 | running minFDE 562.1m  batch 50/247 | running minFDE 563.7m  batch 51/247 | running minFDE 570.9m  batch 52/247 | running minFDE 570.9m  batch 53/247 | running minFDE 577.5m  batch 54/247 | running minFDE 587.5m  batch 55/247 | running minFDE 584.2m  batch 56/247 | running minFDE 582.1m  batch 57/247 | running minFDE 579.2m  batch 58/247 | running minFDE 576.9m  batch 59/247 | running minFDE 579.1m  batch 60/247 | running minFDE 575.3m  batch 61/247 | running minFDE 572.2m  batch 62/247 | running minFDE 570.9m  batch 63/247 | running minFDE 567.8m  batch 64/247 | running minFDE 564.3m  batch 65/247 | running minFDE 565.9m  batch 66/247 | running minFDE 566.8m  batch 67/247 | running minFDE 566.2m  batch 68/247 | running minFDE 562.5m  batch 69/247 | running minFDE 559.2m  batch 70/247 | running minFDE 556.8m  batch 71/247 | running minFDE 557.3m  batch 72/247 | running minFDE 555.6m  batch 73/247 | running minFDE 553.0m  batch 74/247 | running minFDE 555.2m  batch 75/247 | running minFDE 558.4m  batch 76/247 | running minFDE 558.6m  batch 77/247 | running minFDE 559.9m  batch 78/247 | running minFDE 564.2m  batch 79/247 | running minFDE 576.9m  batch 80/247 | running minFDE 577.5m  batch 81/247 | running minFDE 576.5m  batch 82/247 | running minFDE 574.0m  batch 83/247 | running minFDE 571.2m  batch 84/247 | running minFDE 572.5m  batch 85/247 | running minFDE 573.1m  batch 86/247 | running minFDE 572.5m  batch 87/247 | running minFDE 573.6m  batch 88/247 | running minFDE 578.8m  batch 89/247 | running minFDE 585.3m  batch 90/247 | running minFDE 582.1m  batch 91/247 | running minFDE 579.7m  batch 92/247 | running minFDE 577.9m  batch 93/247 | running minFDE 576.0m  batch 94/247 | running minFDE 573.4m  batch 95/247 | running minFDE 572.3m  batch 96/247 | running minFDE 575.6m  batch 97/247 | running minFDE 574.1m  batch 98/247 | running minFDE 572.7m  batch 99/247 | running minFDE 573.2m  batch 100/247 | running minFDE 573.8m  batch 101/247 | running minFDE 577.0m  batch 102/247 | running minFDE 579.7m  batch 103/247 | running minFDE 585.6m  batch 104/247 | running minFDE 594.1m  batch 105/247 | running minFDE 592.7m  batch 106/247 | running minFDE 597.6m  batch 107/247 | running minFDE 596.2m  batch 108/247 | running minFDE 596.6m  batch 109/247 | running minFDE 596.2m  batch 110/247 | running minFDE 596.6m  batch 111/247 | running minFDE 596.2m  batch 112/247 | running minFDE 595.1m  batch 113/247 | running minFDE 593.1m  batch 114/247 | running minFDE 591.0m  batch 115/247 | running minFDE 590.6m  batch 116/247 | running minFDE 588.2m  batch 117/247 | running minFDE 588.4m  batch 118/247 | running minFDE 586.8m  batch 119/247 | running minFDE 585.6m  batch 120/247 | running minFDE 588.6m  batch 121/247 | running minFDE 588.9m  batch 122/247 | running minFDE 589.0m  batch 123/247 | running minFDE 588.7m  batch 124/247 | running minFDE 586.6m  batch 125/247 | running minFDE 584.0m  batch 126/247 | running minFDE 587.6m  batch 127/247 | running minFDE 585.5m  batch 128/247 | running minFDE 582.4m  batch 129/247 | running minFDE 579.9m  batch 130/247 | running minFDE 579.7m  batch 131/247 | running minFDE 580.3m  batch 132/247 | running minFDE 578.8m  batch 133/247 | running minFDE 577.9m  batch 134/247 | running minFDE 582.3m  batch 135/247 | running minFDE 585.3m  batch 136/247 | running minFDE 583.7m  batch 137/247 | running minFDE 582.7m  batch 138/247 | running minFDE 580.5m  batch 139/247 | running minFDE 579.1m  batch 140/247 | running minFDE 578.4m  batch 141/247 | running minFDE 578.4m  batch 142/247 | running minFDE 577.5m  batch 143/247 | running minFDE 580.0m  batch 144/247 | running minFDE 579.9m  batch 145/247 | running minFDE 579.4m  batch 146/247 | running minFDE 579.2m  batch 147/247 | running minFDE 579.9m  batch 148/247 | running minFDE 580.5m  batch 149/247 | running minFDE 580.2m  batch 150/247 | running minFDE 578.9m  batch 151/247 | running minFDE 578.2m  batch 152/247 | running minFDE 578.4m  batch 153/247 | running minFDE 585.5m  batch 154/247 | running minFDE 587.8m  batch 155/247 | running minFDE 588.9m  batch 156/247 | running minFDE 588.5m  batch 157/247 | running minFDE 589.0m  batch 158/247 | running minFDE 591.2m  batch 159/247 | running minFDE 591.4m  batch 160/247 | running minFDE 590.1m  batch 161/247 | running minFDE 589.7m  batch 162/247 | running minFDE 589.8m  batch 163/247 | running minFDE 589.0m  batch 164/247 | running minFDE 591.6m  batch 165/247 | running minFDE 589.8m  batch 166/247 | running minFDE 589.8m  batch 167/247 | running minFDE 588.7m  batch 168/247 | running minFDE 587.7m  batch 169/247 | running minFDE 587.3m  batch 170/247 | running minFDE 586.4m  batch 171/247 | running minFDE 585.1m  batch 172/247 | running minFDE 584.5m  batch 173/247 | running minFDE 584.5m  batch 174/247 | running minFDE 583.9m  batch 175/247 | running minFDE 582.9m  batch 176/247 | running minFDE 581.1m  batch 177/247 | running minFDE 580.2m  batch 178/247 | running minFDE 579.9m  batch 179/247 | running minFDE 579.5m  batch 180/247 | running minFDE 578.6m  batch 181/247 | running minFDE 578.2m  batch 182/247 | running minFDE 578.1m  batch 183/247 | running minFDE 578.9m  batch 184/247 | running minFDE 577.7m  batch 185/247 | running minFDE 578.0m  batch 186/247 | running minFDE 577.0m  batch 187/247 | running minFDE 575.8m  batch 188/247 | running minFDE 577.4m  batch 189/247 | running minFDE 577.0m  batch 190/247 | running minFDE 576.6m  batch 191/247 | running minFDE 577.2m  batch 192/247 | running minFDE 577.3m  batch 193/247 | running minFDE 578.5m  batch 194/247 | running minFDE 577.1m  batch 195/247 | running minFDE 577.1m  batch 196/247 | running minFDE 578.2m  batch 197/247 | running minFDE 578.9m  batch 198/247 | running minFDE 580.1m  batch 199/247 | running minFDE 579.5m  batch 200/247 | running minFDE 580.7m  batch 201/247 | running minFDE 580.1m  batch 202/247 | running minFDE 579.7m  batch 203/247 | running minFDE 578.5m  batch 204/247 | running minFDE 577.8m  batch 205/247 | running minFDE 578.3m  batch 206/247 | running minFDE 579.0m  batch 207/247 | running minFDE 578.5m  batch 208/247 | running minFDE 578.9m  batch 209/247 | running minFDE 582.2m  batch 210/247 | running minFDE 584.7m  batch 211/247 | running minFDE 585.0m  batch 212/247 | running minFDE 584.8m  batch 213/247 | running minFDE 584.8m  batch 214/247 | running minFDE 584.0m  batch 215/247 | running minFDE 582.6m  batch 216/247 | running minFDE 583.3m  batch 217/247 | running minFDE 581.9m  batch 218/247 | running minFDE 583.0m  batch 219/247 | running minFDE 583.4m  batch 220/247 | running minFDE 582.4m  batch 221/247 | running minFDE 581.5m  batch 222/247 | running minFDE 580.7m  batch 223/247 | running minFDE 580.5m  batch 224/247 | running minFDE 579.8m  batch 225/247 | running minFDE 580.3m  batch 226/247 | running minFDE 580.3m  batch 227/247 | running minFDE 581.7m  batch 228/247 | running minFDE 580.2m  batch 229/247 | running minFDE 578.9m  batch 230/247 | running minFDE 579.4m  batch 231/247 | running minFDE 579.6m  batch 232/247 | running minFDE 579.5m  batch 233/247 | running minFDE 580.1m  batch 234/247 | running minFDE 579.1m  batch 235/247 | running minFDE 579.2m  batch 236/247 | running minFDE 579.6m  batch 237/247 | running minFDE 580.1m  batch 238/247 | running minFDE 579.2m  batch 239/247 | running minFDE 579.3m  batch 240/247 | running minFDE 578.6m  batch 241/247 | running minFDE 578.5m  batch 242/247 | running minFDE 577.8m  batch 243/247 | running minFDE 577.0m  batch 244/247 | running minFDE 576.4m  batch 245/247 | running minFDE 575.6m  batch 246/247 | running minFDE 574.1m  batch 247/247 | running minFDE 573.9m
+  minADE 330.2 | minFDE 573.9 | avgFDE 2432.8 | minFDE_turn 1334.3 | avgFDE_turn 4906.6
+
+sharedmoelora_n12_k6_r16_fp16_ptq_int8_gru3_steps04_a0.5_4step | 4 steps | 63,016 test windows | metres (Δ vs fp32)
+variant               MB              minFDE              avgFDE         minFDE_turn   ms/window
+fp32               19.54     573.9 ( +0.0%)    2432.8 ( +0.0%)    1334.3 ( +0.0%)           -
+Saved results/eval/stage_7_seed43/runs/moelora/shared/sharedmoelora_n12_k6_r16_fp16_ptq_int8_gru3_steps04_a0.5_4step.json
+Job finished at Fri Dec 11 13:49:39 PST 2026 with exit code 0

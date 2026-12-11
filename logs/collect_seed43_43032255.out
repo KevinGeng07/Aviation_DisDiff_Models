@@ -1,0 +1,80 @@
+
+== /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/results/eval/stage_7_seed43/split_lora.json
+  [4_256] 4/4 evaluated, 0 missing, 0 invalid
+  config                     ep   params   minADE   minFDE   avgADE   avgFDE  s42 FDE mean FDE
+  fp32 (no LoRA)                            333.4    584.9   1043.5   2486.1                  
+  int8 PTQ (no LoRA)                        345.9    586.5   1057.9   2497.0                  
+  int4 PTQ (no LoRA)                       1198.2   1008.0   1949.4   3193.4                  
+  int4_base+fp16_lora      9/10   32,768    452.2    618.8   1146.7   2558.0    613.1    615.9
+  int8_base+fp16_lora      9/10   32,768    334.5    584.4   1045.3   2488.1    584.6    584.5
+  int4_base+fp32_lora      9/10   32,768    452.3    618.7   1146.8   2558.0    613.0    615.8
+  int8_base+fp32_lora      9/10   32,768    334.5    584.4   1045.4   2488.2    584.6    584.5
+  [gru3] 4/4 evaluated, 0 missing, 0 invalid
+  config                     ep   params   minADE   minFDE   avgADE   avgFDE  s42 FDE mean FDE
+  fp32 (no LoRA)                            329.0    573.6   1019.6   2430.4                  
+  int8 PTQ (no LoRA)                        350.4    576.6   1044.0   2441.5                  
+  int4 PTQ (no LoRA)                       1423.0   1219.1   2222.0   3606.8                  
+  int4_base+fp16_lora      8/10   32,768    437.7    613.5   1121.9   2523.5    616.3    614.9
+  int8_base+fp16_lora      9/10   32,768    330.2    573.8   1021.4   2434.2    574.0    573.9
+  int4_base+fp32_lora      8/10   32,768    437.6    613.5   1121.8   2523.3    616.3    614.9
+  int8_base+fp32_lora      9/10   32,768    330.2    573.9   1021.4   2434.3    573.9    573.9
+
+== /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/results/eval/stage_7_seed43/shared_lora.json
+  [4_256] 4/4 evaluated, 0 missing, 0 invalid
+  config                     ep   params   minADE   minFDE   avgADE   avgFDE  s42 FDE mean FDE
+  fp32 (no LoRA)                            333.4    584.9   1043.5   2486.1                  
+  int8 PTQ (no LoRA)                        345.9    586.5   1057.9   2497.0                  
+  int4 PTQ (no LoRA)                       1198.2   1008.0   1949.4   3193.4                  
+  int4_base+fp16_lora      9/10    8,192    502.4    636.5   1195.9   2598.4    636.7    636.6
+  int8_base+fp16_lora      9/10    8,192    335.1    584.4   1046.0   2489.1    584.3    584.3
+  int4_base+fp32_lora      9/10    8,192    502.3    636.4   1195.9   2598.7    636.6    636.5
+  int8_base+fp32_lora      7/10    8,192    335.1    584.5   1045.6   2488.2    584.4    584.4
+  [gru3] 4/4 evaluated, 0 missing, 0 invalid
+  config                     ep   params   minADE   minFDE   avgADE   avgFDE  s42 FDE mean FDE
+  fp32 (no LoRA)                            329.0    573.6   1019.6   2430.4                  
+  int8 PTQ (no LoRA)                        350.4    576.6   1044.0   2441.5                  
+  int4 PTQ (no LoRA)                       1423.0   1219.1   2222.0   3606.8                  
+  int4_base+fp16_lora      9/10    8,192    482.0    636.9   1167.3   2576.8    634.1    635.5
+  int8_base+fp16_lora      9/10    8,192    330.6    574.1   1021.6   2434.5    574.0    574.1
+  int4_base+fp32_lora      9/10    8,192    482.0    636.9   1167.3   2577.1    634.0    635.4
+  int8_base+fp32_lora      6/10    8,192    330.6    574.2   1021.7   2434.5    574.1    574.1
+
+== /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/results/eval/stage_7_seed43/split_moelora.json
+  [4_256] 4/4 evaluated, 0 missing, 0 invalid
+  config                     ep   params   minADE   minFDE   avgADE   avgFDE  s42 FDE mean FDE
+  fp32 (no LoRA)                            333.4    584.9   1043.5   2486.1                  
+  int8 PTQ (no LoRA)                        345.9    586.5   1057.9   2497.0                  
+  int4 PTQ (no LoRA)                       1198.2   1008.0   1949.4   3193.4                  
+  int4_base+fp16_lora      9/10  270,336    396.5    599.5   1095.7   2518.5    598.7    599.1
+  int8_base+fp16_lora      1/10  270,336    334.4    584.3   1044.9   2487.0    584.4    584.3
+  int4_base+fp32_lora      8/10  270,336    396.5    599.5   1095.8   2518.7    598.5    599.0
+  int8_base+fp32_lora      6/10  270,336    333.8    584.2   1044.7   2487.4    584.4    584.3
+  [gru3] 4/4 evaluated, 0 missing, 0 invalid
+  config                     ep   params   minADE   minFDE   avgADE   avgFDE  s42 FDE mean FDE
+  fp32 (no LoRA)                            329.0    573.6   1019.6   2430.4                  
+  int8 PTQ (no LoRA)                        350.4    576.6   1044.0   2441.5                  
+  int4 PTQ (no LoRA)                       1423.0   1219.1   2222.0   3606.8                  
+  int4_base+fp16_lora     10/10  270,336    386.7    587.3   1071.6   2467.9    591.3    589.3
+  int8_base+fp16_lora      7/10  270,336    329.6    573.5   1020.5   2432.1    573.9    573.7
+  int4_base+fp32_lora     10/10  270,336    386.7    587.4   1071.7   2468.2    591.4    589.4
+  int8_base+fp32_lora      7/10  270,336    329.6    573.6   1020.5   2432.2    573.9    573.7
+
+== /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/results/eval/stage_7_seed43/shared_moelora.json
+  [4_256] 4/4 evaluated, 0 missing, 0 invalid
+  config                     ep   params   minADE   minFDE   avgADE   avgFDE  s42 FDE mean FDE
+  fp32 (no LoRA)                            333.4    584.9   1043.5   2486.1                  
+  int8 PTQ (no LoRA)                        345.9    586.5   1057.9   2497.0                  
+  int4 PTQ (no LoRA)                       1198.2   1008.0   1949.4   3193.4                  
+  int4_base+fp16_lora      9/10  101,376    417.2    603.5   1116.2   2532.4    602.9    603.2
+  int8_base+fp16_lora      5/10  101,376    334.4    584.6   1045.3   2488.2    584.5    584.5
+  int4_base+fp32_lora      9/10  101,376    417.2    603.4   1116.2   2532.3    602.9    603.2
+  int8_base+fp32_lora      5/10  101,376    334.4    584.6   1045.4   2488.3    584.4    584.5
+  [gru3] 4/4 evaluated, 0 missing, 0 invalid
+  config                     ep   params   minADE   minFDE   avgADE   avgFDE  s42 FDE mean FDE
+  fp32 (no LoRA)                            329.0    573.6   1019.6   2430.4                  
+  int8 PTQ (no LoRA)                        350.4    576.6   1044.0   2441.5                  
+  int4 PTQ (no LoRA)                       1423.0   1219.1   2222.0   3606.8                  
+  int4_base+fp16_lora      6/10  101,376    407.3    595.1   1089.9   2479.4    595.8    595.5
+  int8_base+fp16_lora      4/10  101,376    330.2    573.9   1021.0   2432.8    573.7    573.8
+  int4_base+fp32_lora      6/10  101,376    407.3    595.0   1089.9   2479.4    596.0    595.5
+  int8_base+fp32_lora      4/10  101,376    330.2    573.9   1021.0   2432.8    573.8    573.8
