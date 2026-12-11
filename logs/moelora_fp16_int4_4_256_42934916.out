@@ -1,0 +1,119 @@
+torch 2.14.1+cu130 | CUDA True | NVIDIA GeForce RTX 2080 Ti
+LoRA fp16 on int4 base finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_04 | config configs/LoRAs/swi_dit_4L_256_lora_r16.json | target two_step finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_08 | epochs 100 | lr 1e-4 → finished_ckpt/7_moelora/split/4_256/ptq/moelora_n8_k4_r16_fp16_ptq_int4_4_256_steps04_a0.5/model
+NOTE: the base is not a QAT checkpoint, so its int4 rounding is plain PTQ
+LoRA on swi_dit: base /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_04/best.pt (epoch 9) | MoE-LoRA (8 experts, top-4) on ['blocks.0.ff', 'blocks.1.ff', 'blocks.2.ff', 'blocks.3.ff'] | 278,528 trainable / 5,295,366 params (5.26%) | base int4 (31 weight tensors) | LoRA fp16
+Weights: base 2.65 MB (int4) + LoRA 544 KB (fp16) = 3.18 MB (all-fp32 20.20 MB) | 4 Euler steps | split seed 42 → finished_ckpt/7_moelora/split/4_256/ptq/moelora_n8_k4_r16_fp16_ptq_int4_4_256_steps04_a0.5/model
+Loaded finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_08/best.pt (epoch 9, val_fde 1002.580209350586) | {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Target: two_step from finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_08/best.pt
+val minFDE@5 (4 steps): int4 base, no LoRA 1652.9m | teacher at 4 steps 1004.6m
+    epoch 001 | batch 500/4,490 | loss 0.016866 | 7.9 it/s
+    epoch 001 | batch 1,000/4,490 | loss 0.014740 | 7.8 it/s
+    epoch 001 | batch 1,500/4,490 | loss 0.013910 | 7.9 it/s
+    epoch 001 | batch 2,000/4,490 | loss 0.013445 | 7.9 it/s
+    epoch 001 | batch 2,500/4,490 | loss 0.013143 | 7.9 it/s
+    epoch 001 | batch 3,000/4,490 | loss 0.012927 | 7.9 it/s
+    epoch 001 | batch 3,500/4,490 | loss 0.012764 | 7.9 it/s
+    epoch 001 | batch 4,000/4,490 | loss 0.012635 | 7.9 it/s
+  [LoRA fp16 on int4 base] epoch 001 | train 0.012533 | val 0.001254 | minFDE 1056.0m (no LoRA 1652.9m, teacher 1004.6m)  ✓ best
+    epoch 002 | batch 500/4,490 | loss 0.011671 | 7.8 it/s
+    epoch 002 | batch 1,000/4,490 | loss 0.011655 | 7.8 it/s
+    epoch 002 | batch 1,500/4,490 | loss 0.011641 | 7.9 it/s
+    epoch 002 | batch 2,000/4,490 | loss 0.011630 | 7.9 it/s
+    epoch 002 | batch 2,500/4,490 | loss 0.011618 | 7.9 it/s
+    epoch 002 | batch 3,000/4,490 | loss 0.011611 | 7.9 it/s
+    epoch 002 | batch 3,500/4,490 | loss 0.011604 | 7.9 it/s
+    epoch 002 | batch 4,000/4,490 | loss 0.011594 | 7.9 it/s
+  [LoRA fp16 on int4 base] epoch 002 | train 0.011584 | val 0.001001 | minFDE 1046.0m (no LoRA 1652.9m, teacher 1004.6m)  ✓ best
+    epoch 003 | batch 500/4,490 | loss 0.011498 | 7.8 it/s
+    epoch 003 | batch 1,000/4,490 | loss 0.011501 | 7.8 it/s
+    epoch 003 | batch 1,500/4,490 | loss 0.011505 | 7.8 it/s
+    epoch 003 | batch 2,000/4,490 | loss 0.011494 | 7.8 it/s
+    epoch 003 | batch 2,500/4,490 | loss 0.011491 | 7.8 it/s
+    epoch 003 | batch 3,000/4,490 | loss 0.011486 | 7.8 it/s
+    epoch 003 | batch 3,500/4,490 | loss 0.011483 | 7.8 it/s
+    epoch 003 | batch 4,000/4,490 | loss 0.011482 | 7.8 it/s
+  [LoRA fp16 on int4 base] epoch 003 | train 0.011479 | val 0.000920 | minFDE 1045.9m (no LoRA 1652.9m, teacher 1004.6m)  ✓ best
+    epoch 004 | batch 500/4,490 | loss 0.011455 | 7.8 it/s
+    epoch 004 | batch 1,000/4,490 | loss 0.011439 | 7.8 it/s
+    epoch 004 | batch 1,500/4,490 | loss 0.011440 | 7.8 it/s
+    epoch 004 | batch 2,000/4,490 | loss 0.011435 | 7.8 it/s
+    epoch 004 | batch 2,500/4,490 | loss 0.011432 | 7.8 it/s
+    epoch 004 | batch 3,000/4,490 | loss 0.011429 | 7.8 it/s
+    epoch 004 | batch 3,500/4,490 | loss 0.011426 | 7.8 it/s
+    epoch 004 | batch 4,000/4,490 | loss 0.011425 | 7.9 it/s
+  [LoRA fp16 on int4 base] epoch 004 | train 0.011424 | val 0.000880 | minFDE 1043.9m (no LoRA 1652.9m, teacher 1004.6m)  ✓ best
+    epoch 005 | batch 500/4,490 | loss 0.011391 | 7.8 it/s
+    epoch 005 | batch 1,000/4,490 | loss 0.011398 | 7.8 it/s
+    epoch 005 | batch 1,500/4,490 | loss 0.011400 | 7.8 it/s
+    epoch 005 | batch 2,000/4,490 | loss 0.011397 | 7.8 it/s
+    epoch 005 | batch 2,500/4,490 | loss 0.011393 | 7.8 it/s
+    epoch 005 | batch 3,000/4,490 | loss 0.011394 | 7.8 it/s
+    epoch 005 | batch 3,500/4,490 | loss 0.011390 | 7.8 it/s
+    epoch 005 | batch 4,000/4,490 | loss 0.011389 | 7.8 it/s
+  [LoRA fp16 on int4 base] epoch 005 | train 0.011387 | val 0.000850 | minFDE 1043.2m (no LoRA 1652.9m, teacher 1004.6m)  ✓ best
+    epoch 006 | batch 500/4,490 | loss 0.011386 | 7.8 it/s
+    epoch 006 | batch 1,000/4,490 | loss 0.011391 | 7.8 it/s
+    epoch 006 | batch 1,500/4,490 | loss 0.011387 | 7.8 it/s
+    epoch 006 | batch 2,000/4,490 | loss 0.011380 | 7.8 it/s
+    epoch 006 | batch 2,500/4,490 | loss 0.011378 | 7.8 it/s
+    epoch 006 | batch 3,000/4,490 | loss 0.011375 | 7.8 it/s
+    epoch 006 | batch 3,500/4,490 | loss 0.011376 | 7.8 it/s
+    epoch 006 | batch 4,000/4,490 | loss 0.011373 | 7.8 it/s
+  [LoRA fp16 on int4 base] epoch 006 | train 0.011372 | val 0.000834 | minFDE 1041.9m (no LoRA 1652.9m, teacher 1004.6m)  ✓ best
+    epoch 007 | batch 500/4,490 | loss 0.011354 | 7.8 it/s
+    epoch 007 | batch 1,000/4,490 | loss 0.011352 | 7.8 it/s
+    epoch 007 | batch 1,500/4,490 | loss 0.011354 | 7.8 it/s
+    epoch 007 | batch 2,000/4,490 | loss 0.011351 | 7.8 it/s
+    epoch 007 | batch 2,500/4,490 | loss 0.011350 | 7.8 it/s
+    epoch 007 | batch 3,000/4,490 | loss 0.011352 | 7.8 it/s
+    epoch 007 | batch 3,500/4,490 | loss 0.011348 | 7.8 it/s
+    epoch 007 | batch 4,000/4,490 | loss 0.011347 | 7.8 it/s
+  [LoRA fp16 on int4 base] epoch 007 | train 0.011347 | val 0.000818 | minFDE 1041.1m (no LoRA 1652.9m, teacher 1004.6m)  ✓ best
+    epoch 008 | batch 500/4,490 | loss 0.011349 | 7.8 it/s
+    epoch 008 | batch 1,000/4,490 | loss 0.011339 | 7.8 it/s
+    epoch 008 | batch 1,500/4,490 | loss 0.011339 | 7.8 it/s
+    epoch 008 | batch 2,000/4,490 | loss 0.011337 | 7.8 it/s
+    epoch 008 | batch 2,500/4,490 | loss 0.011336 | 7.8 it/s
+    epoch 008 | batch 3,000/4,490 | loss 0.011336 | 7.8 it/s
+    epoch 008 | batch 3,500/4,490 | loss 0.011334 | 7.8 it/s
+    epoch 008 | batch 4,000/4,490 | loss 0.011333 | 7.8 it/s
+  [LoRA fp16 on int4 base] epoch 008 | train 0.011333 | val 0.000808 | minFDE 1039.2m (no LoRA 1652.9m, teacher 1004.6m)  ✓ best
+    epoch 009 | batch 500/4,490 | loss 0.011325 | 7.8 it/s
+    epoch 009 | batch 1,000/4,490 | loss 0.011325 | 7.8 it/s
+    epoch 009 | batch 1,500/4,490 | loss 0.011323 | 7.8 it/s
+    epoch 009 | batch 2,000/4,490 | loss 0.011323 | 7.8 it/s
+    epoch 009 | batch 2,500/4,490 | loss 0.011325 | 7.8 it/s
+    epoch 009 | batch 3,000/4,490 | loss 0.011323 | 7.8 it/s
+    epoch 009 | batch 3,500/4,490 | loss 0.011322 | 7.9 it/s
+    epoch 009 | batch 4,000/4,490 | loss 0.011321 | 7.9 it/s
+  [LoRA fp16 on int4 base] epoch 009 | train 0.011322 | val 0.000799 | minFDE 1040.2m (no LoRA 1652.9m, teacher 1004.6m)
+    epoch 010 | batch 500/4,490 | loss 0.011329 | 7.8 it/s
+    epoch 010 | batch 1,000/4,490 | loss 0.011327 | 7.8 it/s
+    epoch 010 | batch 1,500/4,490 | loss 0.011325 | 7.8 it/s
+    epoch 010 | batch 2,000/4,490 | loss 0.011322 | 7.8 it/s
+    epoch 010 | batch 2,500/4,490 | loss 0.011322 | 7.8 it/s
+    epoch 010 | batch 3,000/4,490 | loss 0.011320 | 7.8 it/s
+    epoch 010 | batch 3,500/4,490 | loss 0.011318 | 7.8 it/s
+    epoch 010 | batch 4,000/4,490 | loss 0.011317 | 7.8 it/s
+  [LoRA fp16 on int4 base] epoch 010 | train 0.011316 | val 0.000791 | minFDE 1039.4m (no LoRA 1652.9m, teacher 1004.6m)
+    epoch 011 | batch 500/4,490 | loss 0.011324 | 7.8 it/s
+    epoch 011 | batch 1,000/4,490 | loss 0.011314 | 7.8 it/s
+    epoch 011 | batch 1,500/4,490 | loss 0.011313 | 7.8 it/s
+    epoch 011 | batch 2,000/4,490 | loss 0.011314 | 7.8 it/s
+    epoch 011 | batch 2,500/4,490 | loss 0.011312 | 7.8 it/s
+    epoch 011 | batch 3,000/4,490 | loss 0.011316 | 7.8 it/s
+    epoch 011 | batch 3,500/4,490 | loss 0.011316 | 7.8 it/s
+    epoch 011 | batch 4,000/4,490 | loss 0.011312 | 7.8 it/s
+  [LoRA fp16 on int4 base] epoch 011 | train 0.011312 | val 0.000787 | minFDE 1037.5m (no LoRA 1652.9m, teacher 1004.6m)  ✓ best
+    epoch 012 | batch 500/4,490 | loss 0.011291 | 7.8 it/s
+    epoch 012 | batch 1,000/4,490 | loss 0.011296 | 7.8 it/s
+    epoch 012 | batch 1,500/4,490 | loss 0.011297 | 7.8 it/s
+    epoch 012 | batch 2,000/4,490 | loss 0.011300 | 7.8 it/s
+    epoch 012 | batch 2,500/4,490 | loss 0.011300 | 7.8 it/s
+    epoch 012 | batch 3,000/4,490 | loss 0.011302 | 7.8 it/s
+    epoch 012 | batch 3,500/4,490 | loss 0.011302 | 7.8 it/s
+    epoch 012 | batch 4,000/4,490 | loss 0.011302 | 7.8 it/s
+  [LoRA fp16 on int4 base] epoch 012 | train 0.011300 | val 0.000783 | minFDE 1038.1m (no LoRA 1652.9m, teacher 1004.6m)
+    epoch 013 | batch 500/4,490 | loss 0.011285 | 7.8 it/s
+    epoch 013 | batch 1,000/4,490 | loss 0.011292 | 7.8 it/s
+    epoch 013 | batch 1,500/4,490 | loss 0.011293 | 7.8 it/s

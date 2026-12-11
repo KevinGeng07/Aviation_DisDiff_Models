@@ -1,0 +1,47 @@
+{
+  "model": "moelora_n8_k4_r16_fp16_ptq_int4_gru3_steps04_a0.5_4step",
+  "folder": "finished_ckpt/7_moelora/split/gru3/ptq/moelora_n8_k4_r16_fp16_ptq_int4_gru3_steps04_a0.5/model",
+  "settings": {
+    "ckpt": "best.pt",
+    "nc_path": "/global/scratch/users/kevingeng/aviation-bayen/data/trajectories_adsblol_seq86_stage2.nc",
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "group_size": 64,
+    "accuracy": {
+      "n_samples": 20,
+      "max_batches": null,
+      "turn_deg": 45.0
+    },
+    "latency": null,
+    "bf16_native": false
+  },
+  "steps": 4,
+  "params": 5295366,
+  "n_windows": 63016,
+  "n_turning": 15023,
+  "results": {
+    "fp32": {
+      "precision": "fp32",
+      "simulated": false,
+      "quantized_fraction": 0.0,
+      "size_mb": 20.200218200683594,
+      "accuracy": {
+        "minADE": 391.1069720264496,
+        "minFDE": 591.2947030875591,
+        "avgADE": 1076.192061372558,
+        "avgFDE": 2471.282275037292,
+        "minFDE_turn": 1352.8499561495942,
+        "avgFDE_turn": 4931.299319948995,
+        "minADE_std": 540.8673032917939,
+        "minADE_p1": 107.11526641845703,
+        "minADE_p99": 2641.497009277343,
+        "minFDE_std": 1179.1359914105149,
+        "minFDE_p1": 16.497948265075685,
+        "minFDE_p99": 5718.319531249999,
+        "avgADE_std": 1319.095143363719,
+        "avgFDE_std": 3140.5816468903004,
+        "minFDE_turn_std": 1870.9029312999892,
+        "avgFDE_turn_std": 4262.467695584116
+      }
+    }
+  }
+}
