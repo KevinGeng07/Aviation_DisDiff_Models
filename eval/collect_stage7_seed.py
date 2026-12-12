@@ -1,25 +1,27 @@
 """
 Collect a repeat-seed run of the stage 7 adapters (savio/stage7_seed.sh), no GPU needed:
 
-    results/eval/stage_7_seed<SEED>/{split,shared}_{lora,moelora}.json
+    results/eval/stage_7_seed<SEED>/{split,shared}_{lora,moelora}.json        PTQ base (--method ptq, default)
+    results/eval/stage_7_seed<SEED>/{split,shared}_{lora,moelora}_qat.json    QAT base (--method qat)
 
-Runs are found by walking finished_ckpt/7_seed<SEED>/<lora|moelora>/<split|shared>/<arch>/ptq/<run>/model/:
-    lora    split   lora_<dtype>_ptq_<int8|int4>_<arch>_steps04_a0.5
-    lora    shared  sharedlora_<dtype>_ptq_…
-    moelora split   moelora_n<n>_k<k>_r<r>_<dtype>_ptq_…
-    moelora shared  sharedmoelora_n<n>_k<k>_r<r>_<dtype>_ptq_…
+Runs are found by walking finished_ckpt/7_seed<SEED>/<lora|moelora>/<split|shared>/<arch>/<method>/<run>/model/:
+    lora    split   lora_<dtype>_<ptq|qat>_<int8|int4>_<arch>_steps04_a0.5
+    lora    shared  sharedlora_<dtype>_<ptq|qat>_…
+    moelora split   moelora_n<n>_k<k>_r<r>_<dtype>_<ptq|qat>_…
+    moelora shared  sharedmoelora_n<n>_k<k>_r<r>_<dtype>_<ptq|qat>_…
 and each run's eval (eval/precision_eval.py, "fp32" row = rounded base + adapter, as deployed) is read
 from results/eval/stage_7_seed<SEED>/runs/<lora|moelora>/<split|shared>/<run>_4step.json.
 
 Every config row holds this seed's metrics, the seed 42 run of the same config (same run name, from
 results/eval/stage_7_lora/runs or stage_7_moelora/runs) under "seed42", and their mean under "mean".
-Each file also has the no-adapter references (fp32, PTQ int8 / int4). Each run's
+Each file also has the no-adapter references (fp32, int8 / int4 PTQ or QAT base). Each run's
 student_config.json is checked against its name (and the seed in its last.pt is not needed: the
 folder tree is per seed); mismatches go under "invalid". All numbers: test split, ground truth.
 
 Usage (from the repo root):
     python eval/collect_stage7_seed.py            # seed 43
     python eval/collect_stage7_seed.py --seed 44
+    python eval/collect_stage7_seed.py --seed 43 --method qat
 """
 import argparse
 import json
@@ -27,13 +29,14 @@ import os
 import re
 from pathlib import Path
 
-from collect_moelora import ROOT, S6, PTQ_REF, row, run_info
+from collect_moelora import ROOT, row, run_info
+from collect_moelora_full import references
 
 TYPES, KINDS, ARCHS = ("lora", "moelora"), ("split", "shared"), ("4_256", "gru3")
 SEED42 = {"lora": "results/eval/stage_7_lora/runs", "moelora": "results/eval/stage_7_moelora/runs"}
 BASE_ARCH = {"4_256": "swi_dit", "gru3": "gru_swi_dit_3"}
 NAME = re.compile(r"^(?P<shared>shared)?(?P<type>moelora|lora)(?:_n(?P<n>\d+)_k(?P<k>\d+)_r(?P<r>\d+))?"
-                  r"_(?P<dtype>fp16|fp32)_ptq_(?P<prec>int8|int4)_(?P<arch>4_256|gru3)_steps04_a0\.5$")
+                  r"_(?P<dtype>fp16|fp32)_(?P<method>ptq|qat)_(?P<prec>int8|int4)_(?P<arch>4_256|gru3)_steps04_a0\.5$")
 METRICS = ("minADE", "minFDE", "avgADE", "avgFDE", "minFDE_turn", "avgFDE_turn")
 COLS = ("minADE", "minFDE", "avgADE", "avgFDE")
 N_FFN, D = 4, 256
@@ -57,20 +60,17 @@ def check(cfg, m, kind):
     bad = [f"{k}={got(k)!r} (want {v!r})" for k, v in want.items() if got(k) != v]
     if cfg.get("base_quant") != m["prec"]:
         bad.append(f"base_quant={cfg.get('base_quant')!r} (want {m['prec']!r})")
+    if ("6_qat" in str(cfg.get("base_checkpoint", ""))) != (m["method"] == "qat"):
+        bad.append(f"base_checkpoint {cfg.get('base_checkpoint')} does not match method {m['method']}")
     return bad
 
 
-def collect(typ, kind, arch, ckpt, evals):
-    out = {"references": {}, "configs": {}, "missing": {}, "invalid": {}}
-    ref = next((r for d in (f"{S6}/runs", S6) if (r := row(f"{d}/{PTQ_REF[arch]}"))), None)
-    if ref:
-        out["references"]["fp32 (no LoRA)"] = ref
-        for prec in ("int8", "int4"):
-            if (r := row(ref["file"], prec)):
-                out["references"][f"{prec} PTQ (no LoRA)"] = r
-    for run in sorted((ROOT / ckpt / typ / kind / arch / "ptq").glob("*lora_*")):
+def collect(typ, kind, arch, ckpt, evals, method="ptq"):
+    out = {"references": references(arch, method), "configs": {}, "missing": {}, "invalid": {}}
+    for run in sorted((ROOT / ckpt / typ / kind / arch / method).glob("*lora_*")):
         m = NAME.match(run.name)
-        if not m or m["type"] != typ or bool(m["shared"]) != (kind == "shared") or m["arch"] != arch:
+        if (not m or m["type"] != typ or bool(m["shared"]) != (kind == "shared") or m["arch"] != arch
+                or m["method"] != method):
             continue
         key = f"{m['prec']}_base+{m['dtype']}_lora"
         cfg_f = run / "model" / "student_config.json"
@@ -104,9 +104,9 @@ def main(args):
     out_dir.mkdir(parents=True, exist_ok=True)
     for typ in TYPES:
         for kind in KINDS:
-            data = {a: collect(typ, kind, a, ckpt, evals) for a in ARCHS}
-            f = out_dir / f"{kind}_{typ}.json"
-            f.write_text(json.dumps({"seed": args.seed, "adapter": f"{kind} {typ}", "method": "ptq", "steps": 4,
+            data = {a: collect(typ, kind, a, ckpt, evals, args.method) for a in ARCHS}
+            f = out_dir / (f"{kind}_{typ}.json" if args.method == "ptq" else f"{kind}_{typ}_{args.method}.json")
+            f.write_text(json.dumps({"seed": args.seed, "adapter": f"{kind} {typ}", "method": args.method, "steps": 4,
                                      "split": "test (ground truth)", "archs": data}, indent=2) + "\n")
             print(f"\n== {f}")
             for arch, b in data.items():
@@ -130,6 +130,7 @@ def main(args):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--seed", type=int, default=43)
+    p.add_argument("--method", choices=("ptq", "qat"), default="ptq", help="base the adapters were trained on")
     p.add_argument("--ckpt_dir", default=None, help="default finished_ckpt/7_seed<seed>")
     p.add_argument("--eval_dir", default=None, help="default results/eval/stage_7_seed<seed>/runs")
     p.add_argument("--out_dir", default=None, help="default results/eval/stage_7_seed<seed>")
