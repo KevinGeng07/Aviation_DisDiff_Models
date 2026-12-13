@@ -1,0 +1,2 @@
+torch 2.14.1+cu130 | CUDA True | NVIDIA GeForce RTX 2080 Ti
+LoRA fp32 on int8 base finished_ckpt/6_qat/qat_int8_progressive_4_256_a0.5/model | config configs/LoRAs/swi_dit_4L_256_lora_r16.json | target two_step finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_08 | epochs 10 | lr 1e-4 → finished_ckpt/7_moelora/split/4_256/qat/moelora_n8_k4_r16_fp32_qat_int8_4_256_steps04_a0.5/model
