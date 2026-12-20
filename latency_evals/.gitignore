@@ -1,0 +1,4 @@
+*.partial.npy
+*.partial.json
+*.tmp
+__pycache__/
