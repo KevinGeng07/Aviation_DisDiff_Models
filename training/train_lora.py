@@ -22,8 +22,8 @@ scores exactly the deployed model: its "fp32" row = rounded base + LoRA in --lor
 
 Usage (from the repo root; on Savio use savio/stage7_lora.sh):
     python training/train_lora.py --nc_path <nc> --config configs/LoRAs/swi_dit_4L_256_lora_r16.json \
-        --base finished_ckpt/6_qat/qat_int8_progressive_4_256_a0.5/model --base_quant int8 \
-        --lora_dtype fp16 --teacher finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_08
+        --base finished_ckpt/6_qat/qat_int8_progressive_4_256_a0.5_e20/model --base_quant int8 \
+        --lora_dtype fp16 --teacher finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_08
 Resubmitting with the same output dir resumes from last.pt.
 """
 import argparse

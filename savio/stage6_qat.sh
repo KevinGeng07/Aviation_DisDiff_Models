@@ -8,7 +8,7 @@
 # Compare the <prec> row with the PTQ <prec> row of the original model's JSON (same folder).
 #
 # Usage (on Savio, from the repo root — the job runs in the folder you submit from):
-#   B=finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_04
+#   B=finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04
 #   for P in int8 int4; do sbatch --job-name=qat_$P --export=ALL,PREC=$P savio/stage6_qat.sh $B; done
 #   sbatch --export=ALL,PREC=int4,GROUP_SIZE=32,EPOCHS=20 savio/stage6_qat.sh $B
 #   sbatch --export=ALL,PREC=int4,TARGET=two_step,TEACHER=${B%/*}/steps_08 savio/stage6_qat.sh $B

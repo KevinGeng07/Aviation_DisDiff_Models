@@ -42,7 +42,7 @@ NAME = re.compile(r"^(?P<pre>moelora|sharedmoelora)_n(?P<n>\d+)_k(?P<k>\d+)_r(?P
                   r"(?P<method>ptq|qat)_(?P<prec>int8|int4)_(?P<arch>4_256|gru3)_steps04_a0\.5$")
 COLS = ("minADE", "minFDE", "avgADE", "avgFDE")
 N_FFN, D = 4, 256
-QAT_REF = {"4_256": "qat_{p}_progressive_4_256_a0.5_4step.json",
+QAT_REF = {"4_256": "qat_{p}_progressive_4_256_a0.5_e20_4step.json",
            "gru3": "qat_{p}_progressive_gru3_1L_256_a0.5_e20_4step.json"}
 
 

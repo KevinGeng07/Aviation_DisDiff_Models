@@ -7,7 +7,7 @@
 # Output: results/eval/stage_6_precision/<model name>.json (one per model; resumable).
 #
 # Usage (on Savio, from the repo root — the job runs in the folder you submit from):
-#   sbatch savio/stage6_precision.sh finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_04
+#   sbatch savio/stage6_precision.sh finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04
 #   sbatch savio/stage6_precision.sh <folder> <folder> ...              # several models, one JSON each
 #   EVAL_ARGS="--scope both --act_quant" sbatch savio/stage6_precision.sh <folder>
 #                       # + <prec>_mixed (conditioning/input/output layers kept fp32) and _wa (activations too)

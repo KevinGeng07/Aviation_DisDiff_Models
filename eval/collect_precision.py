@@ -24,12 +24,12 @@ ROOT = Path(__file__).resolve().parent.parent
 E = "results/eval/stage_6_precision"
 
 PTQ_FILES = {
-    "4_256": "progressive_4_256_a0.5_4step.json",
+    "4_256": "progressive_4_256_a0.5_e20_4step.json",
     "gru3":  "progressive_gru3_1L_256_a0.5_e20_4step.json",
 }
 QAT_FILES = {
-    ("4_256", "int8"): "qat_int8_progressive_4_256_a0.5_4step.json",
-    ("4_256", "int4"): "qat_int4_progressive_4_256_a0.5_4step.json",
+    ("4_256", "int8"): "qat_int8_progressive_4_256_a0.5_e20_4step.json",
+    ("4_256", "int4"): "qat_int4_progressive_4_256_a0.5_e20_4step.json",
     ("gru3", "int8"):  "qat_int8_progressive_gru3_1L_256_a0.5_e20_4step.json",
     ("gru3", "int4"):  "qat_int4_progressive_gru3_1L_256_a0.5_e20_4step.json",
 }

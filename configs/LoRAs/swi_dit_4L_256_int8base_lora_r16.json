@@ -1,7 +1,7 @@
 {
   "name": "swi_dit_4L_256_int8base_lora_r16",
   "arch": "swi_dit_lora",
-  "base_checkpoint": "finished_ckpt/6_qat/qat_int8_progressive_4_256_a0.5/model",
+  "base_checkpoint": "finished_ckpt/6_qat/qat_int8_progressive_4_256_a0.5_e20/model",
   "base_ckpt_name": "best.pt",
   "base_quant": "int8",
   "base_group_size": 64,

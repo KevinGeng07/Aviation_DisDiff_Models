@@ -24,7 +24,7 @@ Output: results/eval/stage_6_precision/<model name>.json, rewritten after every 
 with the same settings skips precisions already in it (resumes a job cut off by its time limit).
 
 Usage (from the repo root; on Savio use savio/stage6_precision.sh):
-    python eval/precision_eval.py finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_04
+    python eval/precision_eval.py finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04
     python eval/precision_eval.py finished_ckpt/alpha/distill_4_256_a0.5 --n_steps 20
     python eval/precision_eval.py <folder> --precisions fp32 int8 int4 --scope both --act_quant
     python eval/precision_eval.py <folder> --max_batches 2 --lat_n_calls 20 --device cpu   # quick check

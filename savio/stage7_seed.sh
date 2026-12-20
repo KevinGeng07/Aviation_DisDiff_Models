@@ -26,6 +26,7 @@
 #   bash savio/stage7_seed.sh                                   # seed 43, PTQ, all 32
 #   METHOD=qat QUANTS=int4 SEED=42 COMBOS="lora:shared moelora:split moelora:shared" bash savio/stage7_seed.sh
 #   METHOD=qat QUANTS=int4 SEED=43 bash savio/stage7_seed.sh
+#   DEPEND=123:124 METHOD=qat SEED=42 bash savio/stage7_seed.sh  # start after jobs 123, 124 succeed (e.g. the QAT bases)
 # Resubmitting the same command resumes (training from last.pt; finished evals are skipped).
 # ---------------------------------------------------------------------------
 set -e
@@ -54,7 +55,7 @@ for A in $ARCHS; do
     CFG_SPLIT=configs/LoRAs/gru3_1L_256_lora_r16.json
     CFG_SHARED=configs/LoRAs/gru3_1L_256_shared_lora.json
   else
-    PROG=progressive_4_256_a0.5
+    PROG=progressive_4_256_a0.5_e20
     CFG_SPLIT=configs/LoRAs/swi_dit_4L_256_lora_r16.json
     CFG_SHARED=configs/LoRAs/swi_dit_4L_256_shared_lora.json
   fi
@@ -76,10 +77,10 @@ for A in $ARCHS; do
     fi
     for Q in $QUANTS; do
       if [ "$METHOD" = qat ]; then BASE=finished_ckpt/6_qat/qat_${Q}_$PROG/model; else BASE=$G/steps_04; fi
-      [ -d "$BASE" ] || { echo "missing base $BASE"; exit 1; }
+      [ -d "$BASE" ] || [ -n "$DEPEND" ] || { echo "missing base $BASE (or set DEPEND=<job ids> that create it)"; exit 1; }
       for D in $DTYPES; do
         RUN=${PRE}_${D}_${METHOD}_${Q}_${A}_steps04_a0.5
-        J=$(sbatch --parsable --time=$TIME --account=$ACCOUNT --job-name=s${SEED}_${P}${T}_${METHOD}_${D}_${Q}_${A} \
+        J=$(sbatch --parsable ${DEPEND:+--dependency=afterok:$DEPEND} --time=$TIME --account=$ACCOUNT --job-name=s${SEED}_${P}${T}_${METHOD}_${D}_${Q}_${A} \
           --export=ALL,CONFIG=$CFG,QUANT=$Q,LORA_DTYPE=$D,EPOCHS=$EPOCHS,SEED=$SEED,TEACHER=$G/steps_08,OUTPUT_DIR=$CK/$A/$METHOD/$RUN/model,EVAL_DIR=$EV$EXTRA \
           savio/stage7_lora.sh $BASE)
         J=${J%%;*}
@@ -92,10 +93,10 @@ done
 
 if [ "$SEED" = 42 ]; then
   COLLECT="$PY eval/collect_lora.py; $PY eval/collect_moelora_full.py --method $METHOD"
-  WHERE="results/eval/stage_7_lora/{split,shared}_$METHOD.json and results/eval/stage_7_moelora/{split,shared}$([ $METHOD = qat ] && echo _qat).json"
+  WHERE="results/eval/stage_7_lora/{split,shared}_$METHOD.json and results/eval/stage_7_moelora/{split,shared}$([ $METHOD = qat ] && echo _qat || true).json"
 else
   COLLECT="$PY eval/collect_stage7_seed.py --seed $SEED --method $METHOD"
-  WHERE="results/eval/stage_7_seed$SEED/{split,shared}_{lora,moelora}$([ $METHOD = qat ] && echo _qat).json"
+  WHERE="results/eval/stage_7_seed$SEED/{split,shared}_{lora,moelora}$([ $METHOD = qat ] && echo _qat || true).json"
 fi
 C=$(sbatch --parsable --dependency=afterany$IDS --job-name=collect_seed${SEED}_$METHOD --account=$ACCOUNT \
   --partition=savio3_gpu --qos=gtx2080_gpu3_normal \

@@ -29,7 +29,7 @@ original model's fp32 / PTQ int8 in results/eval/stage_6_precision/<original>.js
 
 Usage (from the repo root; on Savio use savio/stage6_qat.sh):
     python training/train_qat.py --nc_path <nc> --prec int8 \
-        --base finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_04
+        --base finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04
     python training/train_qat.py ... --prec int4 --group_size 64 --epochs 10
 Resubmitting with the same output dir resumes from last.pt.
 """

@@ -51,9 +51,9 @@ NAME = re.compile(r"^(?P<shared>shared)?lora_(?P<dtype>fp16|fp32)_(?P<method>ptq
                   r"(?P<prec>int4|int8)_(?P<arch>4_256|gru3)_steps04_a0\.5$")
 
 # no-LoRA references (stage 6), looked up in stage_6_precision/runs/ then stage_6_precision/
-PTQ_REF = {"4_256": "progressive_4_256_a0.5_4step.json",
+PTQ_REF = {"4_256": "progressive_4_256_a0.5_e20_4step.json",
            "gru3":  "progressive_gru3_1L_256_a0.5_e20_4step.json"}
-QAT_REF = {"4_256": "qat_{p}_progressive_4_256_a0.5_4step.json",
+QAT_REF = {"4_256": "qat_{p}_progressive_4_256_a0.5_e20_4step.json",
            "gru3":  "qat_{p}_progressive_gru3_1L_256_a0.5_e20_4step.json"}
 
 

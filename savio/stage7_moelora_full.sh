@@ -43,7 +43,7 @@ for A in $ARCHS; do
     CFG_SPLIT=configs/LoRAs/gru3_1L_256_lora_r16.json
     CFG_SHARED=configs/LoRAs/gru3_1L_256_shared_lora.json
   else
-    G=finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model
+    G=finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model
     CFG_SPLIT=configs/LoRAs/swi_dit_4L_256_lora_r16.json
     CFG_SHARED=configs/LoRAs/swi_dit_4L_256_shared_lora.json
   fi

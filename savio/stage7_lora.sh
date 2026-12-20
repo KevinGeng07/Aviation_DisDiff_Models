@@ -7,8 +7,8 @@
 #                               → $EVAL_DIR/<run name>_<N>step.json (default results/eval/stage_7_lora_ptq/runs)
 #
 # Usage (on Savio, from the repo root):
-#   B=finished_ckpt/6_qat/qat_int8_progressive_4_256_a0.5/model
-#   T=finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_08
+#   B=finished_ckpt/6_qat/qat_int8_progressive_4_256_a0.5_e20/model
+#   T=finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_08
 #   for D in fp32 fp16; do
 #     sbatch --job-name=lora_${D} --export=ALL,QUANT=int8,LORA_DTYPE=$D,TEACHER=$T savio/stage7_lora.sh $B
 #   done

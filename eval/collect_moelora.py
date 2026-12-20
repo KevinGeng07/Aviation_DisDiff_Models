@@ -32,7 +32,7 @@ CKPT = ROOT / "finished_ckpt" / "7_moelora"
 EVALS = "results/eval/stage_7_moelora/runs"
 S6 = "results/eval/stage_6_precision"
 ARCHS = ("4_256", "gru3")
-PTQ_REF = {"4_256": "progressive_4_256_a0.5_4step.json", "gru3": "progressive_gru3_1L_256_a0.5_e20_4step.json"}
+PTQ_REF = {"4_256": "progressive_4_256_a0.5_e20_4step.json", "gru3": "progressive_gru3_1L_256_a0.5_e20_4step.json"}
 NAME = re.compile(r"^(?:moelora_n(?P<n>\d+)_k(?P<k>\d+)|lora)_r(?P<r>\d+)_(?P<dtype>fp16|fp32)_ptq_"
                   r"(?P<prec>int8|int4)_(?P<arch>4_256|gru3)_steps04_a0\.5$")
 COLS = ("minADE", "minFDE", "avgFDE", "minFDE_turn")

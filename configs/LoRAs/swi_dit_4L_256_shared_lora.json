@@ -1,7 +1,7 @@
 {
   "name": "swi_dit_4L_256_shared_lora",
   "arch": "swi_dit_lora",
-  "base_checkpoint": "finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5/model/steps_04",
+  "base_checkpoint": "finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04",
   "base_ckpt_name": "best.pt",
   "base_quant": null,
   "base_group_size": 64,

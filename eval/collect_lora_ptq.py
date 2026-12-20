@@ -31,31 +31,31 @@ REF_SEARCH = [f"{E}/runs", E]
 def locate(name, dirs=SEARCH):
     """Repo-relative path of the first dir in `dirs` holding `name`, or None."""
     return next((f"{d}/{name}" for d in dirs if (ROOT / d / name).exists()), None)
-BASES = {"4_256": "progressive_4_256_a0.5", "gru3": "progressive_gru3_1L_256_a0.5_e20"}
+BASES = {"4_256": "progressive_4_256_a0.5_e20", "gru3": "progressive_gru3_1L_256_a0.5_e20"}
 
 # no-LoRA reference: the base model's precision sweep (fp32 / int8 / int4 rows)
 REFERENCES = {
-    "4_256": "progressive_4_256_a0.5_4step.json",
+    "4_256": "progressive_4_256_a0.5_e20_4step.json",
     "gru3":  "progressive_gru3_1L_256_a0.5_e20_4step.json",
 }
 
 # (arch, LoRA type) -> config -> eval JSON(s) of that run, first existing one wins
 FILES = {
     ("4_256", "split"): {
-        "int8_base+fp32_lora": ["lora_fp32_progressive_4_256_a0.5_4step_int8base_4step.json",
+        "int8_base+fp32_lora": ["lora_fp32_progressive_4_256_a0.5_e20_4step_int8base_4step.json",
                                 "lora_fp32_steps_04_int8base_4step.json"],
-        "int8_base+fp16_lora": ["lora_fp16_progressive_4_256_a0.5_4step_int8base_4step.json",
+        "int8_base+fp16_lora": ["lora_fp16_progressive_4_256_a0.5_e20_4step_int8base_4step.json",
                                 "lora_fp16_steps_04_int8base_4step.json"],
-        "int4_base+fp32_lora": ["lora_fp32_progressive_4_256_a0.5_4step_int4base_4step.json",
+        "int4_base+fp32_lora": ["lora_fp32_progressive_4_256_a0.5_e20_4step_int4base_4step.json",
                                 "lora_fp32_steps_04_int4base_4step.json"],
-        "int4_base+fp16_lora": ["lora_fp16_progressive_4_256_a0.5_4step_int4base_4step.json",
+        "int4_base+fp16_lora": ["lora_fp16_progressive_4_256_a0.5_e20_4step_int4base_4step.json",
                                 "lora_fp16_steps_04_int4base_4step.json"],
     },
     ("4_256", "shared"): {
-        "int8_base+fp32_lora": ["lora_shared_fp32_progressive_4_256_a0.5_4step_int8base_4step.json"],
-        "int8_base+fp16_lora": ["lora_shared_fp16_progressive_4_256_a0.5_4step_int8base_4step.json"],
-        "int4_base+fp32_lora": ["lora_shared_fp32_progressive_4_256_a0.5_4step_int4base_4step.json"],
-        "int4_base+fp16_lora": ["lora_shared_fp16_progressive_4_256_a0.5_4step_int4base_4step.json"],
+        "int8_base+fp32_lora": ["lora_shared_fp32_progressive_4_256_a0.5_e20_4step_int8base_4step.json"],
+        "int8_base+fp16_lora": ["lora_shared_fp16_progressive_4_256_a0.5_e20_4step_int8base_4step.json"],
+        "int4_base+fp32_lora": ["lora_shared_fp32_progressive_4_256_a0.5_e20_4step_int4base_4step.json"],
+        "int4_base+fp16_lora": ["lora_shared_fp16_progressive_4_256_a0.5_e20_4step_int4base_4step.json"],
     },
     ("gru3", "split"): {
         "int8_base+fp32_lora": ["lora_fp32_progressive_gru3_1L_256_a0.5_e20_4step_int8base_4step.json"],
