@@ -1,0 +1,2 @@
+reference: minADE 300.4±4.2 | minFDE 563.5±9.0 | avgADE 1012.8±10.5 | avgFDE 2460.0±25.1 | maxFDE 6354.0±53.7 | minFDE_turn 1310.0±28.5
+→ /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/extraneous/results/reference.json (2753s)

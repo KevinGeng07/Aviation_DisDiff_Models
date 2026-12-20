@@ -1,0 +1,2 @@
+xavier_adamw: minADE 306.5±4.3 | minFDE 576.0±9.3 | avgADE 1015.8±10.6 | avgFDE 2465.0±25.1 | maxFDE 6311.9±53.2 | minFDE_turn 1346.4±29.8
+→ /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/extraneous/results/xavier_adamw.json (2767s)

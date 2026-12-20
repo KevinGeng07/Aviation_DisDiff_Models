@@ -1,0 +1,4 @@
+Job 43326889 on n0159.savio3 at Wed Dec 16 10:26:33 PST 2026 | xavier × mars → extraneous/runs/xavier_mars/model
+torch 2.14.1+cu130 | CUDA True NVIDIA GeForce RTX 2080 Ti
+/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/extraneous/runs/xavier_mars/model: already finished (100/100 epochs). Nothing to do.
+Finished at Wed Dec 16 10:26:38 PST 2026 with exit code 0

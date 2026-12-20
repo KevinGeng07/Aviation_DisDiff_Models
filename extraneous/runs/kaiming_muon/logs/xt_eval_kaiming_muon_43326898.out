@@ -1,0 +1,2 @@
+kaiming_muon: minADE 298.8±4.3 | minFDE 560.6±9.4 | avgADE 971.5±10.4 | avgFDE 2353.0±24.8 | maxFDE 5951.0±51.9 | minFDE_turn 1312.7±30.4
+→ /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/extraneous/results/kaiming_muon.json (2645s)

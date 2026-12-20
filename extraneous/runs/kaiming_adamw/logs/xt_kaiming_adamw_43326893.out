@@ -1,0 +1,4 @@
+Job 43326893 on n0137.savio3 at Wed Dec 16 09:08:07 PST 2026 | kaiming × adamw → extraneous/runs/kaiming_adamw/model
+torch 2.14.1+cu130 | CUDA True NVIDIA GeForce RTX 2080 Ti
+/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/extraneous/runs/kaiming_adamw/model: already finished (100/100 epochs). Nothing to do.
+Finished at Wed Dec 16 09:08:12 PST 2026 with exit code 0

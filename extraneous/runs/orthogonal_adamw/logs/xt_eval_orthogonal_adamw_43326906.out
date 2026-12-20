@@ -1,0 +1,2 @@
+orthogonal_adamw: minADE 304.7±4.3 | minFDE 571.0±9.1 | avgADE 1031.6±10.7 | avgFDE 2507.4±25.5 | maxFDE 6540.3±55.1 | minFDE_turn 1338.0±29.1
+→ /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/extraneous/results/orthogonal_adamw.json (2742s)

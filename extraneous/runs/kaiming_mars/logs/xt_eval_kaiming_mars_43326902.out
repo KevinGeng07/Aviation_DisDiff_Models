@@ -1,0 +1,2 @@
+kaiming_mars: minADE 316.4±4.4 | minFDE 589.4±9.3 | avgADE 1055.9±10.8 | avgFDE 2566.7±25.7 | maxFDE 6659.7±54.7 | minFDE_turn 1381.5±29.6
+→ /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/extraneous/results/kaiming_mars.json (2759s)

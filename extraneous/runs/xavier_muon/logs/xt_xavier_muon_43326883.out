@@ -1,0 +1,1011 @@
+Job 43326883 on n0137.savio3 at Tue Dec 15 10:05:28 PST 2026 | xavier × muon → extraneous/runs/xavier_muon/model
+torch 2.14.1+cu130 | CUDA True NVIDIA GeForce RTX 2080 Ti
+[extraneous] xavier × muon → /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/extraneous/runs/xavier_muon/model (from epoch 0)
+Training on cuda x 1 GPU(s) — CFM + SWI_DiT distillation (dit_cfm_20M → swi_dit_4L_256, alpha=0.5, turn_weight=0.0 (continuous), vrate_weight=0.0 (ref 10.0, deadband 1.0 m/s), z_weight=1.0, time_weighting=step, seed=42, split_seed=42)
+Batches per epoch: 4,490 train, 536 val (batch_size=256 total, 256 per GPU, num_workers=2 per GPU)
+Teacher: finished_ckpt/1_teacher/dit_cfm_20M/best.pt (epoch=190, ckpt val_fde=924.4096923828125, fp16 autocast) | {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 384, 'n_heads': 8, 'n_layers': 8, 'dropout': 0.1, 'use_pos_emb': True, 'use_attn_mask': True} | 20,725,638 params
+[extraneous] FFN init: xavier (12 layers re-initialised)
+Student: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+[extraneous] optimizer: pytorch_optimizer 4.1.1 Muon (use_adjusted_lr) on 29 matrices (4,980,736 params), AdamW on 24 tensors (36,102), lr 0.0001, weight decay 0.01
+Teacher val minFDE (this split): 951.6m
+  epoch 001 | batch 500/4,490 (11.1%) | loss 0.8757 (gt 2.2181, kd 2.1436) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 001 | batch 1,000/4,490 (22.3%) | loss 0.8371 (gt 1.5165, kd 1.4388) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 001 | batch 1,500/4,490 (33.4%) | loss 0.8279 (gt 1.1274, kd 1.0477) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 001 | batch 2,000/4,490 (44.5%) | loss 0.8507 (gt 0.8976, kd 0.8168) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 001 | batch 2,500/4,490 (55.7%) | loss 0.8738 (gt 0.7544, kd 0.6727) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 001 | batch 3,000/4,490 (66.8%) | loss 0.8911 (gt 0.6562, kd 0.5739) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 001 | batch 3,500/4,490 (78.0%) | loss 0.9040 (gt 0.5847, kd 0.5020) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 001 | batch 4,000/4,490 (89.1%) | loss 0.9143 (gt 0.5301, kd 0.4471) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 001 val (2048 windows, 88s): loss 21.9416±8.3008 | minADE 32819.8±8382 minFDE 11374.6±8861 | avgADE 39540.8±9266 avgFDE 38636.6±11986 | maxADE 46829.6±10456 maxFDE 78298.2±20011 | minFDE_turn 11240.3±7912 (n=487)
+Epoch 001 | train 0.921853 (gt 0.487775, kd 0.404553) | val 24.168266 (gt 1.955153, kd 1.884826) | KL end 8.0821 path 10.5728 | rough FDE 21494.8m
+  epoch 002 | batch 500/4,490 (11.1%) | loss 0.9873 (gt 0.1372, kd 0.0524) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 002 | batch 1,000/4,490 (22.3%) | loss 0.9885 (gt 0.1351, kd 0.0499) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 002 | batch 1,500/4,490 (33.4%) | loss 0.9890 (gt 0.1334, kd 0.0480) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 002 | batch 2,000/4,490 (44.5%) | loss 0.9899 (gt 0.1319, kd 0.0465) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 002 | batch 2,500/4,490 (55.7%) | loss 0.9910 (gt 0.1305, kd 0.0451) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 002 | batch 3,000/4,490 (66.8%) | loss 0.9910 (gt 0.1293, kd 0.0437) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 002 | batch 3,500/4,490 (78.0%) | loss 0.9915 (gt 0.1281, kd 0.0425) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 002 | batch 4,000/4,490 (89.1%) | loss 0.9921 (gt 0.1271, kd 0.0414) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 002 val (2048 windows, 88s): loss 12.5313±5.5222 | minADE 6686.1±2135 minFDE 3404.6±3696 | avgADE 9257.7±2853 avgFDE 10411.2±4975 | maxADE 13186.1±3872 maxFDE 21173.0±8375 | minFDE_turn 4471.9±4277 (n=487)
+Epoch 002 | train 0.992020 (gt 0.126091, kd 0.040474) | val 13.615668 (gt 0.742763, kd 0.666073) | KL end 6.0032 path 8.2352 | rough FDE 5873.5m
+  epoch 003 | batch 500/4,490 (11.1%) | loss 0.9936 (gt 0.1165, kd 0.0309) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 003 | batch 1,000/4,490 (22.3%) | loss 0.9970 (gt 0.1164, kd 0.0306) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 003 | batch 1,500/4,490 (33.4%) | loss 0.9963 (gt 0.1159, kd 0.0301) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 003 | batch 2,000/4,490 (44.5%) | loss 0.9957 (gt 0.1154, kd 0.0296) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 003 | batch 2,500/4,490 (55.7%) | loss 0.9956 (gt 0.1149, kd 0.0291) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 003 | batch 3,000/4,490 (66.8%) | loss 0.9959 (gt 0.1144, kd 0.0286) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 003 | batch 3,500/4,490 (78.0%) | loss 0.9961 (gt 0.1141, kd 0.0282) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 003 | batch 4,000/4,490 (89.1%) | loss 0.9961 (gt 0.1137, kd 0.0278) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 003 val (2048 windows, 89s): loss 10.7515±4.4380 | minADE 4440.3±3150 minFDE 3403.7±3597 | avgADE 7369.5±4097 avgFDE 9784.3±5312 | maxADE 11653.7±5133 maxFDE 18218.7±7943 | minFDE_turn 3562.1±3781 (n=487)
+Epoch 003 | train 0.996077 (gt 0.113304, kd 0.027423) | val 11.820058 (gt 0.532058, kd 0.451307) | KL end 8.0488 path 14.0994 | rough FDE 6462.2m
+  epoch 004 | batch 500/4,490 (11.1%) | loss 0.9985 (gt 0.1098, kd 0.0238) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 004 | batch 1,000/4,490 (22.3%) | loss 0.9967 (gt 0.1096, kd 0.0235) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 004 | batch 1,500/4,490 (33.4%) | loss 0.9965 (gt 0.1091, kd 0.0231) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 004 | batch 2,000/4,490 (44.5%) | loss 0.9973 (gt 0.1090, kd 0.0229) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 004 | batch 2,500/4,490 (55.7%) | loss 0.9978 (gt 0.1088, kd 0.0226) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 004 | batch 3,000/4,490 (66.8%) | loss 0.9972 (gt 0.1085, kd 0.0224) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 004 | batch 3,500/4,490 (78.0%) | loss 0.9976 (gt 0.1083, kd 0.0221) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 004 | batch 4,000/4,490 (89.1%) | loss 0.9973 (gt 0.1080, kd 0.0219) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 004 val (2048 windows, 89s): loss 7.5842±3.2741 | minADE 2607.9±1877 minFDE 2223.3±2327 | avgADE 4844.5±2857 avgFDE 7822.5±4750 | maxADE 8775.7±4706 maxFDE 16828.9±9291 | minFDE_turn 2534.3±2140 (n=487)
+Epoch 004 | train 0.997518 (gt 0.107752, kd 0.021677) | val 8.256560 (gt 0.345316, kd 0.264728) | KL end 6.0340 path 10.4517 | rough FDE 4185.0m
+  epoch 005 | batch 500/4,490 (11.1%) | loss 0.9970 (gt 0.1054, kd 0.0195) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 005 | batch 1,000/4,490 (22.3%) | loss 0.9973 (gt 0.1052, kd 0.0193) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 005 | batch 1,500/4,490 (33.4%) | loss 0.9975 (gt 0.1052, kd 0.0191) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 005 | batch 2,000/4,490 (44.5%) | loss 0.9981 (gt 0.1051, kd 0.0190) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 005 | batch 2,500/4,490 (55.7%) | loss 0.9976 (gt 0.1050, kd 0.0188) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 005 | batch 3,000/4,490 (66.8%) | loss 0.9977 (gt 0.1049, kd 0.0186) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 005 | batch 3,500/4,490 (78.0%) | loss 0.9979 (gt 0.1048, kd 0.0185) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 005 | batch 4,000/4,490 (89.1%) | loss 0.9977 (gt 0.1046, kd 0.0183) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 005 val (2048 windows, 88s): loss 4.8798±2.1297 | minADE 1650.2±837 minFDE 1397.8±1516 | avgADE 3286.8±1970 avgFDE 5884.8±4421 | maxADE 6842.2±4483 maxFDE 14564.9±10010 | minFDE_turn 2059.0±1763 (n=487)
+Epoch 005 | train 0.997953 (gt 0.104491, kd 0.018181) | val 5.201377 (gt 0.220532, kd 0.140330) | KL end 4.0982 path 6.1102 | rough FDE 2546.2m | proper FDE 2635.8m (teacher 951.6m)  ✓ best
+  epoch 006 | batch 500/4,490 (11.1%) | loss 0.9965 (gt 0.1029, kd 0.0166) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 006 | batch 1,000/4,490 (22.3%) | loss 0.9983 (gt 0.1029, kd 0.0166) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 006 | batch 1,500/4,490 (33.4%) | loss 0.9982 (gt 0.1028, kd 0.0165) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 006 | batch 2,000/4,490 (44.5%) | loss 0.9980 (gt 0.1026, kd 0.0164) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 006 | batch 2,500/4,490 (55.7%) | loss 0.9982 (gt 0.1025, kd 0.0163) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 006 | batch 3,000/4,490 (66.8%) | loss 0.9980 (gt 0.1023, kd 0.0162) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 006 | batch 3,500/4,490 (78.0%) | loss 0.9985 (gt 0.1023, kd 0.0161) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 006 | batch 4,000/4,490 (89.1%) | loss 0.9983 (gt 0.1022, kd 0.0160) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 006 val (2048 windows, 89s): loss 3.2639±1.5496 | minADE 1192.9±619 minFDE 1014.0±1345 | avgADE 2472.3±1639 avgFDE 4658.1±4037 | maxADE 5543.7±4175 maxFDE 12425.9±9878 | minFDE_turn 1805.7±1701 (n=487)
+Epoch 006 | train 0.998267 (gt 0.102119, kd 0.015841) | val 3.435176 (gt 0.159002, kd 0.078625) | KL end 3.1924 path 4.5584 | rough FDE 1846.4m
+  epoch 007 | batch 500/4,490 (11.1%) | loss 0.9993 (gt 0.1009, kd 0.0148) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 007 | batch 1,000/4,490 (22.3%) | loss 0.9990 (gt 0.1011, kd 0.0147) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 007 | batch 1,500/4,490 (33.4%) | loss 0.9987 (gt 0.1011, kd 0.0146) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 007 | batch 2,000/4,490 (44.5%) | loss 0.9986 (gt 0.1009, kd 0.0146) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 007 | batch 2,500/4,490 (55.7%) | loss 0.9985 (gt 0.1008, kd 0.0144) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 007 | batch 3,000/4,490 (66.8%) | loss 0.9989 (gt 0.1007, kd 0.0144) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 007 | batch 3,500/4,490 (78.0%) | loss 0.9986 (gt 0.1006, kd 0.0143) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 007 | batch 4,000/4,490 (89.1%) | loss 0.9987 (gt 0.1005, kd 0.0142) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 007 val (2048 windows, 89s): loss 2.2823±1.2199 | minADE 936.0±569 minFDE 872.9±1329 | avgADE 2004.7±1493 avgFDE 3954.3±3798 | maxADE 4606.9±3698 maxFDE 10658.4±8992 | minFDE_turn 1601.4±1699 (n=487)
+Epoch 007 | train 0.998684 (gt 0.100468, kd 0.014097) | val 2.369759 (gt 0.127258, kd 0.046516) | KL end 2.5367 path 3.8036 | rough FDE 1555.5m
+  epoch 008 | batch 500/4,490 (11.1%) | loss 0.9984 (gt 0.0999, kd 0.0134) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 008 | batch 1,000/4,490 (22.3%) | loss 0.9983 (gt 0.0994, kd 0.0133) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 008 | batch 1,500/4,490 (33.4%) | loss 0.9988 (gt 0.0993, kd 0.0132) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 008 | batch 2,000/4,490 (44.5%) | loss 0.9986 (gt 0.0992, kd 0.0131) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 008 | batch 2,500/4,490 (55.7%) | loss 0.9987 (gt 0.0992, kd 0.0130) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 008 | batch 3,000/4,490 (66.8%) | loss 0.9986 (gt 0.0991, kd 0.0129) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 008 | batch 3,500/4,490 (78.0%) | loss 0.9988 (gt 0.0991, kd 0.0129) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 008 | batch 4,000/4,490 (89.1%) | loss 0.9987 (gt 0.0991, kd 0.0128) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 008 val (2048 windows, 89s): loss 1.7238±1.0445 | minADE 754.4±554 minFDE 803.8±1301 | avgADE 1709.1±1430 avgFDE 3535.3±3677 | maxADE 3962.3±3343 maxFDE 9386.6±8366 | minFDE_turn 1522.1±1702 (n=487)
+Epoch 008 | train 0.998742 (gt 0.099016, kd 0.012752) | val 1.757788 (gt 0.110285, kd 0.029188) | KL end 2.1234 path 3.2282 | rough FDE 1414.3m
+  epoch 009 | batch 500/4,490 (11.1%) | loss 1.0007 (gt 0.0985, kd 0.0122) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 009 | batch 1,000/4,490 (22.3%) | loss 0.9994 (gt 0.0986, kd 0.0121) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 009 | batch 1,500/4,490 (33.4%) | loss 0.9984 (gt 0.0985, kd 0.0120) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 009 | batch 2,000/4,490 (44.5%) | loss 0.9991 (gt 0.0984, kd 0.0120) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 009 | batch 2,500/4,490 (55.7%) | loss 0.9992 (gt 0.0984, kd 0.0119) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 009 | batch 3,000/4,490 (66.8%) | loss 0.9990 (gt 0.0983, kd 0.0119) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 009 | batch 3,500/4,490 (78.0%) | loss 0.9991 (gt 0.0983, kd 0.0118) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 009 | batch 4,000/4,490 (89.1%) | loss 0.9989 (gt 0.0982, kd 0.0118) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 009 val (2048 windows, 88s): loss 1.4037±0.9523 | minADE 619.1±553 minFDE 746.5±1318 | avgADE 1518.8±1410 avgFDE 3289.8±3633 | maxADE 3617.6±3206 maxFDE 8749.0±8114 | minFDE_turn 1464.6±1794 (n=487)
+Epoch 009 | train 0.998805 (gt 0.098151, kd 0.011709) | val 1.405102 (gt 0.101065, kd 0.019682) | KL end 1.8490 path 2.7414 | rough FDE 1311.0m
+  epoch 010 | batch 500/4,490 (11.1%) | loss 1.0021 (gt 0.0976, kd 0.0113) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 010 | batch 1,000/4,490 (22.3%) | loss 1.0001 (gt 0.0974, kd 0.0112) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 010 | batch 1,500/4,490 (33.4%) | loss 0.9993 (gt 0.0973, kd 0.0111) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 010 | batch 2,000/4,490 (44.5%) | loss 0.9994 (gt 0.0973, kd 0.0110) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 010 | batch 2,500/4,490 (55.7%) | loss 0.9995 (gt 0.0972, kd 0.0110) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 010 | batch 3,000/4,490 (66.8%) | loss 0.9994 (gt 0.0972, kd 0.0109) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 010 | batch 3,500/4,490 (78.0%) | loss 0.9994 (gt 0.0972, kd 0.0109) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 010 | batch 4,000/4,490 (89.1%) | loss 0.9993 (gt 0.0972, kd 0.0109) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 010 val (2048 windows, 89s): loss 1.1896±0.8782 | minADE 526.1±561 minFDE 710.6±1327 | avgADE 1388.5±1409 avgFDE 3125.6±3624 | maxADE 3395.9±3132 maxFDE 8330.1±7957 | minFDE_turn 1440.7±1814 (n=487)
+Epoch 010 | train 0.999445 (gt 0.097141, kd 0.010835) | val 1.172581 (gt 0.096028, kd 0.014402) | KL end 1.6466 path 2.3307 | rough FDE 1233.2m | proper FDE 1244.3m (teacher 951.6m)  ✓ best
+  epoch 011 | batch 500/4,490 (11.1%) | loss 0.9974 (gt 0.0970, kd 0.0104) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 011 | batch 1,000/4,490 (22.3%) | loss 0.9979 (gt 0.0971, kd 0.0104) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 011 | batch 1,500/4,490 (33.4%) | loss 0.9990 (gt 0.0970, kd 0.0103) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 011 | batch 2,000/4,490 (44.5%) | loss 0.9987 (gt 0.0969, kd 0.0103) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 011 | batch 2,500/4,490 (55.7%) | loss 0.9989 (gt 0.0968, kd 0.0103) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 011 | batch 3,000/4,490 (66.8%) | loss 0.9990 (gt 0.0967, kd 0.0102) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 011 | batch 3,500/4,490 (78.0%) | loss 0.9990 (gt 0.0967, kd 0.0102) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 011 | batch 4,000/4,490 (89.1%) | loss 0.9989 (gt 0.0966, kd 0.0102) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 011 val (2048 windows, 89s): loss 1.0882±0.8508 | minADE 461.7±570 minFDE 688.0±1328 | avgADE 1295.5±1403 avgFDE 3002.9±3605 | maxADE 3224.8±3056 maxFDE 7990.8±7792 | minFDE_turn 1425.2±1841 (n=487)
+Epoch 011 | train 0.999030 (gt 0.096616, kd 0.010133) | val 1.061707 (gt 0.093172, kd 0.011360) | KL end 1.4375 path 1.9734 | rough FDE 1184.4m
+  epoch 012 | batch 500/4,490 (11.1%) | loss 0.9988 (gt 0.0963, kd 0.0097) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 012 | batch 1,000/4,490 (22.3%) | loss 0.9990 (gt 0.0960, kd 0.0097) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 012 | batch 1,500/4,490 (33.4%) | loss 0.9987 (gt 0.0959, kd 0.0096) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 012 | batch 2,000/4,490 (44.5%) | loss 0.9992 (gt 0.0959, kd 0.0096) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 012 | batch 2,500/4,490 (55.7%) | loss 0.9996 (gt 0.0959, kd 0.0096) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 012 | batch 3,000/4,490 (66.8%) | loss 0.9995 (gt 0.0959, kd 0.0096) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 012 | batch 3,500/4,490 (78.0%) | loss 0.9992 (gt 0.0959, kd 0.0095) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 012 | batch 4,000/4,490 (89.1%) | loss 0.9991 (gt 0.0958, kd 0.0095) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 012 val (2048 windows, 88s): loss 1.0280±0.8358 | minADE 415.7±560 minFDE 666.6±1303 | avgADE 1234.2±1399 avgFDE 2917.9±3588 | maxADE 3121.0±3019 maxFDE 7791.0±7721 | minFDE_turn 1398.4±1807 (n=487)
+Epoch 012 | train 0.999152 (gt 0.095820, kd 0.009482) | val 0.995620 (gt 0.091413, kd 0.009516) | KL end 1.3004 path 1.7238 | rough FDE 1158.1m
+  epoch 013 | batch 500/4,490 (11.1%) | loss 1.0010 (gt 0.0955, kd 0.0092) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 013 | batch 1,000/4,490 (22.3%) | loss 0.9992 (gt 0.0956, kd 0.0092) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 013 | batch 1,500/4,490 (33.4%) | loss 0.9994 (gt 0.0955, kd 0.0091) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 013 | batch 2,000/4,490 (44.5%) | loss 0.9989 (gt 0.0955, kd 0.0091) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 013 | batch 2,500/4,490 (55.7%) | loss 0.9992 (gt 0.0954, kd 0.0091) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 013 | batch 3,000/4,490 (66.8%) | loss 0.9993 (gt 0.0955, kd 0.0090) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 013 | batch 3,500/4,490 (78.0%) | loss 0.9995 (gt 0.0954, kd 0.0090) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 013 | batch 4,000/4,490 (89.1%) | loss 0.9992 (gt 0.0954, kd 0.0090) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 013 val (2048 windows, 88s): loss 0.9895±0.8225 | minADE 386.3±565 minFDE 652.2±1296 | avgADE 1195.6±1397 avgFDE 2863.3±3582 | maxADE 3054.6±2994 maxFDE 7641.1±7655 | minFDE_turn 1387.2±1794 (n=487)
+Epoch 013 | train 0.999283 (gt 0.095328, kd 0.008954) | val 0.950846 (gt 0.090233, kd 0.008274) | KL end 1.1808 path 1.5036 | rough FDE 1134.1m
+  epoch 014 | batch 500/4,490 (11.1%) | loss 0.9995 (gt 0.0945, kd 0.0087) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 014 | batch 1,000/4,490 (22.3%) | loss 0.9995 (gt 0.0947, kd 0.0087) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 014 | batch 1,500/4,490 (33.4%) | loss 0.9994 (gt 0.0948, kd 0.0086) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 014 | batch 2,000/4,490 (44.5%) | loss 0.9993 (gt 0.0947, kd 0.0086) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 014 | batch 2,500/4,490 (55.7%) | loss 0.9994 (gt 0.0947, kd 0.0086) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 014 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0947, kd 0.0085) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 014 | batch 3,500/4,490 (78.0%) | loss 0.9993 (gt 0.0947, kd 0.0085) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 014 | batch 4,000/4,490 (89.1%) | loss 0.9994 (gt 0.0947, kd 0.0085) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 014 val (2048 windows, 89s): loss 0.9601±0.8111 | minADE 366.4±558 minFDE 642.8±1307 | avgADE 1170.5±1395 avgFDE 2825.2±3571 | maxADE 3018.5±2995 maxFDE 7558.9±7636 | minFDE_turn 1366.6±1774 (n=487)
+Epoch 014 | train 0.999465 (gt 0.094698, kd 0.008478) | val 0.917278 (gt 0.089423, kd 0.007418) | KL end 1.1221 path 1.3862 | rough FDE 1100.1m
+  epoch 015 | batch 500/4,490 (11.1%) | loss 0.9992 (gt 0.0947, kd 0.0082) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 015 | batch 1,000/4,490 (22.3%) | loss 0.9986 (gt 0.0946, kd 0.0082) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 015 | batch 1,500/4,490 (33.4%) | loss 0.9989 (gt 0.0944, kd 0.0082) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 015 | batch 2,000/4,490 (44.5%) | loss 0.9994 (gt 0.0944, kd 0.0082) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 015 | batch 2,500/4,490 (55.7%) | loss 0.9993 (gt 0.0944, kd 0.0081) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 015 | batch 3,000/4,490 (66.8%) | loss 0.9994 (gt 0.0944, kd 0.0081) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 015 | batch 3,500/4,490 (78.0%) | loss 0.9993 (gt 0.0944, kd 0.0081) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 015 | batch 4,000/4,490 (89.1%) | loss 0.9993 (gt 0.0944, kd 0.0081) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 015 val (2048 windows, 89s): loss 0.9353±0.7960 | minADE 354.7±557 minFDE 637.2±1319 | avgADE 1147.9±1395 avgFDE 2784.6±3576 | maxADE 2962.2±2974 maxFDE 7428.3±7578 | minFDE_turn 1356.3±1764 (n=487)
+Epoch 015 | train 0.999552 (gt 0.094375, kd 0.008077) | val 0.889164 (gt 0.088795, kd 0.006744) | KL end 1.0774 path 1.3226 | rough FDE 1096.8m | proper FDE 1090.9m (teacher 951.6m)  ✓ best
+  epoch 016 | batch 500/4,490 (11.1%) | loss 0.9971 (gt 0.0937, kd 0.0078) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 016 | batch 1,000/4,490 (22.3%) | loss 0.9984 (gt 0.0940, kd 0.0079) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 016 | batch 1,500/4,490 (33.4%) | loss 0.9989 (gt 0.0941, kd 0.0078) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 016 | batch 2,000/4,490 (44.5%) | loss 0.9995 (gt 0.0942, kd 0.0078) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 016 | batch 2,500/4,490 (55.7%) | loss 0.9988 (gt 0.0941, kd 0.0078) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 016 | batch 3,000/4,490 (66.8%) | loss 0.9985 (gt 0.0941, kd 0.0078) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 016 | batch 3,500/4,490 (78.0%) | loss 0.9990 (gt 0.0940, kd 0.0077) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 016 | batch 4,000/4,490 (89.1%) | loss 0.9992 (gt 0.0940, kd 0.0077) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 016 val (2048 windows, 89s): loss 0.9289±0.7979 | minADE 345.9±560 minFDE 627.4±1319 | avgADE 1130.8±1392 avgFDE 2752.6±3572 | maxADE 2923.6±2960 maxFDE 7343.3±7547 | minFDE_turn 1333.7±1742 (n=487)
+Epoch 016 | train 0.999299 (gt 0.094021, kd 0.007704) | val 0.881402 (gt 0.088335, kd 0.006262) | KL end 1.0106 path 1.2265 | rough FDE 1093.2m
+  epoch 017 | batch 500/4,490 (11.1%) | loss 0.9982 (gt 0.0937, kd 0.0075) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 017 | batch 1,000/4,490 (22.3%) | loss 0.9992 (gt 0.0938, kd 0.0075) | 7.3 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 017 | batch 1,500/4,490 (33.4%) | loss 0.9990 (gt 0.0937, kd 0.0075) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 017 | batch 2,000/4,490 (44.5%) | loss 0.9991 (gt 0.0937, kd 0.0075) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 017 | batch 2,500/4,490 (55.7%) | loss 0.9997 (gt 0.0938, kd 0.0075) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 017 | batch 3,000/4,490 (66.8%) | loss 0.9993 (gt 0.0938, kd 0.0074) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 017 | batch 3,500/4,490 (78.0%) | loss 0.9995 (gt 0.0938, kd 0.0074) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 017 | batch 4,000/4,490 (89.1%) | loss 0.9996 (gt 0.0938, kd 0.0074) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 017 val (2048 windows, 89s): loss 0.9274±0.7997 | minADE 340.4±557 minFDE 623.2±1312 | avgADE 1114.6±1386 avgFDE 2715.2±3555 | maxADE 2867.9±2926 maxFDE 7204.0±7446 | minFDE_turn 1333.2±1748 (n=487)
+Epoch 017 | train 0.999299 (gt 0.093716, kd 0.007412) | val 0.877282 (gt 0.087953, kd 0.005855) | KL end 0.9322 path 1.1479 | rough FDE 1082.8m
+  epoch 018 | batch 500/4,490 (11.1%) | loss 1.0002 (gt 0.0939, kd 0.0072) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 018 | batch 1,000/4,490 (22.3%) | loss 0.9998 (gt 0.0937, kd 0.0073) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 018 | batch 1,500/4,490 (33.4%) | loss 0.9995 (gt 0.0935, kd 0.0072) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 018 | batch 2,000/4,490 (44.5%) | loss 0.9997 (gt 0.0935, kd 0.0072) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 018 | batch 2,500/4,490 (55.7%) | loss 0.9995 (gt 0.0934, kd 0.0072) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 018 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0933, kd 0.0072) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 018 | batch 3,500/4,490 (78.0%) | loss 0.9996 (gt 0.0934, kd 0.0071) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 018 | batch 4,000/4,490 (89.1%) | loss 0.9994 (gt 0.0933, kd 0.0071) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 018 val (2048 windows, 89s): loss 0.9066±0.7837 | minADE 335.5±565 minFDE 613.5±1320 | avgADE 1106.1±1385 avgFDE 2694.7±3555 | maxADE 2842.4±2923 maxFDE 7124.8±7424 | minFDE_turn 1317.9±1742 (n=487)
+Epoch 018 | train 0.999860 (gt 0.093356, kd 0.007118) | val 0.856018 (gt 0.087666, kd 0.005532) | KL end 0.8868 path 1.1250 | rough FDE 1080.6m
+  epoch 019 | batch 500/4,490 (11.1%) | loss 0.9960 (gt 0.0933, kd 0.0069) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 019 | batch 1,000/4,490 (22.3%) | loss 0.9986 (gt 0.0931, kd 0.0069) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 019 | batch 1,500/4,490 (33.4%) | loss 0.9977 (gt 0.0931, kd 0.0069) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 019 | batch 2,000/4,490 (44.5%) | loss 0.9988 (gt 0.0931, kd 0.0069) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 019 | batch 2,500/4,490 (55.7%) | loss 0.9993 (gt 0.0931, kd 0.0069) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 019 | batch 3,000/4,490 (66.8%) | loss 0.9991 (gt 0.0931, kd 0.0069) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 019 | batch 3,500/4,490 (78.0%) | loss 0.9994 (gt 0.0931, kd 0.0069) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 019 | batch 4,000/4,490 (89.1%) | loss 0.9993 (gt 0.0931, kd 0.0069) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 019 val (2048 windows, 88s): loss 0.9107±0.7929 | minADE 331.8±566 minFDE 611.5±1330 | avgADE 1090.7±1375 avgFDE 2656.8±3528 | maxADE 2797.0±2896 maxFDE 6999.7±7342 | minFDE_turn 1319.2±1763 (n=487)
+Epoch 019 | train 0.999293 (gt 0.093081, kd 0.006843) | val 0.858555 (gt 0.087394, kd 0.005250) | KL end 0.8512 path 1.0934 | rough FDE 1065.2m
+  epoch 020 | batch 500/4,490 (11.1%) | loss 1.0002 (gt 0.0931, kd 0.0067) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 020 | batch 1,000/4,490 (22.3%) | loss 0.9986 (gt 0.0929, kd 0.0066) | 7.3 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 020 | batch 1,500/4,490 (33.4%) | loss 0.9992 (gt 0.0929, kd 0.0066) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 020 | batch 2,000/4,490 (44.5%) | loss 0.9994 (gt 0.0929, kd 0.0066) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 020 | batch 2,500/4,490 (55.7%) | loss 0.9995 (gt 0.0929, kd 0.0066) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 020 | batch 3,000/4,490 (66.8%) | loss 0.9993 (gt 0.0928, kd 0.0066) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 020 | batch 3,500/4,490 (78.0%) | loss 0.9997 (gt 0.0928, kd 0.0066) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 020 | batch 4,000/4,490 (89.1%) | loss 0.9996 (gt 0.0928, kd 0.0066) | 7.4 it/s | elapsed 9.1 min | epoch ETA 1.1 min
+[extraneous] epoch 020 val (2048 windows, 89s): loss 0.9064±0.7889 | minADE 328.4±562 minFDE 607.5±1312 | avgADE 1077.5±1373 avgFDE 2625.7±3521 | maxADE 2751.6±2868 maxFDE 6883.2±7286 | minFDE_turn 1312.7±1742 (n=487)
+Epoch 020 | train 0.999560 (gt 0.092769, kd 0.006600) | val 0.851863 (gt 0.087147, kd 0.004983) | KL end 0.8074 path 1.0633 | rough FDE 1049.8m | proper FDE 1054.6m (teacher 951.6m)  ✓ best
+  epoch 021 | batch 500/4,490 (11.1%) | loss 0.9995 (gt 0.0925, kd 0.0064) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 021 | batch 1,000/4,490 (22.3%) | loss 0.9990 (gt 0.0927, kd 0.0064) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 021 | batch 1,500/4,490 (33.4%) | loss 0.9996 (gt 0.0927, kd 0.0064) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 021 | batch 2,000/4,490 (44.5%) | loss 0.9990 (gt 0.0927, kd 0.0064) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 021 | batch 2,500/4,490 (55.7%) | loss 0.9991 (gt 0.0926, kd 0.0064) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 021 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0926, kd 0.0064) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 021 | batch 3,500/4,490 (78.0%) | loss 0.9996 (gt 0.0926, kd 0.0064) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 021 | batch 4,000/4,490 (89.1%) | loss 0.9995 (gt 0.0926, kd 0.0064) | 7.4 it/s | elapsed 9.1 min | epoch ETA 1.1 min
+[extraneous] epoch 021 val (2048 windows, 90s): loss 0.8972±0.7817 | minADE 323.5±553 minFDE 597.9±1282 | avgADE 1068.4±1370 avgFDE 2603.8±3507 | maxADE 2720.3±2850 maxFDE 6801.5±7248 | minFDE_turn 1291.9±1708 (n=487)
+Epoch 021 | train 0.999731 (gt 0.092577, kd 0.006405) | val 0.842071 (gt 0.086928, kd 0.004774) | KL end 0.7799 path 1.0426 | rough FDE 1039.0m
+  epoch 022 | batch 500/4,490 (11.1%) | loss 0.9963 (gt 0.0924, kd 0.0063) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 022 | batch 1,000/4,490 (22.3%) | loss 0.9978 (gt 0.0923, kd 0.0063) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 022 | batch 1,500/4,490 (33.4%) | loss 0.9987 (gt 0.0923, kd 0.0062) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 022 | batch 2,000/4,490 (44.5%) | loss 0.9993 (gt 0.0923, kd 0.0062) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 022 | batch 2,500/4,490 (55.7%) | loss 0.9991 (gt 0.0923, kd 0.0062) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 022 | batch 3,000/4,490 (66.8%) | loss 0.9995 (gt 0.0922, kd 0.0062) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 022 | batch 3,500/4,490 (78.0%) | loss 0.9994 (gt 0.0923, kd 0.0062) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 022 | batch 4,000/4,490 (89.1%) | loss 0.9992 (gt 0.0923, kd 0.0062) | 7.4 it/s | elapsed 9.1 min | epoch ETA 1.1 min
+[extraneous] epoch 022 val (2048 windows, 89s): loss 0.9018±0.7908 | minADE 320.2±549 minFDE 594.0±1271 | avgADE 1062.9±1364 avgFDE 2593.1±3494 | maxADE 2706.7±2848 maxFDE 6769.6±7246 | minFDE_turn 1288.1±1708 (n=487)
+Epoch 022 | train 0.999424 (gt 0.092251, kd 0.006178) | val 0.844259 (gt 0.086730, kd 0.004580) | KL end 0.7613 path 1.0161 | rough FDE 1032.8m
+  epoch 023 | batch 500/4,490 (11.1%) | loss 0.9991 (gt 0.0921, kd 0.0061) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 023 | batch 1,000/4,490 (22.3%) | loss 0.9991 (gt 0.0922, kd 0.0061) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 023 | batch 1,500/4,490 (33.4%) | loss 0.9997 (gt 0.0921, kd 0.0061) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 023 | batch 2,000/4,490 (44.5%) | loss 0.9992 (gt 0.0920, kd 0.0060) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 023 | batch 2,500/4,490 (55.7%) | loss 1.0000 (gt 0.0921, kd 0.0060) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 023 | batch 3,000/4,490 (66.8%) | loss 0.9995 (gt 0.0921, kd 0.0060) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 023 | batch 3,500/4,490 (78.0%) | loss 0.9994 (gt 0.0921, kd 0.0060) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 023 | batch 4,000/4,490 (89.1%) | loss 0.9995 (gt 0.0920, kd 0.0060) | 7.4 it/s | elapsed 9.1 min | epoch ETA 1.1 min
+[extraneous] epoch 023 val (2048 windows, 89s): loss 0.9005±0.7924 | minADE 318.9±548 minFDE 591.9±1247 | avgADE 1060.0±1364 avgFDE 2588.1±3496 | maxADE 2707.1±2854 maxFDE 6765.9±7270 | minFDE_turn 1288.3±1711 (n=487)
+Epoch 023 | train 0.999608 (gt 0.092038, kd 0.006007) | val 0.842406 (gt 0.086578, kd 0.004419) | KL end 0.7664 path 1.0162 | rough FDE 1019.0m
+  epoch 024 | batch 500/4,490 (11.1%) | loss 1.0009 (gt 0.0921, kd 0.0059) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 024 | batch 1,000/4,490 (22.3%) | loss 0.9995 (gt 0.0921, kd 0.0059) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 024 | batch 1,500/4,490 (33.4%) | loss 0.9994 (gt 0.0921, kd 0.0059) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 024 | batch 2,000/4,490 (44.5%) | loss 0.9993 (gt 0.0919, kd 0.0059) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 024 | batch 2,500/4,490 (55.7%) | loss 0.9997 (gt 0.0920, kd 0.0059) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 024 | batch 3,000/4,490 (66.8%) | loss 0.9995 (gt 0.0919, kd 0.0059) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 024 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0919, kd 0.0059) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 024 | batch 4,000/4,490 (89.1%) | loss 0.9996 (gt 0.0919, kd 0.0059) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 024 val (2048 windows, 89s): loss 0.8936±0.7843 | minADE 317.7±554 minFDE 589.8±1247 | avgADE 1060.7±1366 avgFDE 2591.1±3500 | maxADE 2723.6±2875 maxFDE 6802.3±7306 | minFDE_turn 1276.9±1700 (n=487)
+Epoch 024 | train 0.999755 (gt 0.091867, kd 0.005865) | val 0.837182 (gt 0.086447, kd 0.004286) | KL end 0.7570 path 1.0215 | rough FDE 1013.7m
+  epoch 025 | batch 500/4,490 (11.1%) | loss 0.9976 (gt 0.0915, kd 0.0057) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 025 | batch 1,000/4,490 (22.3%) | loss 0.9983 (gt 0.0916, kd 0.0057) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 025 | batch 1,500/4,490 (33.4%) | loss 0.9991 (gt 0.0916, kd 0.0057) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 025 | batch 2,000/4,490 (44.5%) | loss 0.9999 (gt 0.0917, kd 0.0057) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 025 | batch 2,500/4,490 (55.7%) | loss 0.9995 (gt 0.0917, kd 0.0057) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 025 | batch 3,000/4,490 (66.8%) | loss 0.9995 (gt 0.0918, kd 0.0057) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 025 | batch 3,500/4,490 (78.0%) | loss 0.9994 (gt 0.0917, kd 0.0057) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 025 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0918, kd 0.0057) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 025 val (2048 windows, 88s): loss 0.8924±0.7828 | minADE 317.7±555 minFDE 589.7±1270 | avgADE 1059.9±1368 avgFDE 2590.3±3503 | maxADE 2733.2±2915 maxFDE 6814.1±7365 | minFDE_turn 1277.2±1697 (n=487)
+Epoch 025 | train 0.999649 (gt 0.091795, kd 0.005703) | val 0.836892 (gt 0.086317, kd 0.004164) | KL end 0.7488 path 1.0100 | rough FDE 1010.2m | proper FDE 1026.1m (teacher 951.6m)  ✓ best
+  epoch 026 | batch 500/4,490 (11.1%) | loss 0.9976 (gt 0.0914, kd 0.0056) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 026 | batch 1,000/4,490 (22.3%) | loss 0.9990 (gt 0.0915, kd 0.0056) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 026 | batch 1,500/4,490 (33.4%) | loss 0.9993 (gt 0.0916, kd 0.0056) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 026 | batch 2,000/4,490 (44.5%) | loss 0.9995 (gt 0.0915, kd 0.0056) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 026 | batch 2,500/4,490 (55.7%) | loss 0.9996 (gt 0.0916, kd 0.0056) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 026 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0916, kd 0.0056) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 026 | batch 3,500/4,490 (78.0%) | loss 0.9996 (gt 0.0916, kd 0.0056) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 026 | batch 4,000/4,490 (89.1%) | loss 0.9994 (gt 0.0916, kd 0.0056) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 026 val (2048 windows, 88s): loss 0.8951±0.7882 | minADE 315.7±552 minFDE 587.1±1269 | avgADE 1054.5±1363 avgFDE 2579.6±3491 | maxADE 2718.1±2900 maxFDE 6781.6±7346 | minFDE_turn 1274.3±1730 (n=487)
+Epoch 026 | train 0.999567 (gt 0.091546, kd 0.005559) | val 0.838385 (gt 0.086197, kd 0.004036) | KL end 0.7587 path 1.0047 | rough FDE 1012.0m
+  epoch 027 | batch 500/4,490 (11.1%) | loss 0.9996 (gt 0.0913, kd 0.0054) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 027 | batch 1,000/4,490 (22.3%) | loss 0.9998 (gt 0.0914, kd 0.0054) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 027 | batch 1,500/4,490 (33.4%) | loss 0.9995 (gt 0.0914, kd 0.0055) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 027 | batch 2,000/4,490 (44.5%) | loss 0.9997 (gt 0.0914, kd 0.0055) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 027 | batch 2,500/4,490 (55.7%) | loss 1.0002 (gt 0.0914, kd 0.0055) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 027 | batch 3,000/4,490 (66.8%) | loss 0.9999 (gt 0.0915, kd 0.0055) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 027 | batch 3,500/4,490 (78.0%) | loss 0.9995 (gt 0.0915, kd 0.0054) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 027 | batch 4,000/4,490 (89.1%) | loss 0.9997 (gt 0.0915, kd 0.0054) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 027 val (2048 windows, 89s): loss 0.8886±0.7800 | minADE 313.3±547 minFDE 586.6±1278 | avgADE 1052.4±1359 avgFDE 2576.6±3490 | maxADE 2725.9±2918 maxFDE 6795.1±7382 | minFDE_turn 1272.0±1738 (n=487)
+Epoch 027 | train 0.999809 (gt 0.091449, kd 0.005429) | val 0.833320 (gt 0.086090, kd 0.003936) | KL end 0.7803 path 0.9975 | rough FDE 1004.6m
+  epoch 028 | batch 500/4,490 (11.1%) | loss 0.9969 (gt 0.0909, kd 0.0053) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 028 | batch 1,000/4,490 (22.3%) | loss 0.9982 (gt 0.0910, kd 0.0053) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 028 | batch 1,500/4,490 (33.4%) | loss 0.9996 (gt 0.0912, kd 0.0053) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 028 | batch 2,000/4,490 (44.5%) | loss 0.9995 (gt 0.0913, kd 0.0053) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 028 | batch 2,500/4,490 (55.7%) | loss 0.9994 (gt 0.0913, kd 0.0053) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 028 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0913, kd 0.0053) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 028 | batch 3,500/4,490 (78.0%) | loss 0.9994 (gt 0.0913, kd 0.0053) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 028 | batch 4,000/4,490 (89.1%) | loss 0.9996 (gt 0.0913, kd 0.0053) | 7.4 it/s | elapsed 9.1 min | epoch ETA 1.1 min
+[extraneous] epoch 028 val (2048 windows, 89s): loss 0.8878±0.7804 | minADE 310.3±544 minFDE 583.9±1281 | avgADE 1050.7±1359 avgFDE 2573.8±3496 | maxADE 2723.7±2918 maxFDE 6789.4±7387 | minFDE_turn 1261.9±1715 (n=487)
+Epoch 028 | train 0.999730 (gt 0.091314, kd 0.005300) | val 0.832199 (gt 0.085986, kd 0.003844) | KL end 0.7569 path 0.9874 | rough FDE 996.1m
+  epoch 029 | batch 500/4,490 (11.1%) | loss 0.9971 (gt 0.0914, kd 0.0052) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 029 | batch 1,000/4,490 (22.3%) | loss 0.9984 (gt 0.0912, kd 0.0052) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 029 | batch 1,500/4,490 (33.4%) | loss 0.9991 (gt 0.0912, kd 0.0052) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 029 | batch 2,000/4,490 (44.5%) | loss 0.9995 (gt 0.0913, kd 0.0052) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 029 | batch 2,500/4,490 (55.7%) | loss 0.9996 (gt 0.0913, kd 0.0052) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 029 | batch 3,000/4,490 (66.8%) | loss 0.9993 (gt 0.0913, kd 0.0052) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 029 | batch 3,500/4,490 (78.0%) | loss 0.9997 (gt 0.0913, kd 0.0052) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 029 | batch 4,000/4,490 (89.1%) | loss 0.9994 (gt 0.0912, kd 0.0052) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 029 val (2048 windows, 89s): loss 0.8932±0.7923 | minADE 308.0±537 minFDE 575.8±1259 | avgADE 1048.0±1357 avgFDE 2566.8±3486 | maxADE 2719.8±2908 maxFDE 6782.9±7355 | minFDE_turn 1232.2±1639 (n=487)
+Epoch 029 | train 0.999567 (gt 0.091183, kd 0.005182) | val 0.837514 (gt 0.085890, kd 0.003765) | KL end 0.7568 path 0.9744 | rough FDE 982.1m
+  epoch 030 | batch 500/4,490 (11.1%) | loss 0.9981 (gt 0.0914, kd 0.0051) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 030 | batch 1,000/4,490 (22.3%) | loss 0.9996 (gt 0.0912, kd 0.0051) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 030 | batch 1,500/4,490 (33.4%) | loss 0.9995 (gt 0.0912, kd 0.0051) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 030 | batch 2,000/4,490 (44.5%) | loss 0.9993 (gt 0.0911, kd 0.0051) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 030 | batch 2,500/4,490 (55.7%) | loss 0.9997 (gt 0.0911, kd 0.0051) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 030 | batch 3,000/4,490 (66.8%) | loss 0.9997 (gt 0.0911, kd 0.0051) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 030 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0911, kd 0.0051) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 030 | batch 4,000/4,490 (89.1%) | loss 0.9996 (gt 0.0911, kd 0.0051) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 030 val (2048 windows, 89s): loss 0.9005±0.7997 | minADE 307.2±537 minFDE 573.8±1241 | avgADE 1043.1±1355 avgFDE 2553.2±3477 | maxADE 2694.4±2865 maxFDE 6720.8±7272 | minFDE_turn 1233.5±1651 (n=487)
+Epoch 030 | train 0.999522 (gt 0.091046, kd 0.005072) | val 0.844496 (gt 0.085800, kd 0.003681) | KL end 0.6984 path 0.9544 | rough FDE 968.5m | proper FDE 1003.7m (teacher 951.6m)  ✓ best
+  epoch 031 | batch 500/4,490 (11.1%) | loss 1.0024 (gt 0.0910, kd 0.0050) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 031 | batch 1,000/4,490 (22.3%) | loss 0.9990 (gt 0.0908, kd 0.0050) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 031 | batch 1,500/4,490 (33.4%) | loss 1.0002 (gt 0.0909, kd 0.0050) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 031 | batch 2,000/4,490 (44.5%) | loss 1.0004 (gt 0.0910, kd 0.0050) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 031 | batch 2,500/4,490 (55.7%) | loss 0.9997 (gt 0.0909, kd 0.0050) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 031 | batch 3,000/4,490 (66.8%) | loss 0.9999 (gt 0.0909, kd 0.0050) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 031 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0909, kd 0.0050) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 031 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0909, kd 0.0050) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 031 val (2048 windows, 89s): loss 0.8878±0.7855 | minADE 306.4±544 minFDE 570.2±1235 | avgADE 1039.8±1351 avgFDE 2544.0±3470 | maxADE 2680.2±2857 maxFDE 6681.3±7249 | minFDE_turn 1225.1±1643 (n=487)
+Epoch 031 | train 1.000016 (gt 0.090887, kd 0.004987) | val 0.834093 (gt 0.085710, kd 0.003615) | KL end 0.6794 path 0.9389 | rough FDE 966.4m
+  epoch 032 | batch 500/4,490 (11.1%) | loss 0.9988 (gt 0.0908, kd 0.0049) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 032 | batch 1,000/4,490 (22.3%) | loss 0.9998 (gt 0.0910, kd 0.0049) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 032 | batch 1,500/4,490 (33.4%) | loss 0.9993 (gt 0.0909, kd 0.0049) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 032 | batch 2,000/4,490 (44.5%) | loss 0.9991 (gt 0.0909, kd 0.0049) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 032 | batch 2,500/4,490 (55.7%) | loss 0.9993 (gt 0.0908, kd 0.0049) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 032 | batch 3,000/4,490 (66.8%) | loss 0.9993 (gt 0.0908, kd 0.0049) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 032 | batch 3,500/4,490 (78.0%) | loss 0.9995 (gt 0.0908, kd 0.0049) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 032 | batch 4,000/4,490 (89.1%) | loss 0.9995 (gt 0.0908, kd 0.0049) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 032 val (2048 windows, 89s): loss 0.8884±0.7870 | minADE 306.1±551 minFDE 566.0±1238 | avgADE 1034.7±1349 avgFDE 2531.9±3469 | maxADE 2663.5±2859 maxFDE 6631.7±7230 | minFDE_turn 1214.6±1627 (n=487)
+Epoch 032 | train 0.999713 (gt 0.090767, kd 0.004878) | val 0.834783 (gt 0.085651, kd 0.003544) | KL end 0.6674 path 0.9393 | rough FDE 967.9m
+  epoch 033 | batch 500/4,490 (11.1%) | loss 0.9985 (gt 0.0907, kd 0.0048) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 033 | batch 1,000/4,490 (22.3%) | loss 0.9987 (gt 0.0905, kd 0.0048) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 033 | batch 1,500/4,490 (33.4%) | loss 0.9994 (gt 0.0906, kd 0.0048) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 033 | batch 2,000/4,490 (44.5%) | loss 0.9996 (gt 0.0906, kd 0.0048) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 033 | batch 2,500/4,490 (55.7%) | loss 0.9997 (gt 0.0906, kd 0.0048) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 033 | batch 3,000/4,490 (66.8%) | loss 0.9998 (gt 0.0907, kd 0.0048) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 033 | batch 3,500/4,490 (78.0%) | loss 0.9997 (gt 0.0907, kd 0.0048) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 033 | batch 4,000/4,490 (89.1%) | loss 0.9999 (gt 0.0907, kd 0.0048) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 033 val (2048 windows, 89s): loss 0.8914±0.7848 | minADE 304.5±546 minFDE 564.2±1236 | avgADE 1034.0±1344 avgFDE 2532.7±3465 | maxADE 2665.4±2854 maxFDE 6637.2±7220 | minFDE_turn 1212.6±1624 (n=487)
+Epoch 033 | train 0.999666 (gt 0.090710, kd 0.004800) | val 0.837289 (gt 0.085587, kd 0.003473) | KL end 0.6765 path 0.9503 | rough FDE 972.1m
+  epoch 034 | batch 500/4,490 (11.1%) | loss 0.9976 (gt 0.0909, kd 0.0048) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 034 | batch 1,000/4,490 (22.3%) | loss 0.9995 (gt 0.0908, kd 0.0047) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 034 | batch 1,500/4,490 (33.4%) | loss 0.9994 (gt 0.0907, kd 0.0047) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 034 | batch 2,000/4,490 (44.5%) | loss 0.9994 (gt 0.0906, kd 0.0047) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 034 | batch 2,500/4,490 (55.7%) | loss 0.9994 (gt 0.0906, kd 0.0047) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 034 | batch 3,000/4,490 (66.8%) | loss 0.9999 (gt 0.0906, kd 0.0047) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 034 | batch 3,500/4,490 (78.0%) | loss 0.9996 (gt 0.0906, kd 0.0047) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 034 | batch 4,000/4,490 (89.1%) | loss 0.9997 (gt 0.0905, kd 0.0047) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 034 val (2048 windows, 88s): loss 0.8934±0.7883 | minADE 303.1±546 minFDE 564.2±1238 | avgADE 1027.9±1336 avgFDE 2517.5±3441 | maxADE 2641.0±2830 maxFDE 6574.7±7165 | minFDE_turn 1208.1±1612 (n=487)
+Epoch 034 | train 0.999687 (gt 0.090548, kd 0.004690) | val 0.839113 (gt 0.085522, kd 0.003414) | KL end 0.6353 path 0.9456 | rough FDE 959.0m
+  epoch 035 | batch 500/4,490 (11.1%) | loss 1.0001 (gt 0.0905, kd 0.0047) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 035 | batch 1,000/4,490 (22.3%) | loss 0.9994 (gt 0.0905, kd 0.0046) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 035 | batch 1,500/4,490 (33.4%) | loss 0.9991 (gt 0.0904, kd 0.0046) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 035 | batch 2,000/4,490 (44.5%) | loss 0.9995 (gt 0.0904, kd 0.0046) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 035 | batch 2,500/4,490 (55.7%) | loss 0.9997 (gt 0.0904, kd 0.0046) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 035 | batch 3,000/4,490 (66.8%) | loss 0.9998 (gt 0.0904, kd 0.0046) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 035 | batch 3,500/4,490 (78.0%) | loss 0.9999 (gt 0.0904, kd 0.0046) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 035 | batch 4,000/4,490 (89.1%) | loss 1.0000 (gt 0.0905, kd 0.0046) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 035 val (2048 windows, 89s): loss 0.8906±0.7862 | minADE 303.8±548 minFDE 566.9±1233 | avgADE 1022.4±1328 avgFDE 2503.9±3427 | maxADE 2623.2±2817 maxFDE 6524.1±7135 | minFDE_turn 1208.2±1612 (n=487)
+Epoch 035 | train 0.999833 (gt 0.090512, kd 0.004609) | val 0.837077 (gt 0.085463, kd 0.003364) | KL end 0.6395 path 0.9600 | rough FDE 954.7m | proper FDE 991.1m (teacher 951.6m)  ✓ best
+  epoch 036 | batch 500/4,490 (11.1%) | loss 0.9992 (gt 0.0906, kd 0.0045) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 036 | batch 1,000/4,490 (22.3%) | loss 0.9991 (gt 0.0903, kd 0.0045) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 036 | batch 1,500/4,490 (33.4%) | loss 0.9995 (gt 0.0904, kd 0.0046) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 036 | batch 2,000/4,490 (44.5%) | loss 0.9995 (gt 0.0904, kd 0.0046) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 036 | batch 2,500/4,490 (55.7%) | loss 0.9997 (gt 0.0904, kd 0.0045) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 036 | batch 3,000/4,490 (66.8%) | loss 0.9994 (gt 0.0904, kd 0.0045) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 036 | batch 3,500/4,490 (78.0%) | loss 1.0002 (gt 0.0904, kd 0.0045) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 036 | batch 4,000/4,490 (89.1%) | loss 0.9996 (gt 0.0903, kd 0.0045) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 036 val (2048 windows, 89s): loss 0.8909±0.7865 | minADE 303.4±549 minFDE 565.7±1237 | avgADE 1018.2±1324 avgFDE 2494.8±3420 | maxADE 2617.3±2817 maxFDE 6510.6±7142 | minFDE_turn 1196.6±1585 (n=487)
+Epoch 036 | train 0.999716 (gt 0.090349, kd 0.004543) | val 0.837482 (gt 0.085401, kd 0.003311) | KL end 0.6071 path 0.9546 | rough FDE 949.3m
+  epoch 037 | batch 500/4,490 (11.1%) | loss 0.9988 (gt 0.0905, kd 0.0045) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 037 | batch 1,000/4,490 (22.3%) | loss 0.9987 (gt 0.0903, kd 0.0044) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 037 | batch 1,500/4,490 (33.4%) | loss 0.9994 (gt 0.0902, kd 0.0044) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 037 | batch 2,000/4,490 (44.5%) | loss 0.9994 (gt 0.0902, kd 0.0045) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 037 | batch 2,500/4,490 (55.7%) | loss 0.9998 (gt 0.0902, kd 0.0045) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 037 | batch 3,000/4,490 (66.8%) | loss 1.0000 (gt 0.0902, kd 0.0045) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 037 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0902, kd 0.0045) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 037 | batch 4,000/4,490 (89.1%) | loss 0.9997 (gt 0.0902, kd 0.0045) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 037 val (2048 windows, 89s): loss 0.8885±0.7859 | minADE 303.5±548 minFDE 569.8±1258 | avgADE 1017.9±1321 avgFDE 2494.9±3411 | maxADE 2618.3±2823 maxFDE 6515.3±7165 | minFDE_turn 1211.7±1650 (n=487)
+Epoch 037 | train 0.999900 (gt 0.090235, kd 0.004467) | val 0.835543 (gt 0.085368, kd 0.003270) | KL end 0.6081 path 0.9538 | rough FDE 946.0m
+  epoch 038 | batch 500/4,490 (11.1%) | loss 0.9959 (gt 0.0898, kd 0.0044) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 038 | batch 1,000/4,490 (22.3%) | loss 0.9980 (gt 0.0900, kd 0.0044) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 038 | batch 1,500/4,490 (33.4%) | loss 0.9987 (gt 0.0899, kd 0.0044) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 038 | batch 2,000/4,490 (44.5%) | loss 1.0000 (gt 0.0901, kd 0.0044) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 038 | batch 2,500/4,490 (55.7%) | loss 0.9992 (gt 0.0900, kd 0.0044) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 038 | batch 3,000/4,490 (66.8%) | loss 0.9997 (gt 0.0901, kd 0.0044) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 038 | batch 3,500/4,490 (78.0%) | loss 0.9995 (gt 0.0901, kd 0.0044) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 038 | batch 4,000/4,490 (89.1%) | loss 0.9996 (gt 0.0901, kd 0.0044) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 038 val (2048 windows, 89s): loss 0.8985±0.8017 | minADE 302.8±548 minFDE 568.2±1244 | avgADE 1015.9±1322 avgFDE 2490.1±3415 | maxADE 2604.0±2809 maxFDE 6478.7±7135 | minFDE_turn 1219.9±1690 (n=487)
+Epoch 038 | train 0.999502 (gt 0.090155, kd 0.004398) | val 0.844859 (gt 0.085327, kd 0.003224) | KL end 0.6181 path 0.9679 | rough FDE 947.2m
+  epoch 039 | batch 500/4,490 (11.1%) | loss 0.9984 (gt 0.0900, kd 0.0043) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 039 | batch 1,000/4,490 (22.3%) | loss 0.9998 (gt 0.0901, kd 0.0043) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 039 | batch 1,500/4,490 (33.4%) | loss 0.9992 (gt 0.0900, kd 0.0043) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 039 | batch 2,000/4,490 (44.5%) | loss 0.9999 (gt 0.0900, kd 0.0043) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 039 | batch 2,500/4,490 (55.7%) | loss 1.0007 (gt 0.0901, kd 0.0043) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 039 | batch 3,000/4,490 (66.8%) | loss 0.9998 (gt 0.0901, kd 0.0043) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 039 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0901, kd 0.0043) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 039 | batch 4,000/4,490 (89.1%) | loss 0.9999 (gt 0.0901, kd 0.0043) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 039 val (2048 windows, 89s): loss 0.8970±0.8015 | minADE 301.3±545 minFDE 563.9±1226 | avgADE 1013.3±1321 avgFDE 2483.9±3414 | maxADE 2589.6±2794 maxFDE 6441.6±7104 | minFDE_turn 1220.9±1678 (n=487)
+Epoch 039 | train 0.999814 (gt 0.090094, kd 0.004315) | val 0.844898 (gt 0.085282, kd 0.003190) | KL end 0.6011 path 0.9678 | rough FDE 951.5m
+  epoch 040 | batch 500/4,490 (11.1%) | loss 0.9996 (gt 0.0899, kd 0.0043) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 040 | batch 1,000/4,490 (22.3%) | loss 1.0001 (gt 0.0901, kd 0.0043) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 040 | batch 1,500/4,490 (33.4%) | loss 0.9999 (gt 0.0901, kd 0.0043) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 040 | batch 2,000/4,490 (44.5%) | loss 0.9994 (gt 0.0901, kd 0.0043) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 040 | batch 2,500/4,490 (55.7%) | loss 0.9995 (gt 0.0900, kd 0.0043) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 040 | batch 3,000/4,490 (66.8%) | loss 0.9997 (gt 0.0900, kd 0.0043) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 040 | batch 3,500/4,490 (78.0%) | loss 0.9996 (gt 0.0900, kd 0.0043) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 040 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0900, kd 0.0043) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 040 val (2048 windows, 88s): loss 0.8877±0.7947 | minADE 300.7±546 minFDE 559.1±1213 | avgADE 1013.5±1327 avgFDE 2484.6±3438 | maxADE 2582.7±2788 maxFDE 6422.4±7084 | minFDE_turn 1200.9±1634 (n=487)
+Epoch 040 | train 1.000074 (gt 0.090000, kd 0.004261) | val 0.836662 (gt 0.085264, kd 0.003154) | KL end 0.5938 path 0.9636 | rough FDE 953.1m | proper FDE 985.4m (teacher 951.6m)  ✓ best
+  epoch 041 | batch 500/4,490 (11.1%) | loss 0.9973 (gt 0.0902, kd 0.0044) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 041 | batch 1,000/4,490 (22.3%) | loss 0.9971 (gt 0.0901, kd 0.0043) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 041 | batch 1,500/4,490 (33.4%) | loss 0.9980 (gt 0.0900, kd 0.0043) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 041 | batch 2,000/4,490 (44.5%) | loss 0.9986 (gt 0.0900, kd 0.0042) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 041 | batch 2,500/4,490 (55.7%) | loss 0.9987 (gt 0.0900, kd 0.0043) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 041 | batch 3,000/4,490 (66.8%) | loss 0.9992 (gt 0.0900, kd 0.0042) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 041 | batch 3,500/4,490 (78.0%) | loss 0.9991 (gt 0.0899, kd 0.0042) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 041 | batch 4,000/4,490 (89.1%) | loss 0.9991 (gt 0.0899, kd 0.0042) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 041 val (2048 windows, 88s): loss 0.8983±0.8039 | minADE 300.3±545 minFDE 560.2±1212 | avgADE 1007.8±1322 avgFDE 2470.7±3428 | maxADE 2558.0±2773 maxFDE 6363.1±7040 | minFDE_turn 1200.6±1625 (n=487)
+Epoch 041 | train 0.999243 (gt 0.089876, kd 0.004220) | val 0.847839 (gt 0.085213, kd 0.003120) | KL end 0.5839 path 0.9574 | rough FDE 951.4m
+  epoch 042 | batch 500/4,490 (11.1%) | loss 0.9986 (gt 0.0898, kd 0.0042) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 042 | batch 1,000/4,490 (22.3%) | loss 0.9996 (gt 0.0899, kd 0.0041) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 042 | batch 1,500/4,490 (33.4%) | loss 0.9996 (gt 0.0898, kd 0.0041) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 042 | batch 2,000/4,490 (44.5%) | loss 1.0001 (gt 0.0898, kd 0.0041) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 042 | batch 2,500/4,490 (55.7%) | loss 1.0000 (gt 0.0898, kd 0.0041) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 042 | batch 3,000/4,490 (66.8%) | loss 0.9997 (gt 0.0898, kd 0.0041) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 042 | batch 3,500/4,490 (78.0%) | loss 0.9999 (gt 0.0898, kd 0.0041) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 042 | batch 4,000/4,490 (89.1%) | loss 1.0000 (gt 0.0899, kd 0.0041) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 042 val (2048 windows, 89s): loss 0.9015±0.8097 | minADE 300.7±545 minFDE 562.6±1224 | avgADE 1005.2±1322 avgFDE 2463.7±3422 | maxADE 2545.0±2757 maxFDE 6331.2±7007 | minFDE_turn 1210.4±1649 (n=487)
+Epoch 042 | train 0.999743 (gt 0.089880, kd 0.004144) | val 0.850603 (gt 0.085179, kd 0.003081) | KL end 0.5777 path 0.9522 | rough FDE 956.7m
+  epoch 043 | batch 500/4,490 (11.1%) | loss 0.9996 (gt 0.0897, kd 0.0041) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 043 | batch 1,000/4,490 (22.3%) | loss 1.0001 (gt 0.0900, kd 0.0041) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 043 | batch 1,500/4,490 (33.4%) | loss 0.9994 (gt 0.0898, kd 0.0041) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 043 | batch 2,000/4,490 (44.5%) | loss 0.9996 (gt 0.0898, kd 0.0041) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 043 | batch 2,500/4,490 (55.7%) | loss 0.9999 (gt 0.0898, kd 0.0041) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 043 | batch 3,000/4,490 (66.8%) | loss 1.0002 (gt 0.0898, kd 0.0041) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 043 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0898, kd 0.0041) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 043 | batch 4,000/4,490 (89.1%) | loss 1.0000 (gt 0.0899, kd 0.0041) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 043 val (2048 windows, 88s): loss 0.8992±0.8113 | minADE 300.2±545 minFDE 563.3±1236 | avgADE 1005.0±1320 avgFDE 2462.5±3410 | maxADE 2546.4±2763 maxFDE 6334.4±7026 | minFDE_turn 1213.3±1664 (n=487)
+Epoch 043 | train 0.999901 (gt 0.089873, kd 0.004078) | val 0.848425 (gt 0.085140, kd 0.003046) | KL end 0.5838 path 0.9698 | rough FDE 955.0m
+  epoch 044 | batch 500/4,490 (11.1%) | loss 0.9990 (gt 0.0899, kd 0.0040) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 044 | batch 1,000/4,490 (22.3%) | loss 0.9989 (gt 0.0898, kd 0.0040) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 044 | batch 1,500/4,490 (33.4%) | loss 0.9994 (gt 0.0898, kd 0.0040) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 044 | batch 2,000/4,490 (44.5%) | loss 0.9993 (gt 0.0897, kd 0.0040) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 044 | batch 2,500/4,490 (55.7%) | loss 0.9999 (gt 0.0898, kd 0.0040) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 044 | batch 3,000/4,490 (66.8%) | loss 1.0003 (gt 0.0898, kd 0.0040) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 044 | batch 3,500/4,490 (78.0%) | loss 0.9996 (gt 0.0898, kd 0.0040) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 044 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0898, kd 0.0040) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 044 val (2048 windows, 89s): loss 0.8972±0.8092 | minADE 300.3±546 minFDE 564.0±1234 | avgADE 999.1±1309 avgFDE 2447.6±3377 | maxADE 2522.4±2722 maxFDE 6277.6±6960 | minFDE_turn 1219.2±1679 (n=487)
+Epoch 044 | train 0.999902 (gt 0.089815, kd 0.004018) | val 0.847537 (gt 0.085107, kd 0.003023) | KL end 0.5717 path 0.9841 | rough FDE 953.6m
+  epoch 045 | batch 500/4,490 (11.1%) | loss 0.9961 (gt 0.0897, kd 0.0040) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 045 | batch 1,000/4,490 (22.3%) | loss 0.9999 (gt 0.0899, kd 0.0040) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 045 | batch 1,500/4,490 (33.4%) | loss 0.9988 (gt 0.0898, kd 0.0040) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 045 | batch 2,000/4,490 (44.5%) | loss 0.9994 (gt 0.0897, kd 0.0040) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 045 | batch 2,500/4,490 (55.7%) | loss 0.9994 (gt 0.0897, kd 0.0040) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 045 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0897, kd 0.0040) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 045 | batch 3,500/4,490 (78.0%) | loss 0.9999 (gt 0.0897, kd 0.0040) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 045 | batch 4,000/4,490 (89.1%) | loss 0.9999 (gt 0.0897, kd 0.0040) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 045 val (2048 windows, 89s): loss 0.9000±0.8124 | minADE 299.9±549 minFDE 561.7±1235 | avgADE 996.2±1305 avgFDE 2441.0±3368 | maxADE 2512.7±2716 maxFDE 6253.4±6942 | minFDE_turn 1213.6±1682 (n=487)
+Epoch 045 | train 0.999752 (gt 0.089755, kd 0.003978) | val 0.850391 (gt 0.085071, kd 0.002992) | KL end 0.5750 path 0.9866 | rough FDE 952.5m | proper FDE 980.8m (teacher 951.6m)  ✓ best
+  epoch 046 | batch 500/4,490 (11.1%) | loss 0.9994 (gt 0.0897, kd 0.0039) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 046 | batch 1,000/4,490 (22.3%) | loss 0.9995 (gt 0.0897, kd 0.0039) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 046 | batch 1,500/4,490 (33.4%) | loss 0.9997 (gt 0.0897, kd 0.0039) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 046 | batch 2,000/4,490 (44.5%) | loss 0.9994 (gt 0.0896, kd 0.0039) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 046 | batch 2,500/4,490 (55.7%) | loss 0.9996 (gt 0.0896, kd 0.0039) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 046 | batch 3,000/4,490 (66.8%) | loss 0.9998 (gt 0.0896, kd 0.0039) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 046 | batch 3,500/4,490 (78.0%) | loss 0.9999 (gt 0.0897, kd 0.0039) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 046 | batch 4,000/4,490 (89.1%) | loss 0.9996 (gt 0.0896, kd 0.0039) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 046 val (2048 windows, 89s): loss 0.9119±0.8214 | minADE 300.0±550 minFDE 564.4±1254 | avgADE 995.1±1307 avgFDE 2438.8±3380 | maxADE 2509.5±2713 maxFDE 6249.3±6947 | minFDE_turn 1217.2±1715 (n=487)
+Epoch 046 | train 0.999546 (gt 0.089581, kd 0.003928) | val 0.862113 (gt 0.085036, kd 0.002963) | KL end 0.5581 path 0.9784 | rough FDE 951.8m
+  epoch 047 | batch 500/4,490 (11.1%) | loss 1.0004 (gt 0.0894, kd 0.0039) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 047 | batch 1,000/4,490 (22.3%) | loss 1.0002 (gt 0.0894, kd 0.0039) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 047 | batch 1,500/4,490 (33.4%) | loss 1.0001 (gt 0.0894, kd 0.0039) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 047 | batch 2,000/4,490 (44.5%) | loss 1.0003 (gt 0.0894, kd 0.0039) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 047 | batch 2,500/4,490 (55.7%) | loss 1.0003 (gt 0.0894, kd 0.0039) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 047 | batch 3,000/4,490 (66.8%) | loss 1.0002 (gt 0.0895, kd 0.0039) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 047 | batch 3,500/4,490 (78.0%) | loss 1.0001 (gt 0.0895, kd 0.0039) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 047 | batch 4,000/4,490 (89.1%) | loss 1.0000 (gt 0.0895, kd 0.0039) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 047 val (2048 windows, 89s): loss 0.8980±0.8076 | minADE 299.6±549 minFDE 566.4±1269 | avgADE 994.5±1304 avgFDE 2437.4±3368 | maxADE 2514.4±2714 maxFDE 6264.2±6949 | minFDE_turn 1214.0±1725 (n=487)
+Epoch 047 | train 1.000223 (gt 0.089525, kd 0.003872) | val 0.849030 (gt 0.085002, kd 0.002937) | KL end 0.5527 path 0.9875 | rough FDE 957.4m
+  epoch 048 | batch 500/4,490 (11.1%) | loss 0.9972 (gt 0.0896, kd 0.0038) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 048 | batch 1,000/4,490 (22.3%) | loss 0.9990 (gt 0.0896, kd 0.0038) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 048 | batch 1,500/4,490 (33.4%) | loss 0.9994 (gt 0.0895, kd 0.0038) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 048 | batch 2,000/4,490 (44.5%) | loss 0.9993 (gt 0.0895, kd 0.0038) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 048 | batch 2,500/4,490 (55.7%) | loss 0.9994 (gt 0.0895, kd 0.0038) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 048 | batch 3,000/4,490 (66.8%) | loss 0.9994 (gt 0.0895, kd 0.0038) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 048 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0895, kd 0.0038) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 048 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0895, kd 0.0038) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 048 val (2048 windows, 88s): loss 0.9063±0.8141 | minADE 299.4±551 minFDE 563.9±1257 | avgADE 994.6±1306 avgFDE 2439.1±3376 | maxADE 2517.0±2717 maxFDE 6281.1±6967 | minFDE_turn 1202.0±1708 (n=487)
+Epoch 048 | train 0.999645 (gt 0.089514, kd 0.003835) | val 0.856031 (gt 0.084981, kd 0.002905) | KL end 0.5524 path 0.9874 | rough FDE 963.9m
+  epoch 049 | batch 500/4,490 (11.1%) | loss 0.9984 (gt 0.0891, kd 0.0038) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 049 | batch 1,000/4,490 (22.3%) | loss 0.9990 (gt 0.0893, kd 0.0038) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 049 | batch 1,500/4,490 (33.4%) | loss 1.0019 (gt 0.0893, kd 0.0038) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 049 | batch 2,000/4,490 (44.5%) | loss 1.0004 (gt 0.0894, kd 0.0038) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 049 | batch 2,500/4,490 (55.7%) | loss 0.9998 (gt 0.0894, kd 0.0038) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 049 | batch 3,000/4,490 (66.8%) | loss 1.0000 (gt 0.0894, kd 0.0038) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 049 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0894, kd 0.0038) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 049 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0894, kd 0.0038) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 049 val (2048 windows, 89s): loss 0.9025±0.8114 | minADE 299.6±553 minFDE 558.5±1251 | avgADE 995.1±1312 avgFDE 2440.0±3398 | maxADE 2519.1±2721 maxFDE 6287.2±6976 | minFDE_turn 1193.2±1705 (n=487)
+Epoch 049 | train 0.999846 (gt 0.089448, kd 0.003800) | val 0.853340 (gt 0.084956, kd 0.002883) | KL end 0.5464 path 0.9844 | rough FDE 965.7m
+  epoch 050 | batch 500/4,490 (11.1%) | loss 0.9986 (gt 0.0895, kd 0.0037) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 050 | batch 1,000/4,490 (22.3%) | loss 0.9989 (gt 0.0894, kd 0.0037) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 050 | batch 1,500/4,490 (33.4%) | loss 0.9997 (gt 0.0895, kd 0.0037) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 050 | batch 2,000/4,490 (44.5%) | loss 0.9994 (gt 0.0894, kd 0.0037) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 050 | batch 2,500/4,490 (55.7%) | loss 0.9994 (gt 0.0894, kd 0.0037) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 050 | batch 3,000/4,490 (66.8%) | loss 0.9998 (gt 0.0895, kd 0.0037) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 050 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0894, kd 0.0037) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 050 | batch 4,000/4,490 (89.1%) | loss 0.9997 (gt 0.0894, kd 0.0037) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 050 val (2048 windows, 89s): loss 0.9051±0.8092 | minADE 298.6±549 minFDE 557.8±1245 | avgADE 994.7±1313 avgFDE 2438.2±3397 | maxADE 2516.7±2732 maxFDE 6271.7±6971 | minFDE_turn 1196.9±1700 (n=487)
+Epoch 050 | train 0.999819 (gt 0.089412, kd 0.003742) | val 0.856918 (gt 0.084953, kd 0.002865) | KL end 0.5383 path 0.9776 | rough FDE 967.1m | proper FDE 990.5m (teacher 951.6m)
+  epoch 051 | batch 500/4,490 (11.1%) | loss 0.9983 (gt 0.0889, kd 0.0037) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 051 | batch 1,000/4,490 (22.3%) | loss 0.9991 (gt 0.0892, kd 0.0037) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 051 | batch 1,500/4,490 (33.4%) | loss 0.9995 (gt 0.0893, kd 0.0037) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 051 | batch 2,000/4,490 (44.5%) | loss 0.9995 (gt 0.0893, kd 0.0037) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 051 | batch 2,500/4,490 (55.7%) | loss 0.9997 (gt 0.0893, kd 0.0037) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 051 | batch 3,000/4,490 (66.8%) | loss 0.9999 (gt 0.0893, kd 0.0037) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 051 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0894, kd 0.0037) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 051 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0893, kd 0.0037) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 051 val (2048 windows, 88s): loss 0.9069±0.8177 | minADE 298.1±545 minFDE 557.8±1240 | avgADE 993.4±1307 avgFDE 2435.1±3386 | maxADE 2514.9±2739 maxFDE 6267.5±6984 | minFDE_turn 1200.7±1701 (n=487)
+Epoch 051 | train 0.999813 (gt 0.089350, kd 0.003701) | val 0.858642 (gt 0.084942, kd 0.002844) | KL end 0.5359 path 0.9831 | rough FDE 962.2m
+  epoch 052 | batch 500/4,490 (11.1%) | loss 0.9995 (gt 0.0896, kd 0.0037) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 052 | batch 1,000/4,490 (22.3%) | loss 0.9988 (gt 0.0892, kd 0.0037) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 052 | batch 1,500/4,490 (33.4%) | loss 0.9996 (gt 0.0892, kd 0.0037) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 052 | batch 2,000/4,490 (44.5%) | loss 1.0000 (gt 0.0892, kd 0.0037) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 052 | batch 2,500/4,490 (55.7%) | loss 0.9997 (gt 0.0892, kd 0.0037) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 052 | batch 3,000/4,490 (66.8%) | loss 1.0001 (gt 0.0892, kd 0.0037) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 052 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0893, kd 0.0037) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 052 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0893, kd 0.0037) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 052 val (2048 windows, 89s): loss 0.9089±0.8195 | minADE 297.9±543 minFDE 559.2±1241 | avgADE 991.6±1308 avgFDE 2430.7±3392 | maxADE 2507.1±2730 maxFDE 6244.0±6967 | minFDE_turn 1206.9±1705 (n=487)
+Epoch 052 | train 0.999831 (gt 0.089257, kd 0.003655) | val 0.860628 (gt 0.084930, kd 0.002823) | KL end 0.5163 path 0.9803 | rough FDE 962.9m
+  epoch 053 | batch 500/4,490 (11.1%) | loss 0.9985 (gt 0.0890, kd 0.0036) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 053 | batch 1,000/4,490 (22.3%) | loss 1.0001 (gt 0.0893, kd 0.0036) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 053 | batch 1,500/4,490 (33.4%) | loss 0.9998 (gt 0.0893, kd 0.0036) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 053 | batch 2,000/4,490 (44.5%) | loss 0.9992 (gt 0.0893, kd 0.0036) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 053 | batch 2,500/4,490 (55.7%) | loss 0.9995 (gt 0.0893, kd 0.0036) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 053 | batch 3,000/4,490 (66.8%) | loss 0.9998 (gt 0.0893, kd 0.0036) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 053 | batch 3,500/4,490 (78.0%) | loss 0.9995 (gt 0.0893, kd 0.0036) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 053 | batch 4,000/4,490 (89.1%) | loss 0.9997 (gt 0.0893, kd 0.0036) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 053 val (2048 windows, 88s): loss 0.8788±0.7813 | minADE 297.0±545 minFDE 557.9±1253 | avgADE 989.4±1308 avgFDE 2425.0±3390 | maxADE 2497.5±2720 maxFDE 6221.0±6946 | minFDE_turn 1202.5±1720 (n=487)
+Epoch 053 | train 1.000526 (gt 0.089299, kd 0.003636) | val 0.831528 (gt 0.084934, kd 0.002801) | KL end 0.5138 path 0.9878 | rough FDE 968.2m
+  epoch 054 | batch 500/4,490 (11.1%) | loss 0.9899 (gt 0.0893, kd 0.0036) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 054 | batch 1,000/4,490 (22.3%) | loss 0.9955 (gt 0.0894, kd 0.0036) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 054 | batch 1,500/4,490 (33.4%) | loss 0.9967 (gt 0.0892, kd 0.0036) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 054 | batch 2,000/4,490 (44.5%) | loss 0.9978 (gt 0.0891, kd 0.0036) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 054 | batch 2,500/4,490 (55.7%) | loss 0.9982 (gt 0.0892, kd 0.0036) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 054 | batch 3,000/4,490 (66.8%) | loss 0.9987 (gt 0.0892, kd 0.0036) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 054 | batch 3,500/4,490 (78.0%) | loss 0.9987 (gt 0.0892, kd 0.0036) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 054 | batch 4,000/4,490 (89.1%) | loss 0.9988 (gt 0.0892, kd 0.0036) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 054 val (2048 windows, 89s): loss 0.9041±0.8127 | minADE 297.9±547 minFDE 557.2±1261 | avgADE 985.6±1307 avgFDE 2414.3±3387 | maxADE 2476.5±2699 maxFDE 6167.0±6910 | minFDE_turn 1199.4±1718 (n=487)
+Epoch 054 | train 0.999157 (gt 0.089226, kd 0.003587) | val 0.855522 (gt 0.084907, kd 0.002777) | KL end 0.5119 path 0.9947 | rough FDE 963.7m
+  epoch 055 | batch 500/4,490 (11.1%) | loss 0.9971 (gt 0.0889, kd 0.0035) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 055 | batch 1,000/4,490 (22.3%) | loss 0.9984 (gt 0.0889, kd 0.0035) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 055 | batch 1,500/4,490 (33.4%) | loss 0.9990 (gt 0.0890, kd 0.0035) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 055 | batch 2,000/4,490 (44.5%) | loss 0.9995 (gt 0.0891, kd 0.0035) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 055 | batch 2,500/4,490 (55.7%) | loss 0.9991 (gt 0.0891, kd 0.0035) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 055 | batch 3,000/4,490 (66.8%) | loss 0.9993 (gt 0.0890, kd 0.0035) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 055 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0890, kd 0.0035) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 055 | batch 4,000/4,490 (89.1%) | loss 0.9999 (gt 0.0891, kd 0.0035) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 055 val (2048 windows, 89s): loss 0.9154±0.8280 | minADE 296.9±546 minFDE 555.7±1232 | avgADE 983.7±1307 avgFDE 2409.5±3385 | maxADE 2467.0±2688 maxFDE 6142.3±6892 | minFDE_turn 1197.3±1702 (n=487)
+Epoch 055 | train 0.999575 (gt 0.089143, kd 0.003542) | val 0.864973 (gt 0.084871, kd 0.002749) | KL end 0.5101 path 0.9960 | rough FDE 961.8m | proper FDE 985.5m (teacher 951.6m)
+  epoch 056 | batch 500/4,490 (11.1%) | loss 0.9990 (gt 0.0887, kd 0.0035) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 056 | batch 1,000/4,490 (22.3%) | loss 0.9998 (gt 0.0889, kd 0.0035) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 056 | batch 1,500/4,490 (33.4%) | loss 0.9998 (gt 0.0890, kd 0.0035) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 056 | batch 2,000/4,490 (44.5%) | loss 1.0000 (gt 0.0891, kd 0.0035) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 056 | batch 2,500/4,490 (55.7%) | loss 0.9996 (gt 0.0890, kd 0.0035) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 056 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0890, kd 0.0035) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 056 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0890, kd 0.0035) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 056 | batch 4,000/4,490 (89.1%) | loss 0.9999 (gt 0.0890, kd 0.0035) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 056 val (2048 windows, 89s): loss 0.9193±0.8273 | minADE 296.3±541 minFDE 556.9±1245 | avgADE 984.0±1310 avgFDE 2411.3±3396 | maxADE 2470.3±2687 maxFDE 6154.3±6894 | minFDE_turn 1196.2±1699 (n=487)
+Epoch 056 | train 0.999805 (gt 0.089042, kd 0.003506) | val 0.868474 (gt 0.084842, kd 0.002730) | KL end 0.5166 path 1.0053 | rough FDE 960.6m
+  epoch 057 | batch 500/4,490 (11.1%) | loss 1.0005 (gt 0.0891, kd 0.0035) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 057 | batch 1,000/4,490 (22.3%) | loss 0.9998 (gt 0.0890, kd 0.0035) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 057 | batch 1,500/4,490 (33.4%) | loss 1.0001 (gt 0.0892, kd 0.0035) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 057 | batch 2,000/4,490 (44.5%) | loss 1.0001 (gt 0.0891, kd 0.0035) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 057 | batch 2,500/4,490 (55.7%) | loss 0.9999 (gt 0.0892, kd 0.0035) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 057 | batch 3,000/4,490 (66.8%) | loss 0.9998 (gt 0.0891, kd 0.0035) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 057 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0891, kd 0.0035) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 057 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0891, kd 0.0035) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 057 val (2048 windows, 89s): loss 0.9207±0.8338 | minADE 295.9±541 minFDE 554.1±1235 | avgADE 983.3±1307 avgFDE 2409.3±3392 | maxADE 2470.0±2686 maxFDE 6150.2±6891 | minFDE_turn 1190.8±1684 (n=487)
+Epoch 057 | train 0.999870 (gt 0.089042, kd 0.003478) | val 0.869830 (gt 0.084816, kd 0.002717) | KL end 0.5177 path 1.0088 | rough FDE 954.7m
+  epoch 058 | batch 500/4,490 (11.1%) | loss 0.9974 (gt 0.0885, kd 0.0034) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 058 | batch 1,000/4,490 (22.3%) | loss 0.9998 (gt 0.0887, kd 0.0034) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 058 | batch 1,500/4,490 (33.4%) | loss 1.0006 (gt 0.0888, kd 0.0034) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 058 | batch 2,000/4,490 (44.5%) | loss 0.9996 (gt 0.0889, kd 0.0034) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 058 | batch 2,500/4,490 (55.7%) | loss 0.9999 (gt 0.0890, kd 0.0034) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 058 | batch 3,000/4,490 (66.8%) | loss 1.0000 (gt 0.0890, kd 0.0034) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 058 | batch 3,500/4,490 (78.0%) | loss 0.9997 (gt 0.0890, kd 0.0034) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 058 | batch 4,000/4,490 (89.1%) | loss 0.9999 (gt 0.0890, kd 0.0034) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 058 val (2048 windows, 89s): loss 0.9173±0.8298 | minADE 296.5±542 minFDE 555.2±1236 | avgADE 980.4±1301 avgFDE 2401.3±3375 | maxADE 2461.4±2675 maxFDE 6122.5±6866 | minFDE_turn 1191.9±1680 (n=487)
+Epoch 058 | train 0.999964 (gt 0.089050, kd 0.003429) | val 0.867566 (gt 0.084796, kd 0.002707) | KL end 0.5030 path 1.0060 | rough FDE 963.2m
+  epoch 059 | batch 500/4,490 (11.1%) | loss 0.9969 (gt 0.0888, kd 0.0034) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 059 | batch 1,000/4,490 (22.3%) | loss 0.9989 (gt 0.0888, kd 0.0034) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 059 | batch 1,500/4,490 (33.4%) | loss 0.9998 (gt 0.0889, kd 0.0034) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 059 | batch 2,000/4,490 (44.5%) | loss 0.9997 (gt 0.0889, kd 0.0034) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 059 | batch 2,500/4,490 (55.7%) | loss 0.9996 (gt 0.0889, kd 0.0034) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 059 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0890, kd 0.0034) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 059 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0890, kd 0.0034) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 059 | batch 4,000/4,490 (89.1%) | loss 0.9997 (gt 0.0890, kd 0.0034) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 059 val (2048 windows, 88s): loss 0.9228±0.8318 | minADE 296.6±546 minFDE 554.5±1240 | avgADE 978.1±1296 avgFDE 2396.2±3363 | maxADE 2453.5±2667 maxFDE 6101.7±6844 | minFDE_turn 1193.9±1695 (n=487)
+Epoch 059 | train 0.999601 (gt 0.089007, kd 0.003412) | val 0.873972 (gt 0.084796, kd 0.002698) | KL end 0.5026 path 1.0073 | rough FDE 965.0m
+  epoch 060 | batch 500/4,490 (11.1%) | loss 1.0001 (gt 0.0889, kd 0.0034) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 060 | batch 1,000/4,490 (22.3%) | loss 0.9991 (gt 0.0889, kd 0.0034) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 060 | batch 1,500/4,490 (33.4%) | loss 1.0003 (gt 0.0890, kd 0.0034) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 060 | batch 2,000/4,490 (44.5%) | loss 1.0002 (gt 0.0890, kd 0.0034) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 060 | batch 2,500/4,490 (55.7%) | loss 0.9996 (gt 0.0891, kd 0.0034) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 060 | batch 3,000/4,490 (66.8%) | loss 0.9998 (gt 0.0890, kd 0.0034) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 060 | batch 3,500/4,490 (78.0%) | loss 0.9997 (gt 0.0890, kd 0.0034) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 060 | batch 4,000/4,490 (89.1%) | loss 1.0002 (gt 0.0890, kd 0.0034) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 060 val (2048 windows, 89s): loss 0.9280±0.8355 | minADE 295.1±542 minFDE 551.1±1238 | avgADE 976.8±1293 avgFDE 2393.4±3354 | maxADE 2451.6±2666 maxFDE 6100.5±6838 | minFDE_turn 1186.1±1698 (n=487)
+Epoch 060 | train 0.999747 (gt 0.088975, kd 0.003374) | val 0.879168 (gt 0.084780, kd 0.002681) | KL end 0.4903 path 1.0093 | rough FDE 960.2m | proper FDE 979.8m (teacher 951.6m)  ✓ best
+  epoch 061 | batch 500/4,490 (11.1%) | loss 1.0005 (gt 0.0890, kd 0.0033) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 061 | batch 1,000/4,490 (22.3%) | loss 1.0008 (gt 0.0891, kd 0.0033) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 061 | batch 1,500/4,490 (33.4%) | loss 1.0002 (gt 0.0890, kd 0.0034) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 061 | batch 2,000/4,490 (44.5%) | loss 1.0000 (gt 0.0889, kd 0.0034) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 061 | batch 2,500/4,490 (55.7%) | loss 1.0000 (gt 0.0890, kd 0.0033) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 061 | batch 3,000/4,490 (66.8%) | loss 1.0000 (gt 0.0889, kd 0.0033) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 061 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0889, kd 0.0033) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 061 | batch 4,000/4,490 (89.1%) | loss 1.0000 (gt 0.0889, kd 0.0033) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 061 val (2048 windows, 88s): loss 0.9205±0.8267 | minADE 294.6±539 minFDE 550.3±1234 | avgADE 977.6±1297 avgFDE 2395.0±3360 | maxADE 2456.7±2687 maxFDE 6103.0±6862 | minFDE_turn 1183.2±1693 (n=487)
+Epoch 061 | train 1.000093 (gt 0.088932, kd 0.003350) | val 0.871826 (gt 0.084772, kd 0.002666) | KL end 0.4792 path 1.0125 | rough FDE 953.9m
+  epoch 062 | batch 500/4,490 (11.1%) | loss 0.9985 (gt 0.0889, kd 0.0034) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 062 | batch 1,000/4,490 (22.3%) | loss 0.9982 (gt 0.0888, kd 0.0033) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 062 | batch 1,500/4,490 (33.4%) | loss 1.0006 (gt 0.0890, kd 0.0033) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 062 | batch 2,000/4,490 (44.5%) | loss 0.9996 (gt 0.0889, kd 0.0033) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 062 | batch 2,500/4,490 (55.7%) | loss 0.9994 (gt 0.0889, kd 0.0033) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 062 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0890, kd 0.0033) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 062 | batch 3,500/4,490 (78.0%) | loss 0.9994 (gt 0.0890, kd 0.0033) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 062 | batch 4,000/4,490 (89.1%) | loss 0.9996 (gt 0.0890, kd 0.0033) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 062 val (2048 windows, 89s): loss 0.9185±0.8258 | minADE 294.8±539 minFDE 550.6±1236 | avgADE 977.7±1298 avgFDE 2395.5±3366 | maxADE 2457.9±2683 maxFDE 6111.5±6864 | minFDE_turn 1180.7±1696 (n=487)
+Epoch 062 | train 0.999934 (gt 0.088931, kd 0.003322) | val 0.870474 (gt 0.084764, kd 0.002657) | KL end 0.4735 path 1.0113 | rough FDE 947.4m
+  epoch 063 | batch 500/4,490 (11.1%) | loss 0.9952 (gt 0.0891, kd 0.0033) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 063 | batch 1,000/4,490 (22.3%) | loss 0.9987 (gt 0.0890, kd 0.0033) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 063 | batch 1,500/4,490 (33.4%) | loss 0.9994 (gt 0.0889, kd 0.0033) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 063 | batch 2,000/4,490 (44.5%) | loss 0.9983 (gt 0.0888, kd 0.0033) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 063 | batch 2,500/4,490 (55.7%) | loss 0.9995 (gt 0.0888, kd 0.0033) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 063 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0888, kd 0.0033) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 063 | batch 3,500/4,490 (78.0%) | loss 0.9995 (gt 0.0887, kd 0.0033) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 063 | batch 4,000/4,490 (89.1%) | loss 0.9995 (gt 0.0888, kd 0.0033) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 063 val (2048 windows, 89s): loss 0.9195±0.8246 | minADE 293.8±534 minFDE 551.9±1240 | avgADE 978.7±1300 avgFDE 2399.2±3378 | maxADE 2462.6±2688 maxFDE 6126.2±6877 | minFDE_turn 1185.9±1693 (n=487)
+Epoch 063 | train 0.999820 (gt 0.088827, kd 0.003289) | val 0.871605 (gt 0.084735, kd 0.002644) | KL end 0.4568 path 1.0052 | rough FDE 953.7m
+  epoch 064 | batch 500/4,490 (11.1%) | loss 0.9970 (gt 0.0887, kd 0.0033) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 064 | batch 1,000/4,490 (22.3%) | loss 0.9999 (gt 0.0887, kd 0.0033) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 064 | batch 1,500/4,490 (33.4%) | loss 0.9992 (gt 0.0888, kd 0.0033) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 064 | batch 2,000/4,490 (44.5%) | loss 0.9994 (gt 0.0888, kd 0.0033) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 064 | batch 2,500/4,490 (55.7%) | loss 0.9991 (gt 0.0888, kd 0.0033) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 064 | batch 3,000/4,490 (66.8%) | loss 0.9991 (gt 0.0887, kd 0.0033) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 064 | batch 3,500/4,490 (78.0%) | loss 0.9995 (gt 0.0888, kd 0.0033) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 064 | batch 4,000/4,490 (89.1%) | loss 0.9997 (gt 0.0888, kd 0.0033) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 064 val (2048 windows, 89s): loss 0.9220±0.8264 | minADE 293.4±538 minFDE 552.9±1239 | avgADE 977.7±1301 avgFDE 2397.4±3386 | maxADE 2458.3±2685 maxFDE 6115.5±6867 | minFDE_turn 1184.7±1696 (n=487)
+Epoch 064 | train 0.999820 (gt 0.088836, kd 0.003256) | val 0.874277 (gt 0.084718, kd 0.002629) | KL end 0.4528 path 1.0055 | rough FDE 954.0m
+  epoch 065 | batch 500/4,490 (11.1%) | loss 0.9985 (gt 0.0887, kd 0.0032) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 065 | batch 1,000/4,490 (22.3%) | loss 0.9999 (gt 0.0888, kd 0.0032) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 065 | batch 1,500/4,490 (33.4%) | loss 0.9993 (gt 0.0888, kd 0.0032) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 065 | batch 2,000/4,490 (44.5%) | loss 0.9991 (gt 0.0889, kd 0.0032) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 065 | batch 2,500/4,490 (55.7%) | loss 0.9996 (gt 0.0888, kd 0.0032) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 065 | batch 3,000/4,490 (66.8%) | loss 0.9995 (gt 0.0888, kd 0.0032) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 065 | batch 3,500/4,490 (78.0%) | loss 0.9996 (gt 0.0888, kd 0.0032) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 065 | batch 4,000/4,490 (89.1%) | loss 0.9996 (gt 0.0888, kd 0.0032) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 065 val (2048 windows, 89s): loss 0.9249±0.8313 | minADE 293.2±537 minFDE 555.1±1233 | avgADE 977.2±1300 avgFDE 2396.4±3379 | maxADE 2456.6±2683 maxFDE 6109.5±6854 | minFDE_turn 1187.1±1693 (n=487)
+Epoch 065 | train 0.999839 (gt 0.088799, kd 0.003236) | val 0.876618 (gt 0.084718, kd 0.002614) | KL end 0.4541 path 1.0109 | rough FDE 959.1m | proper FDE 976.5m (teacher 951.6m)  ✓ best
+  epoch 066 | batch 500/4,490 (11.1%) | loss 0.9998 (gt 0.0890, kd 0.0032) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 066 | batch 1,000/4,490 (22.3%) | loss 0.9998 (gt 0.0889, kd 0.0032) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 066 | batch 1,500/4,490 (33.4%) | loss 0.9997 (gt 0.0889, kd 0.0032) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 066 | batch 2,000/4,490 (44.5%) | loss 0.9995 (gt 0.0889, kd 0.0032) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 066 | batch 2,500/4,490 (55.7%) | loss 0.9998 (gt 0.0888, kd 0.0032) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 066 | batch 3,000/4,490 (66.8%) | loss 0.9995 (gt 0.0888, kd 0.0032) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 066 | batch 3,500/4,490 (78.0%) | loss 0.9997 (gt 0.0888, kd 0.0032) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 066 | batch 4,000/4,490 (89.1%) | loss 0.9997 (gt 0.0888, kd 0.0032) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 066 val (2048 windows, 89s): loss 0.9348±0.8431 | minADE 293.6±539 minFDE 555.3±1235 | avgADE 976.0±1296 avgFDE 2392.5±3365 | maxADE 2454.1±2682 maxFDE 6098.6±6838 | minFDE_turn 1191.3±1699 (n=487)
+Epoch 066 | train 0.999655 (gt 0.088772, kd 0.003203) | val 0.886138 (gt 0.084712, kd 0.002601) | KL end 0.4597 path 1.0179 | rough FDE 954.5m
+  epoch 067 | batch 500/4,490 (11.1%) | loss 1.0008 (gt 0.0889, kd 0.0032) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 067 | batch 1,000/4,490 (22.3%) | loss 0.9999 (gt 0.0890, kd 0.0032) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 067 | batch 1,500/4,490 (33.4%) | loss 0.9995 (gt 0.0887, kd 0.0032) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 067 | batch 2,000/4,490 (44.5%) | loss 0.9999 (gt 0.0888, kd 0.0032) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 067 | batch 2,500/4,490 (55.7%) | loss 0.9999 (gt 0.0887, kd 0.0032) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 067 | batch 3,000/4,490 (66.8%) | loss 0.9999 (gt 0.0887, kd 0.0032) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 067 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0887, kd 0.0032) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 067 | batch 4,000/4,490 (89.1%) | loss 1.0001 (gt 0.0887, kd 0.0032) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 067 val (2048 windows, 89s): loss 0.9309±0.8352 | minADE 293.7±540 minFDE 554.4±1251 | avgADE 974.0±1294 avgFDE 2388.5±3364 | maxADE 2440.8±2665 maxFDE 6068.5±6807 | minFDE_turn 1194.2±1717 (n=487)
+Epoch 067 | train 1.000038 (gt 0.088709, kd 0.003181) | val 0.883020 (gt 0.084706, kd 0.002597) | KL end 0.4586 path 1.0209 | rough FDE 960.2m
+  epoch 068 | batch 500/4,490 (11.1%) | loss 0.9987 (gt 0.0883, kd 0.0032) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 068 | batch 1,000/4,490 (22.3%) | loss 0.9992 (gt 0.0885, kd 0.0032) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 068 | batch 1,500/4,490 (33.4%) | loss 0.9995 (gt 0.0886, kd 0.0032) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 068 | batch 2,000/4,490 (44.5%) | loss 0.9995 (gt 0.0886, kd 0.0032) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 068 | batch 2,500/4,490 (55.7%) | loss 0.9997 (gt 0.0885, kd 0.0032) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 068 | batch 3,000/4,490 (66.8%) | loss 1.0000 (gt 0.0886, kd 0.0032) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 068 | batch 3,500/4,490 (78.0%) | loss 0.9996 (gt 0.0887, kd 0.0032) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 068 | batch 4,000/4,490 (89.1%) | loss 0.9999 (gt 0.0887, kd 0.0032) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 068 val (2048 windows, 89s): loss 0.9257±0.8299 | minADE 293.2±539 minFDE 553.1±1250 | avgADE 971.0±1291 avgFDE 2379.7±3354 | maxADE 2426.5±2647 maxFDE 6031.2±6762 | minFDE_turn 1190.4±1717 (n=487)
+Epoch 068 | train 1.000027 (gt 0.088691, kd 0.003158) | val 0.879444 (gt 0.084697, kd 0.002592) | KL end 0.4538 path 1.0294 | rough FDE 953.5m
+  epoch 069 | batch 500/4,490 (11.1%) | loss 0.9972 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 069 | batch 1,000/4,490 (22.3%) | loss 0.9983 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 069 | batch 1,500/4,490 (33.4%) | loss 0.9986 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 069 | batch 2,000/4,490 (44.5%) | loss 0.9989 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 069 | batch 2,500/4,490 (55.7%) | loss 0.9995 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 069 | batch 3,000/4,490 (66.8%) | loss 0.9998 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 069 | batch 3,500/4,490 (78.0%) | loss 0.9997 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 069 | batch 4,000/4,490 (89.1%) | loss 0.9995 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 069 val (2048 windows, 89s): loss 0.9379±0.8455 | minADE 292.7±539 minFDE 553.2±1256 | avgADE 971.0±1291 avgFDE 2379.1±3353 | maxADE 2423.4±2644 maxFDE 6021.6±6754 | minFDE_turn 1192.5±1720 (n=487)
+Epoch 069 | train 0.999632 (gt 0.088685, kd 0.003128) | val 0.890486 (gt 0.084681, kd 0.002581) | KL end 0.4521 path 1.0312 | rough FDE 956.4m
+  epoch 070 | batch 500/4,490 (11.1%) | loss 1.0007 (gt 0.0889, kd 0.0031) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 070 | batch 1,000/4,490 (22.3%) | loss 1.0002 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 070 | batch 1,500/4,490 (33.4%) | loss 0.9997 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 070 | batch 2,000/4,490 (44.5%) | loss 1.0001 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 070 | batch 2,500/4,490 (55.7%) | loss 0.9998 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 070 | batch 3,000/4,490 (66.8%) | loss 1.0000 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 070 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 070 | batch 4,000/4,490 (89.1%) | loss 0.9999 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 070 val (2048 windows, 89s): loss 0.9376±0.8473 | minADE 293.2±541 minFDE 550.4±1248 | avgADE 969.6±1294 avgFDE 2375.0±3365 | maxADE 2412.7±2634 maxFDE 5994.9±6730 | minFDE_turn 1184.4±1713 (n=487)
+Epoch 070 | train 0.999938 (gt 0.088593, kd 0.003113) | val 0.889882 (gt 0.084685, kd 0.002572) | KL end 0.4529 path 1.0408 | rough FDE 958.5m | proper FDE 971.5m (teacher 951.6m)  ✓ best
+  epoch 071 | batch 500/4,490 (11.1%) | loss 0.9999 (gt 0.0887, kd 0.0031) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 071 | batch 1,000/4,490 (22.3%) | loss 0.9999 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 071 | batch 1,500/4,490 (33.4%) | loss 0.9995 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 071 | batch 2,000/4,490 (44.5%) | loss 0.9997 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 071 | batch 2,500/4,490 (55.7%) | loss 1.0010 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 071 | batch 3,000/4,490 (66.8%) | loss 1.0003 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 071 | batch 3,500/4,490 (78.0%) | loss 0.9999 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 071 | batch 4,000/4,490 (89.1%) | loss 0.9997 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 071 val (2048 windows, 89s): loss 0.9237±0.8284 | minADE 293.4±541 minFDE 551.5±1251 | avgADE 970.3±1292 avgFDE 2377.3±3361 | maxADE 2417.7±2637 maxFDE 6009.6±6746 | minFDE_turn 1191.6±1717 (n=487)
+Epoch 071 | train 1.000206 (gt 0.088625, kd 0.003110) | val 0.878140 (gt 0.084686, kd 0.002573) | KL end 0.4501 path 1.0408 | rough FDE 957.8m
+  epoch 072 | batch 500/4,490 (11.1%) | loss 0.9955 (gt 0.0884, kd 0.0031) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 072 | batch 1,000/4,490 (22.3%) | loss 0.9981 (gt 0.0885, kd 0.0031) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 072 | batch 1,500/4,490 (33.4%) | loss 0.9985 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 072 | batch 2,000/4,490 (44.5%) | loss 0.9988 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 072 | batch 2,500/4,490 (55.7%) | loss 0.9992 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 072 | batch 3,000/4,490 (66.8%) | loss 0.9992 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 072 | batch 3,500/4,490 (78.0%) | loss 0.9994 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 072 | batch 4,000/4,490 (89.1%) | loss 0.9996 (gt 0.0886, kd 0.0031) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 072 val (2048 windows, 89s): loss 0.9492±0.8524 | minADE 294.1±546 minFDE 552.2±1252 | avgADE 970.3±1290 avgFDE 2377.8±3353 | maxADE 2420.5±2642 maxFDE 6016.9±6758 | minFDE_turn 1196.2±1734 (n=487)
+Epoch 072 | train 0.999290 (gt 0.088552, kd 0.003070) | val 0.903767 (gt 0.084682, kd 0.002569) | KL end 0.4484 path 1.0449 | rough FDE 959.2m
+  epoch 073 | batch 500/4,490 (11.1%) | loss 1.0004 (gt 0.0888, kd 0.0030) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 073 | batch 1,000/4,490 (22.3%) | loss 1.0002 (gt 0.0889, kd 0.0030) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 073 | batch 1,500/4,490 (33.4%) | loss 1.0004 (gt 0.0889, kd 0.0030) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 073 | batch 2,000/4,490 (44.5%) | loss 0.9998 (gt 0.0888, kd 0.0030) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 073 | batch 2,500/4,490 (55.7%) | loss 1.0002 (gt 0.0887, kd 0.0030) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 073 | batch 3,000/4,490 (66.8%) | loss 1.0005 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 073 | batch 3,500/4,490 (78.0%) | loss 0.9995 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 073 | batch 4,000/4,490 (89.1%) | loss 0.9993 (gt 0.0887, kd 0.0031) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 073 val (2048 windows, 89s): loss 0.9448±0.8466 | minADE 294.6±547 minFDE 554.0±1258 | avgADE 969.8±1290 avgFDE 2376.8±3358 | maxADE 2421.5±2643 maxFDE 6017.5±6761 | minFDE_turn 1200.2±1738 (n=487)
+Epoch 073 | train 0.999371 (gt 0.088691, kd 0.003081) | val 0.900045 (gt 0.084668, kd 0.002561) | KL end 0.4502 path 1.0448 | rough FDE 956.5m
+  epoch 074 | batch 500/4,490 (11.1%) | loss 0.9979 (gt 0.0885, kd 0.0030) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 074 | batch 1,000/4,490 (22.3%) | loss 0.9999 (gt 0.0887, kd 0.0030) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 074 | batch 1,500/4,490 (33.4%) | loss 1.0000 (gt 0.0886, kd 0.0030) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 074 | batch 2,000/4,490 (44.5%) | loss 1.0002 (gt 0.0886, kd 0.0030) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 074 | batch 2,500/4,490 (55.7%) | loss 1.0001 (gt 0.0886, kd 0.0030) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 074 | batch 3,000/4,490 (66.8%) | loss 1.0001 (gt 0.0886, kd 0.0030) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 074 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0886, kd 0.0030) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 074 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0886, kd 0.0030) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 074 val (2048 windows, 89s): loss 0.9518±0.8542 | minADE 294.5±547 minFDE 554.6±1260 | avgADE 968.4±1289 avgFDE 2373.4±3359 | maxADE 2412.8±2632 maxFDE 5991.9±6734 | minFDE_turn 1203.2±1741 (n=487)
+Epoch 074 | train 0.999764 (gt 0.088529, kd 0.003027) | val 0.906860 (gt 0.084668, kd 0.002553) | KL end 0.4486 path 1.0473 | rough FDE 945.1m
+  epoch 075 | batch 500/4,490 (11.1%) | loss 0.9997 (gt 0.0882, kd 0.0030) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 075 | batch 1,000/4,490 (22.3%) | loss 1.0002 (gt 0.0883, kd 0.0030) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 075 | batch 1,500/4,490 (33.4%) | loss 1.0001 (gt 0.0884, kd 0.0030) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 075 | batch 2,000/4,490 (44.5%) | loss 1.0002 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 075 | batch 2,500/4,490 (55.7%) | loss 1.0005 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 075 | batch 3,000/4,490 (66.8%) | loss 1.0002 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 075 | batch 3,500/4,490 (78.0%) | loss 0.9999 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 075 | batch 4,000/4,490 (89.1%) | loss 1.0001 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 075 val (2048 windows, 89s): loss 0.9438±0.8477 | minADE 294.4±545 minFDE 554.9±1257 | avgADE 967.3±1288 avgFDE 2370.1±3357 | maxADE 2402.9±2620 maxFDE 5969.1±6707 | minFDE_turn 1203.4±1729 (n=487)
+Epoch 075 | train 1.000134 (gt 0.088490, kd 0.003007) | val 0.898847 (gt 0.084658, kd 0.002547) | KL end 0.4439 path 1.0565 | rough FDE 946.9m | proper FDE 970.0m (teacher 951.6m)  ✓ best
+  epoch 076 | batch 500/4,490 (11.1%) | loss 0.9993 (gt 0.0886, kd 0.0030) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 076 | batch 1,000/4,490 (22.3%) | loss 0.9991 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 076 | batch 1,500/4,490 (33.4%) | loss 1.0000 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 076 | batch 2,000/4,490 (44.5%) | loss 0.9999 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 076 | batch 2,500/4,490 (55.7%) | loss 0.9998 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 076 | batch 3,000/4,490 (66.8%) | loss 0.9998 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 076 | batch 3,500/4,490 (78.0%) | loss 0.9997 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 076 | batch 4,000/4,490 (89.1%) | loss 0.9996 (gt 0.0884, kd 0.0030) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 076 val (2048 windows, 89s): loss 0.9413±0.8497 | minADE 293.7±542 minFDE 553.8±1254 | avgADE 965.4±1285 avgFDE 2364.9±3345 | maxADE 2395.7±2609 maxFDE 5953.1±6683 | minFDE_turn 1198.4±1718 (n=487)
+Epoch 076 | train 0.999808 (gt 0.088480, kd 0.003006) | val 0.896992 (gt 0.084645, kd 0.002541) | KL end 0.4376 path 1.0651 | rough FDE 948.6m
+  epoch 077 | batch 500/4,490 (11.1%) | loss 0.9970 (gt 0.0884, kd 0.0030) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 077 | batch 1,000/4,490 (22.3%) | loss 0.9998 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 077 | batch 1,500/4,490 (33.4%) | loss 0.9992 (gt 0.0884, kd 0.0030) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 077 | batch 2,000/4,490 (44.5%) | loss 0.9992 (gt 0.0884, kd 0.0030) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 077 | batch 2,500/4,490 (55.7%) | loss 0.9999 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 077 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 077 | batch 3,500/4,490 (78.0%) | loss 0.9997 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 077 | batch 4,000/4,490 (89.1%) | loss 0.9994 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 077 val (2048 windows, 88s): loss 0.9458±0.8562 | minADE 292.9±541 minFDE 554.2±1255 | avgADE 965.0±1285 avgFDE 2364.4±3345 | maxADE 2396.4±2610 maxFDE 5953.7±6684 | minFDE_turn 1196.7±1711 (n=487)
+Epoch 077 | train 0.999822 (gt 0.088505, kd 0.002984) | val 0.900792 (gt 0.084630, kd 0.002534) | KL end 0.4331 path 1.0642 | rough FDE 948.1m
+  epoch 078 | batch 500/4,490 (11.1%) | loss 1.0001 (gt 0.0883, kd 0.0030) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 078 | batch 1,000/4,490 (22.3%) | loss 0.9999 (gt 0.0884, kd 0.0030) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 078 | batch 1,500/4,490 (33.4%) | loss 0.9995 (gt 0.0883, kd 0.0030) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 078 | batch 2,000/4,490 (44.5%) | loss 0.9995 (gt 0.0884, kd 0.0030) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 078 | batch 2,500/4,490 (55.7%) | loss 0.9993 (gt 0.0884, kd 0.0030) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 078 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0884, kd 0.0030) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 078 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0884, kd 0.0030) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 078 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0884, kd 0.0030) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 078 val (2048 windows, 89s): loss 0.9501±0.8600 | minADE 292.4±539 minFDE 554.8±1255 | avgADE 965.1±1284 avgFDE 2364.4±3342 | maxADE 2398.3±2612 maxFDE 5957.9±6685 | minFDE_turn 1199.4±1716 (n=487)
+Epoch 078 | train 0.999838 (gt 0.088409, kd 0.002964) | val 0.904149 (gt 0.084624, kd 0.002526) | KL end 0.4289 path 1.0650 | rough FDE 950.5m
+  epoch 079 | batch 500/4,490 (11.1%) | loss 1.0006 (gt 0.0889, kd 0.0029) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 079 | batch 1,000/4,490 (22.3%) | loss 0.9988 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 079 | batch 1,500/4,490 (33.4%) | loss 0.9997 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 079 | batch 2,000/4,490 (44.5%) | loss 1.0000 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 079 | batch 2,500/4,490 (55.7%) | loss 0.9996 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 079 | batch 3,000/4,490 (66.8%) | loss 0.9997 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 079 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 079 | batch 4,000/4,490 (89.1%) | loss 1.0000 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 079 val (2048 windows, 89s): loss 0.9556±0.8680 | minADE 291.6±538 minFDE 552.5±1253 | avgADE 965.4±1283 avgFDE 2365.4±3338 | maxADE 2402.2±2617 maxFDE 5967.8±6692 | minFDE_turn 1194.8±1711 (n=487)
+Epoch 079 | train 0.999809 (gt 0.088496, kd 0.002944) | val 0.908625 (gt 0.084617, kd 0.002519) | KL end 0.4261 path 1.0637 | rough FDE 955.7m
+  epoch 080 | batch 500/4,490 (11.1%) | loss 1.0006 (gt 0.0888, kd 0.0029) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 080 | batch 1,000/4,490 (22.3%) | loss 0.9998 (gt 0.0886, kd 0.0029) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 080 | batch 1,500/4,490 (33.4%) | loss 0.9997 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 080 | batch 2,000/4,490 (44.5%) | loss 1.0004 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 080 | batch 2,500/4,490 (55.7%) | loss 0.9999 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 080 | batch 3,000/4,490 (66.8%) | loss 1.0003 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 080 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 080 | batch 4,000/4,490 (89.1%) | loss 1.0001 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 080 val (2048 windows, 88s): loss 0.9501±0.8605 | minADE 291.7±538 minFDE 552.4±1250 | avgADE 965.2±1283 avgFDE 2364.7±3338 | maxADE 2402.2±2615 maxFDE 5967.3±6686 | minFDE_turn 1194.8±1708 (n=487)
+Epoch 080 | train 1.000048 (gt 0.088496, kd 0.002941) | val 0.903226 (gt 0.084614, kd 0.002514) | KL end 0.4266 path 1.0655 | rough FDE 955.2m | proper FDE 971.0m (teacher 951.6m)
+  epoch 081 | batch 500/4,490 (11.1%) | loss 0.9991 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 081 | batch 1,000/4,490 (22.3%) | loss 0.9996 (gt 0.0885, kd 0.0030) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 081 | batch 1,500/4,490 (33.4%) | loss 0.9986 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 081 | batch 2,000/4,490 (44.5%) | loss 0.9995 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 081 | batch 2,500/4,490 (55.7%) | loss 0.9994 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 081 | batch 3,000/4,490 (66.8%) | loss 0.9994 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 081 | batch 3,500/4,490 (78.0%) | loss 0.9996 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 081 | batch 4,000/4,490 (89.1%) | loss 0.9996 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 081 val (2048 windows, 89s): loss 0.9595±0.8707 | minADE 292.1±539 minFDE 551.7±1251 | avgADE 964.9±1284 avgFDE 2364.1±3344 | maxADE 2397.4±2609 maxFDE 5955.7±6674 | minFDE_turn 1195.0±1714 (n=487)
+Epoch 081 | train 0.999547 (gt 0.088473, kd 0.002934) | val 0.911627 (gt 0.084602, kd 0.002506) | KL end 0.4296 path 1.0699 | rough FDE 952.3m
+  epoch 082 | batch 500/4,490 (11.1%) | loss 1.0005 (gt 0.0887, kd 0.0029) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 082 | batch 1,000/4,490 (22.3%) | loss 1.0000 (gt 0.0886, kd 0.0029) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 082 | batch 1,500/4,490 (33.4%) | loss 0.9998 (gt 0.0886, kd 0.0029) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 082 | batch 2,000/4,490 (44.5%) | loss 0.9998 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 082 | batch 2,500/4,490 (55.7%) | loss 0.9997 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 082 | batch 3,000/4,490 (66.8%) | loss 1.0002 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 082 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 082 | batch 4,000/4,490 (89.1%) | loss 1.0001 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 082 val (2048 windows, 89s): loss 0.9654±0.8763 | minADE 292.1±540 minFDE 551.6±1253 | avgADE 966.0±1285 avgFDE 2367.3±3348 | maxADE 2405.8±2617 maxFDE 5977.4±6692 | minFDE_turn 1196.2±1725 (n=487)
+Epoch 082 | train 0.999791 (gt 0.088396, kd 0.002906) | val 0.917933 (gt 0.084595, kd 0.002503) | KL end 0.4307 path 1.0665 | rough FDE 950.5m
+  epoch 083 | batch 500/4,490 (11.1%) | loss 1.0035 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 083 | batch 1,000/4,490 (22.3%) | loss 1.0005 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 083 | batch 1,500/4,490 (33.4%) | loss 1.0005 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 083 | batch 2,000/4,490 (44.5%) | loss 1.0004 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 083 | batch 2,500/4,490 (55.7%) | loss 1.0002 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 083 | batch 3,000/4,490 (66.8%) | loss 1.0004 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 083 | batch 3,500/4,490 (78.0%) | loss 1.0003 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 083 | batch 4,000/4,490 (89.1%) | loss 1.0004 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 083 val (2048 windows, 89s): loss 0.9563±0.8661 | minADE 292.3±541 minFDE 552.3±1257 | avgADE 966.0±1286 avgFDE 2367.7±3352 | maxADE 2407.0±2619 maxFDE 5979.3±6698 | minFDE_turn 1197.6±1728 (n=487)
+Epoch 083 | train 1.000125 (gt 0.088454, kd 0.002896) | val 0.910000 (gt 0.084591, kd 0.002501) | KL end 0.4283 path 1.0669 | rough FDE 949.7m
+  epoch 084 | batch 500/4,490 (11.1%) | loss 0.9982 (gt 0.0880, kd 0.0029) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 084 | batch 1,000/4,490 (22.3%) | loss 1.0003 (gt 0.0883, kd 0.0029) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 084 | batch 1,500/4,490 (33.4%) | loss 0.9995 (gt 0.0882, kd 0.0029) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 084 | batch 2,000/4,490 (44.5%) | loss 0.9999 (gt 0.0883, kd 0.0029) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 084 | batch 2,500/4,490 (55.7%) | loss 0.9997 (gt 0.0883, kd 0.0029) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 084 | batch 3,000/4,490 (66.8%) | loss 1.0001 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 084 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 084 | batch 4,000/4,490 (89.1%) | loss 0.9999 (gt 0.0883, kd 0.0029) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 084 val (2048 windows, 89s): loss 0.9510±0.8593 | minADE 292.5±542 minFDE 551.9±1254 | avgADE 965.8±1286 avgFDE 2366.9±3348 | maxADE 2406.7±2614 maxFDE 5977.2±6683 | minFDE_turn 1197.6±1728 (n=487)
+Epoch 084 | train 1.000051 (gt 0.088350, kd 0.002894) | val 0.904613 (gt 0.084591, kd 0.002495) | KL end 0.4309 path 1.0729 | rough FDE 952.7m
+  epoch 085 | batch 500/4,490 (11.1%) | loss 0.9993 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 085 | batch 1,000/4,490 (22.3%) | loss 0.9986 (gt 0.0883, kd 0.0029) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 085 | batch 1,500/4,490 (33.4%) | loss 0.9994 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 085 | batch 2,000/4,490 (44.5%) | loss 0.9996 (gt 0.0885, kd 0.0029) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 085 | batch 2,500/4,490 (55.7%) | loss 0.9994 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 085 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 085 | batch 3,500/4,490 (78.0%) | loss 0.9997 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 085 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 085 val (2048 windows, 89s): loss 0.9598±0.8689 | minADE 293.0±544 minFDE 551.1±1254 | avgADE 965.7±1287 avgFDE 2366.4±3348 | maxADE 2407.7±2616 maxFDE 5976.3±6682 | minFDE_turn 1196.4±1736 (n=487)
+Epoch 085 | train 0.999729 (gt 0.088408, kd 0.002878) | val 0.912945 (gt 0.084593, kd 0.002491) | KL end 0.4382 path 1.0785 | rough FDE 953.3m | proper FDE 968.5m (teacher 951.6m)  ✓ best
+  epoch 086 | batch 500/4,490 (11.1%) | loss 1.0008 (gt 0.0883, kd 0.0029) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 086 | batch 1,000/4,490 (22.3%) | loss 1.0002 (gt 0.0883, kd 0.0029) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 086 | batch 1,500/4,490 (33.4%) | loss 1.0003 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 086 | batch 2,000/4,490 (44.5%) | loss 0.9998 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 086 | batch 2,500/4,490 (55.7%) | loss 0.9998 (gt 0.0883, kd 0.0029) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 086 | batch 3,000/4,490 (66.8%) | loss 0.9997 (gt 0.0883, kd 0.0029) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 086 | batch 3,500/4,490 (78.0%) | loss 1.0004 (gt 0.0883, kd 0.0029) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 086 | batch 4,000/4,490 (89.1%) | loss 0.9997 (gt 0.0883, kd 0.0029) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 086 val (2048 windows, 89s): loss 0.9577±0.8671 | minADE 293.3±546 minFDE 551.1±1256 | avgADE 965.9±1288 avgFDE 2366.8±3350 | maxADE 2408.0±2618 maxFDE 5977.7±6689 | minFDE_turn 1196.2±1737 (n=487)
+Epoch 086 | train 1.000000 (gt 0.088273, kd 0.002864) | val 0.910699 (gt 0.084595, kd 0.002487) | KL end 0.4400 path 1.0826 | rough FDE 954.8m
+  epoch 087 | batch 500/4,490 (11.1%) | loss 0.9996 (gt 0.0882, kd 0.0029) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 087 | batch 1,000/4,490 (22.3%) | loss 0.9995 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 087 | batch 1,500/4,490 (33.4%) | loss 0.9991 (gt 0.0883, kd 0.0029) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 087 | batch 2,000/4,490 (44.5%) | loss 0.9994 (gt 0.0883, kd 0.0029) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 087 | batch 2,500/4,490 (55.7%) | loss 0.9996 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 087 | batch 3,000/4,490 (66.8%) | loss 1.0002 (gt 0.0884, kd 0.0029) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 087 | batch 3,500/4,490 (78.0%) | loss 0.9995 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 087 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 087 val (2048 windows, 89s): loss 0.9687±0.8778 | minADE 293.2±545 minFDE 550.9±1257 | avgADE 965.5±1287 avgFDE 2365.8±3347 | maxADE 2406.8±2617 maxFDE 5974.4±6689 | minFDE_turn 1194.3±1733 (n=487)
+Epoch 087 | train 0.999700 (gt 0.088274, kd 0.002846) | val 0.921291 (gt 0.084591, kd 0.002485) | KL end 0.4399 path 1.0896 | rough FDE 954.9m
+  epoch 088 | batch 500/4,490 (11.1%) | loss 1.0017 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 088 | batch 1,000/4,490 (22.3%) | loss 1.0005 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 088 | batch 1,500/4,490 (33.4%) | loss 1.0000 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 088 | batch 2,000/4,490 (44.5%) | loss 1.0003 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 088 | batch 2,500/4,490 (55.7%) | loss 1.0001 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 088 | batch 3,000/4,490 (66.8%) | loss 1.0001 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 088 | batch 3,500/4,490 (78.0%) | loss 1.0001 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 088 | batch 4,000/4,490 (89.1%) | loss 1.0000 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 088 val (2048 windows, 89s): loss 0.9596±0.8694 | minADE 293.0±544 minFDE 550.5±1257 | avgADE 965.4±1290 avgFDE 2365.6±3360 | maxADE 2403.8±2616 maxFDE 5968.5±6693 | minFDE_turn 1193.2±1726 (n=487)
+Epoch 088 | train 1.000145 (gt 0.088371, kd 0.002851) | val 0.912969 (gt 0.084594, kd 0.002484) | KL end 0.4383 path 1.0880 | rough FDE 955.5m
+  epoch 089 | batch 500/4,490 (11.1%) | loss 0.9986 (gt 0.0885, kd 0.0028) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 089 | batch 1,000/4,490 (22.3%) | loss 0.9999 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 089 | batch 1,500/4,490 (33.4%) | loss 0.9999 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 089 | batch 2,000/4,490 (44.5%) | loss 0.9999 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 089 | batch 2,500/4,490 (55.7%) | loss 1.0001 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 089 | batch 3,000/4,490 (66.8%) | loss 0.9999 (gt 0.0885, kd 0.0028) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 089 | batch 3,500/4,490 (78.0%) | loss 0.9999 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 089 | batch 4,000/4,490 (89.1%) | loss 0.9998 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 089 val (2048 windows, 89s): loss 0.9661±0.8762 | minADE 292.6±542 minFDE 549.9±1256 | avgADE 965.7±1292 avgFDE 2366.8±3367 | maxADE 2406.8±2624 maxFDE 5974.1±6708 | minFDE_turn 1191.2±1723 (n=487)
+Epoch 089 | train 0.999806 (gt 0.088341, kd 0.002837) | val 0.919658 (gt 0.084594, kd 0.002485) | KL end 0.4378 path 1.0906 | rough FDE 953.0m
+  epoch 090 | batch 500/4,490 (11.1%) | loss 0.9990 (gt 0.0881, kd 0.0028) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 090 | batch 1,000/4,490 (22.3%) | loss 1.0005 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 090 | batch 1,500/4,490 (33.4%) | loss 0.9998 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 090 | batch 2,000/4,490 (44.5%) | loss 1.0002 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 090 | batch 2,500/4,490 (55.7%) | loss 0.9999 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 090 | batch 3,000/4,490 (66.8%) | loss 1.0003 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 090 | batch 3,500/4,490 (78.0%) | loss 0.9999 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 090 | batch 4,000/4,490 (89.1%) | loss 1.0000 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 090 val (2048 windows, 89s): loss 0.9722±0.8826 | minADE 292.3±541 minFDE 550.0±1256 | avgADE 965.5±1291 avgFDE 2366.2±3366 | maxADE 2406.4±2624 maxFDE 5970.7±6708 | minFDE_turn 1191.3±1722 (n=487)
+Epoch 090 | train 0.999821 (gt 0.088293, kd 0.002829) | val 0.925495 (gt 0.084593, kd 0.002484) | KL end 0.4316 path 1.0854 | rough FDE 951.2m | proper FDE 967.7m (teacher 951.6m)  ✓ best
+  epoch 091 | batch 500/4,490 (11.1%) | loss 1.0026 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 091 | batch 1,000/4,490 (22.3%) | loss 1.0004 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 091 | batch 1,500/4,490 (33.4%) | loss 1.0012 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 091 | batch 2,000/4,490 (44.5%) | loss 1.0002 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 091 | batch 2,500/4,490 (55.7%) | loss 1.0008 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 091 | batch 3,000/4,490 (66.8%) | loss 1.0000 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 091 | batch 3,500/4,490 (78.0%) | loss 1.0001 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 091 | batch 4,000/4,490 (89.1%) | loss 1.0002 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 091 val (2048 windows, 89s): loss 0.9598±0.8719 | minADE 292.3±540 minFDE 550.8±1257 | avgADE 965.8±1291 avgFDE 2367.0±3366 | maxADE 2407.2±2623 maxFDE 5972.4±6703 | minFDE_turn 1193.4±1728 (n=487)
+Epoch 091 | train 1.000239 (gt 0.088291, kd 0.002826) | val 0.913375 (gt 0.084594, kd 0.002481) | KL end 0.4281 path 1.0753 | rough FDE 950.8m
+  epoch 092 | batch 500/4,490 (11.1%) | loss 0.9982 (gt 0.0884, kd 0.0028) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 092 | batch 1,000/4,490 (22.3%) | loss 0.9992 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 092 | batch 1,500/4,490 (33.4%) | loss 0.9999 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 092 | batch 2,000/4,490 (44.5%) | loss 0.9995 (gt 0.0881, kd 0.0028) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 092 | batch 2,500/4,490 (55.7%) | loss 0.9997 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 092 | batch 3,000/4,490 (66.8%) | loss 0.9998 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 092 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 092 | batch 4,000/4,490 (89.1%) | loss 0.9999 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 092 val (2048 windows, 89s): loss 0.9651±0.8770 | minADE 292.3±540 minFDE 551.9±1259 | avgADE 965.7±1291 avgFDE 2366.7±3365 | maxADE 2407.9±2622 maxFDE 5973.3±6699 | minFDE_turn 1194.8±1731 (n=487)
+Epoch 092 | train 0.999780 (gt 0.088215, kd 0.002823) | val 0.918097 (gt 0.084585, kd 0.002479) | KL end 0.4237 path 1.0728 | rough FDE 949.4m
+  epoch 093 | batch 500/4,490 (11.1%) | loss 0.9997 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 093 | batch 1,000/4,490 (22.3%) | loss 1.0003 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 093 | batch 1,500/4,490 (33.4%) | loss 1.0002 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 093 | batch 2,000/4,490 (44.5%) | loss 1.0004 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 093 | batch 2,500/4,490 (55.7%) | loss 1.0000 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 093 | batch 3,000/4,490 (66.8%) | loss 0.9997 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 093 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 093 | batch 4,000/4,490 (89.1%) | loss 1.0000 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 093 val (2048 windows, 89s): loss 0.9675±0.8820 | minADE 292.1±539 minFDE 552.8±1260 | avgADE 965.2±1288 avgFDE 2365.5±3359 | maxADE 2406.3±2619 maxFDE 5970.7±6695 | minFDE_turn 1196.4±1729 (n=487)
+Epoch 093 | train 0.999891 (gt 0.088348, kd 0.002823) | val 0.920006 (gt 0.084582, kd 0.002476) | KL end 0.4227 path 1.0755 | rough FDE 948.1m
+  epoch 094 | batch 500/4,490 (11.1%) | loss 1.0006 (gt 0.0884, kd 0.0028) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 094 | batch 1,000/4,490 (22.3%) | loss 1.0002 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 094 | batch 1,500/4,490 (33.4%) | loss 1.0000 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 094 | batch 2,000/4,490 (44.5%) | loss 0.9998 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 094 | batch 2,500/4,490 (55.7%) | loss 1.0002 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 094 | batch 3,000/4,490 (66.8%) | loss 1.0000 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 094 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 094 | batch 4,000/4,490 (89.1%) | loss 0.9999 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 094 val (2048 windows, 89s): loss 0.9692±0.8856 | minADE 292.1±539 minFDE 552.3±1256 | avgADE 965.2±1288 avgFDE 2365.6±3357 | maxADE 2406.2±2617 maxFDE 5970.5±6690 | minFDE_turn 1193.0±1719 (n=487)
+Epoch 094 | train 0.999926 (gt 0.088255, kd 0.002807) | val 0.921367 (gt 0.084580, kd 0.002474) | KL end 0.4244 path 1.0800 | rough FDE 947.7m
+  epoch 095 | batch 500/4,490 (11.1%) | loss 0.9992 (gt 0.0880, kd 0.0028) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 095 | batch 1,000/4,490 (22.3%) | loss 1.0000 (gt 0.0881, kd 0.0028) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 095 | batch 1,500/4,490 (33.4%) | loss 0.9997 (gt 0.0880, kd 0.0028) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 095 | batch 2,000/4,490 (44.5%) | loss 1.0001 (gt 0.0881, kd 0.0028) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 095 | batch 2,500/4,490 (55.7%) | loss 0.9999 (gt 0.0881, kd 0.0028) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 095 | batch 3,000/4,490 (66.8%) | loss 0.9999 (gt 0.0881, kd 0.0028) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 095 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 095 | batch 4,000/4,490 (89.1%) | loss 1.0000 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 095 val (2048 windows, 89s): loss 0.9626±0.8788 | minADE 292.3±540 minFDE 552.1±1255 | avgADE 965.0±1289 avgFDE 2365.1±3360 | maxADE 2403.0±2614 maxFDE 5962.8±6682 | minFDE_turn 1190.7±1716 (n=487)
+Epoch 095 | train 1.000115 (gt 0.088250, kd 0.002806) | val 0.915168 (gt 0.084581, kd 0.002474) | KL end 0.4226 path 1.0816 | rough FDE 946.7m | proper FDE 963.9m (teacher 951.6m)  ✓ best
+  epoch 096 | batch 500/4,490 (11.1%) | loss 0.9984 (gt 0.0881, kd 0.0028) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 096 | batch 1,000/4,490 (22.3%) | loss 0.9996 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 096 | batch 1,500/4,490 (33.4%) | loss 1.0002 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 096 | batch 2,000/4,490 (44.5%) | loss 0.9996 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 096 | batch 2,500/4,490 (55.7%) | loss 0.9995 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 096 | batch 3,000/4,490 (66.8%) | loss 0.9996 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 096 | batch 3,500/4,490 (78.0%) | loss 0.9998 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 096 | batch 4,000/4,490 (89.1%) | loss 0.9997 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 096 val (2048 windows, 89s): loss 0.9718±0.8872 | minADE 292.3±540 minFDE 551.8±1255 | avgADE 964.9±1291 avgFDE 2364.7±3364 | maxADE 2401.0±2612 maxFDE 5958.1±6679 | minFDE_turn 1189.0±1715 (n=487)
+Epoch 096 | train 0.999751 (gt 0.088247, kd 0.002802) | val 0.924066 (gt 0.084578, kd 0.002474) | KL end 0.4226 path 1.0860 | rough FDE 946.9m
+  epoch 097 | batch 500/4,490 (11.1%) | loss 1.0009 (gt 0.0885, kd 0.0028) | 7.4 it/s | elapsed 1.1 min | epoch ETA 9.0 min
+  epoch 097 | batch 1,000/4,490 (22.3%) | loss 0.9997 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 097 | batch 1,500/4,490 (33.4%) | loss 1.0000 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.7 min
+  epoch 097 | batch 2,000/4,490 (44.5%) | loss 0.9999 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 097 | batch 2,500/4,490 (55.7%) | loss 1.0000 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 5.6 min | epoch ETA 4.5 min
+  epoch 097 | batch 3,000/4,490 (66.8%) | loss 1.0005 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 097 | batch 3,500/4,490 (78.0%) | loss 1.0001 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 097 | batch 4,000/4,490 (89.1%) | loss 1.0000 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 097 val (2048 windows, 89s): loss 0.9723±0.8892 | minADE 292.2±540 minFDE 551.3±1253 | avgADE 965.0±1290 avgFDE 2365.0±3364 | maxADE 2401.7±2612 maxFDE 5958.3±6679 | minFDE_turn 1188.1±1713 (n=487)
+Epoch 097 | train 0.999945 (gt 0.088237, kd 0.002793) | val 0.924665 (gt 0.084576, kd 0.002474) | KL end 0.4217 path 1.0831 | rough FDE 946.1m
+  epoch 098 | batch 500/4,490 (11.1%) | loss 1.0006 (gt 0.0883, kd 0.0028) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 098 | batch 1,000/4,490 (22.3%) | loss 0.9998 (gt 0.0883, kd 0.0028) | 7.3 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 098 | batch 1,500/4,490 (33.4%) | loss 1.0000 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 098 | batch 2,000/4,490 (44.5%) | loss 1.0001 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 098 | batch 2,500/4,490 (55.7%) | loss 1.0000 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 098 | batch 3,000/4,490 (66.8%) | loss 1.0001 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 098 | batch 3,500/4,490 (78.0%) | loss 1.0002 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 098 | batch 4,000/4,490 (89.1%) | loss 1.0001 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 9.1 min | epoch ETA 1.1 min
+[extraneous] epoch 098 val (2048 windows, 89s): loss 0.9692±0.8852 | minADE 292.2±540 minFDE 551.3±1253 | avgADE 965.2±1291 avgFDE 2365.3±3365 | maxADE 2402.6±2613 maxFDE 5959.5±6682 | minFDE_turn 1187.9±1712 (n=487)
+Epoch 098 | train 1.000040 (gt 0.088265, kd 0.002794) | val 0.921627 (gt 0.084575, kd 0.002474) | KL end 0.4220 path 1.0828 | rough FDE 945.6m
+  epoch 099 | batch 500/4,490 (11.1%) | loss 1.0002 (gt 0.0880, kd 0.0028) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 099 | batch 1,000/4,490 (22.3%) | loss 1.0009 (gt 0.0882, kd 0.0028) | 7.3 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 099 | batch 1,500/4,490 (33.4%) | loss 0.9999 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 099 | batch 2,000/4,490 (44.5%) | loss 0.9998 (gt 0.0881, kd 0.0028) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 099 | batch 2,500/4,490 (55.7%) | loss 1.0000 (gt 0.0881, kd 0.0028) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 099 | batch 3,000/4,490 (66.8%) | loss 1.0001 (gt 0.0881, kd 0.0028) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 099 | batch 3,500/4,490 (78.0%) | loss 1.0000 (gt 0.0881, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 099 | batch 4,000/4,490 (89.1%) | loss 1.0000 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 9.1 min | epoch ETA 1.1 min
+[extraneous] epoch 099 val (2048 windows, 89s): loss 0.9628±0.8773 | minADE 292.1±540 minFDE 551.2±1253 | avgADE 965.4±1291 avgFDE 2365.5±3366 | maxADE 2403.2±2614 maxFDE 5960.5±6683 | minFDE_turn 1187.7±1711 (n=487)
+Epoch 099 | train 1.000119 (gt 0.088209, kd 0.002798) | val 0.915511 (gt 0.084572, kd 0.002474) | KL end 0.4228 path 1.0809 | rough FDE 945.8m
+  epoch 100 | batch 500/4,490 (11.1%) | loss 0.9975 (gt 0.0880, kd 0.0028) | 7.3 it/s | elapsed 1.1 min | epoch ETA 9.1 min
+  epoch 100 | batch 1,000/4,490 (22.3%) | loss 0.9987 (gt 0.0880, kd 0.0028) | 7.4 it/s | elapsed 2.3 min | epoch ETA 7.9 min
+  epoch 100 | batch 1,500/4,490 (33.4%) | loss 0.9995 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 3.4 min | epoch ETA 6.8 min
+  epoch 100 | batch 2,000/4,490 (44.5%) | loss 0.9997 (gt 0.0882, kd 0.0028) | 7.4 it/s | elapsed 4.5 min | epoch ETA 5.6 min
+  epoch 100 | batch 2,500/4,490 (55.7%) | loss 1.0002 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 5.7 min | epoch ETA 4.5 min
+  epoch 100 | batch 3,000/4,490 (66.8%) | loss 0.9999 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 6.8 min | epoch ETA 3.4 min
+  epoch 100 | batch 3,500/4,490 (78.0%) | loss 0.9996 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 7.9 min | epoch ETA 2.2 min
+  epoch 100 | batch 4,000/4,490 (89.1%) | loss 0.9999 (gt 0.0883, kd 0.0028) | 7.4 it/s | elapsed 9.0 min | epoch ETA 1.1 min
+[extraneous] epoch 100 val (2048 windows, 89s): loss 0.9808±0.8963 | minADE 292.1±540 minFDE 551.1±1253 | avgADE 965.3±1291 avgFDE 2365.3±3366 | maxADE 2402.7±2614 maxFDE 5959.2±6682 | minFDE_turn 1187.8±1711 (n=487)
+Epoch 100 | train 0.999532 (gt 0.088257, kd 0.002794) | val 0.932893 (gt 0.084571, kd 0.002475) | KL end 0.4221 path 1.0789 | rough FDE 945.8m | proper FDE 963.6m (teacher 951.6m)  ✓ best
+Finished at Wed Dec 16 09:39:02 PST 2026 with exit code 0

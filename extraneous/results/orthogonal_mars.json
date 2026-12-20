@@ -1,0 +1,99 @@
+{
+  "name": "orthogonal_mars",
+  "folder": "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/extraneous/runs/orthogonal_mars/model",
+  "checkpoint": {
+    "path": "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/extraneous/runs/orthogonal_mars/model/best.pt",
+    "mtime": 1797458652.0
+  },
+  "epoch": 100,
+  "val_fde_ckpt": 1010.8983007680488,
+  "params": 5016838,
+  "settings": {
+    "k": 20,
+    "n_steps": 20,
+    "split_seed": 42,
+    "seed": 0,
+    "max_batches": null
+  },
+  "eval_time_s": 2671.0,
+  "test": {
+    "n_windows": 63016,
+    "n_turn": 15023,
+    "minADE": {
+      "mean": 308.2130350117092,
+      "std": 546.0625977107238,
+      "ci95": 4.263566938950919,
+      "p1": 25.97500295639038,
+      "p99": 2621.5955688476492
+    },
+    "minFDE": {
+      "mean": 577.4049898411781,
+      "std": 1165.8382832164357,
+      "ci95": 9.102673542050724,
+      "p1": 10.548456954956054,
+      "p99": 5656.772143554677
+    },
+    "avgADE": {
+      "mean": 1044.7310475657189,
+      "std": 1379.01586087152,
+      "ci95": 10.767129001967332,
+      "p1": 76.90715103149414,
+      "p99": 6025.950219726559
+    },
+    "avgFDE": {
+      "mean": 2538.739330892259,
+      "std": 3280.8573358473645,
+      "ci95": 25.616394397229215,
+      "p1": 148.9200927734375,
+      "p99": 14316.301953124997
+    },
+    "maxADE": {
+      "mean": 2686.920067074064,
+      "std": 2953.327490713789,
+      "ci95": 23.059095243092692,
+      "p1": 151.4764503479004,
+      "p99": 12595.442822265612
+    },
+    "maxFDE": {
+      "mean": 6656.51254557401,
+      "std": 7099.037615785606,
+      "ci95": 55.428117955565426,
+      "p1": 336.1556655883789,
+      "p99": 30116.196484374963
+    },
+    "minFDE_turn": {
+      "mean": 1352.0443677175206,
+      "std": 1828.071625649903,
+      "ci95": 29.232835691797327,
+      "p1": 47.13090660095215,
+      "p99": 9007.529609375035
+    },
+    "avgFDE_turn": {
+      "mean": 5072.828465934346,
+      "std": 4365.248742205999,
+      "ci95": 69.8050324966706,
+      "p1": 619.1211560058593,
+      "p99": 19332.6991796875
+    }
+  },
+  "extraneous_config": {
+    "pytorch_optimizer": "4.1.1",
+    "init": "orthogonal",
+    "optim": "mars",
+    "mars_gamma": 0.025,
+    "teacher_config": "configs/teacher_dit_cfm_20M.json",
+    "student_config": "configs/students/swi_dit_4L_256.json",
+    "epochs": 100,
+    "batch_size": 256,
+    "alpha": 0.5,
+    "seed": 42,
+    "split_seed": 42,
+    "subset": null,
+    "val_windows": 2048,
+    "val_subset_seed": 1234,
+    "val_k": 20,
+    "val_steps": 20,
+    "val_loss_draws": 4,
+    "val_seed": 0
+  }
+}

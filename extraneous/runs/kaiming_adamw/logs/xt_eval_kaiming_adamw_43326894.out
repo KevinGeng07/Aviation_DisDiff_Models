@@ -1,0 +1,2 @@
+kaiming_adamw: minADE 309.5±4.3 | minFDE 578.2±9.1 | avgADE 1040.8±10.7 | avgFDE 2529.6±25.5 | maxFDE 6573.8±54.9 | minFDE_turn 1352.9±29.1
+→ /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/extraneous/results/kaiming_adamw.json (2652s)

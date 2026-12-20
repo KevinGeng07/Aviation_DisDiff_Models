@@ -1,0 +1,2 @@
+xavier_muon: minADE 296.9±4.2 | minFDE 557.6±9.2 | avgADE 971.5±10.3 | avgFDE 2354.0±24.6 | maxFDE 5994.2±52.1 | minFDE_turn 1304.5±29.5
+→ /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/extraneous/results/xavier_muon.json (2674s)

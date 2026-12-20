@@ -1,0 +1,2 @@
+orthogonal_mars: minADE 308.2±4.3 | minFDE 577.4±9.1 | avgADE 1044.7±10.8 | avgFDE 2538.7±25.6 | maxFDE 6656.5±55.4 | minFDE_turn 1352.0±29.2
+→ /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/extraneous/results/orthogonal_mars.json (2671s)

@@ -1,0 +1,20 @@
+{
+  "pytorch_optimizer": "4.1.1",
+  "init": "xavier",
+  "optim": "mars",
+  "mars_gamma": 0.025,
+  "teacher_config": "configs/teacher_dit_cfm_20M.json",
+  "student_config": "configs/students/swi_dit_4L_256.json",
+  "epochs": 100,
+  "batch_size": 256,
+  "alpha": 0.5,
+  "seed": 42,
+  "split_seed": 42,
+  "subset": null,
+  "val_windows": 2048,
+  "val_subset_seed": 1234,
+  "val_k": 20,
+  "val_steps": 20,
+  "val_loss_draws": 4,
+  "val_seed": 0
+}

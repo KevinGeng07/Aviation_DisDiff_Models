@@ -1,0 +1,4 @@
+# the repo ignores *.csv; keep this sweep's training and validation curves
+!runs/**/metrics.csv
+!runs/**/val_metrics.csv
+*.tmp*
