@@ -114,6 +114,7 @@ def t975(df):
 
 
 def batch_means_ci(x, n_blocks=50):
+    n_blocks = max(2, min(n_blocks, len(x) // 2))      # short smoke runs: fewer, but at least 2, blocks
     n = len(x) // n_blocks * n_blocks
     blocks = x[:n].reshape(n_blocks, -1).mean(1)
     half = t975(n_blocks - 1) * blocks.std(ddof=1) / math.sqrt(n_blocks)

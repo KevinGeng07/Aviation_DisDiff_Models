@@ -1,0 +1,47 @@
+#!/bin/bash
+# ---------------------------------------------------------------------------
+# Accuracy vs latency at fp32 / fp16 / bf16 / fp8 / int8 / int4 (PTQ only) for the 4-step SWI_DiT
+# 4_256 and GRU3 students (e20 progressive runs), on one A40. From the repo root:
+#   sbatch latency_evals/savio/quant_tradeoff.sh
+# Steps (each skips what's already done, so resubmitting after a time-out resumes):
+#   0. PTQ accuracy of the 4_256 e20 4-step model, if savio/rerun_4_256_e20.sh hasn't written it yet
+#      → results/eval/stage_6_precision/runs/progressive_4_256_a0.5_e20_4step.json   (GRU3's exists)
+#   1. check       rewritten model (attention / GRU as nn.Linear) == original
+#   2. time        real kernels, batch 32, 10,000 calls per precision (+ the original fp32 model)
+#   3. crosscheck  real quantized vs simulated PTQ accuracy on the same 2,048 test windows
+#   4. plot        → latency_evals/results/quant/precision.md, precision.json, precision_tradeoff.png
+# Needs torchao in the env, matched to its torch version (see the check below).
+# ---------------------------------------------------------------------------
+#SBATCH --job-name=lt_quant
+#SBATCH --account=fc_mixedav
+#SBATCH --partition=savio3_gpu
+#SBATCH --qos=a40_gpu3_normal
+#SBATCH --gres=gpu:A40:1
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --time=06:00:00
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
+set -e
+PY=$HOME/.conda/envs/adsb/bin/python
+REPO=${REPO:-$SLURM_SUBMIT_DIR}
+cd "$REPO"
+NC_PATH=${NC_PATH:-/global/scratch/users/kevingeng/aviation-bayen/data/trajectories_adsblol_seq86_stage2.nc}
+nvidia-smi --query-gpu=name,driver_version,compute_cap --format=csv || true
+$PY -c "import torch, torchao; print('torch', torch.__version__, '| torchao', torchao.__version__, '| CUDA', torch.version.cuda)" || {
+  echo "torchao missing or broken. Install the release that matches your torch (torch 2.9 → torchao 0.14.x,"
+  echo "2.8 → 0.13.x, 2.7 → 0.11/0.12, 2.6 → 0.10), e.g.:  $HOME/.conda/envs/adsb/bin/pip install 'torchao==0.14.1'"; exit 1; }
+
+ACC=results/eval/stage_6_precision/runs/progressive_4_256_a0.5_e20_4step.json
+if [ ! -f "$ACC" ]; then
+  echo "=== 0/4 PTQ accuracy of the 4_256 e20 4-step model"
+  $PY -u eval/precision_eval.py finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04 \
+      --no_latency --out_dir results/eval/stage_6_precision/runs --nc_path "$NC_PATH" --num_workers 4
+fi
+
+S=latency_evals/eval/quant_tradeoff.py
+echo "=== 1/4 rewrite check";  $PY -u $S check --nc_path "$NC_PATH"
+echo "=== 2/4 latency";        $PY -u $S time --nc_path "$NC_PATH"
+echo "=== 3/4 cross-check";    $PY -u $S crosscheck --nc_path "$NC_PATH"
+echo "=== 4/4 plot";           $PY -u $S plot
