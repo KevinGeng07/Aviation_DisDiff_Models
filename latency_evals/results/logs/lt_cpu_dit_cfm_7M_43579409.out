@@ -1,0 +1,13 @@
+CPU(s):              32
+Socket(s):           2
+NUMA node(s):        2
+Model name:          Intel(R) Xeon(R) Gold 6130 CPU @ 2.10GHz
+host n0015.savio3 | job 43579409 | dit_cfm_7M on cpu | batches 1 2 4 8 16 32 64 | 10000 calls
+Device: Intel(R) Xeon(R) Gold 6130 CPU @ 2.10GHz ×32 threads | host n0015.savio3 | torch 2.14.1+cu130 | settings {'n_calls': 10000, 'n_warmup': 50, 'n_samples': 1, 'n_steps': 20, 'amp': False, 'synthetic': False, 'random_weights': False, 'ckpt': 'best.pt', 'n_blocks': 50}
+dit_cfm_7M b1: done (dit_cfm_7M_b1.json), skipping
+dit_cfm_7M b2: done (dit_cfm_7M_b2.json), skipping
+dit_cfm_7M b4: done (dit_cfm_7M_b4.json), skipping
+dit_cfm_7M b8: done (dit_cfm_7M_b8.json), skipping
+dit_cfm_7M b16: done (dit_cfm_7M_b16.json), skipping
+dit_cfm_7M b32: done (dit_cfm_7M_b32.json), skipping
+dit_cfm_7M b64: done (dit_cfm_7M_b64.json), skipping

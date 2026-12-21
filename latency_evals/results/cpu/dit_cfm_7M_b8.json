@@ -1,0 +1,62 @@
+{
+  "model": "dit_cfm_7M",
+  "folder": "finished_ckpt/1_teacher/dit_cfm_7M",
+  "device": "cpu",
+  "batch_size": 8,
+  "params": 7125766,
+  "settings": {
+    "n_calls": 10000,
+    "n_warmup": 50,
+    "n_samples": 1,
+    "n_steps": 20,
+    "amp": false,
+    "synthetic": false,
+    "random_weights": false,
+    "ckpt": "best.pt",
+    "n_blocks": 50
+  },
+  "hardware": {
+    "host": "n0111.savio3",
+    "cpu": "Intel(R) Xeon(R) Gold 6130 CPU @ 2.10GHz",
+    "torch": "2.14.1+cu130",
+    "slurm_job": "43579408",
+    "threads": 32
+  },
+  "wall_s_last_link": 3508.0,
+  "calls": 10000,
+  "mean_ms": 348.932877918263,
+  "mean_ci95": [
+    348.0993041015249,
+    349.76645173500106
+  ],
+  "iid_ci95_halfwidth": 0.2659058908880622,
+  "std_ms": 13.566627086125623,
+  "min_ms": 335.45021901954897,
+  "max_ms": 755.4726350062992,
+  "lag1_autocorr": 0.04632538753629942,
+  "ms_per_window": 43.616609739782874,
+  "ms_per_window_ci95": [
+    43.512413012690615,
+    43.72080646687513
+  ],
+  "windows_per_s": 22.927045590338405,
+  "windows_per_s_ci95": [
+    22.872405172984294,
+    22.981947696358393
+  ],
+  "p50_ms": 348.53314999782015,
+  "p50_ci95": [
+    348.48498497740366,
+    348.5872029850725
+  ],
+  "p90_ms": 351.9740385148907,
+  "p90_ci95": [
+    351.8634260108229,
+    352.0925029879436
+  ],
+  "p99_ms": 357.67085167433834,
+  "p99_ci95": [
+    357.46681698947214,
+    358.0433299939614
+  ]
+}

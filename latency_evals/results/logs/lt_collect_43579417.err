@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/latency_evals/eval/latency_sweep.py", line 384, in <module>
+    main()
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/latency_evals/eval/latency_sweep.py", line 380, in main
+    cmd_run(args) if args.cmd == "run" else cmd_collect(args)
+                                            ^^^^^^^^^^^^^^^^^
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/latency_evals/eval/latency_sweep.py", line 331, in cmd_collect
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'

@@ -1,0 +1,13 @@
+CPU(s):              32
+Socket(s):           2
+NUMA node(s):        2
+Model name:          Intel(R) Xeon(R) Gold 6130 CPU @ 2.10GHz
+host n0029.savio3 | job 43579412 | swi_dit_4_256 on cpu | batches 1 2 4 8 16 32 64 | 10000 calls
+Device: Intel(R) Xeon(R) Gold 6130 CPU @ 2.10GHz ×32 threads | host n0029.savio3 | torch 2.14.1+cu130 | settings {'n_calls': 10000, 'n_warmup': 50, 'n_samples': 1, 'n_steps': 20, 'amp': False, 'synthetic': False, 'random_weights': False, 'ckpt': 'best.pt', 'n_blocks': 50}
+swi_dit_4_256 b1: done (swi_dit_4_256_b1.json), skipping
+swi_dit_4_256 b2: done (swi_dit_4_256_b2.json), skipping
+swi_dit_4_256 b4: done (swi_dit_4_256_b4.json), skipping
+swi_dit_4_256 b8: done (swi_dit_4_256_b8.json), skipping
+swi_dit_4_256 b16: done (swi_dit_4_256_b16.json), skipping
+swi_dit_4_256 b32: done (swi_dit_4_256_b32.json), skipping
+swi_dit_4_256 b64: done (swi_dit_4_256_b64.json), skipping

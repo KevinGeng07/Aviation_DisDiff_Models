@@ -1,0 +1,158 @@
+name, driver_version, clocks.max.sm [MHz]
+NVIDIA GeForce RTX 2080 Ti, 580.196.11, 2100 MHz
+host n0159.savio3 | job 43579399 | dit_cfm_7M on gpu | batches 1 2 4 8 16 32 64 | 10000 calls
+Device: NVIDIA GeForce RTX 2080 Ti | host n0159.savio3 | torch 2.14.1+cu130 | settings {'n_calls': 10000, 'n_warmup': 50, 'n_samples': 1, 'n_steps': 20, 'amp': False, 'synthetic': False, 'random_weights': False, 'ckpt': 'best.pt', 'n_blocks': 50}
+
+=== dit_cfm_7M (finished_ckpt/1_teacher/dit_cfm_7M) ===
+Decompressing 2 parts: best.pt.gz.part000, best.pt.gz.part001
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/1_teacher/dit_cfm_7M/best.pt (epoch 188)
+Model: dit_cfm {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 6, 'dropout': 0.1, 'use_pos_emb': True, 'use_attn_mask': True} | 7,125,766 params
+  63,016 test windows available for 640,000 needed; batches wrap around
+--- dit_cfm_7M | batch 1 | 10,000 calls ---
+  610/10,000 calls | running mean 98.29 ms
+  1,220/10,000 calls | running mean 98.30 ms
+  1,830/10,000 calls | running mean 98.30 ms
+  2,440/10,000 calls | running mean 98.31 ms
+  3,051/10,000 calls | running mean 98.28 ms
+  3,663/10,000 calls | running mean 98.24 ms
+  4,275/10,000 calls | running mean 98.21 ms
+  4,886/10,000 calls | running mean 98.21 ms
+  5,498/10,000 calls | running mean 98.19 ms
+  6,108/10,000 calls | running mean 98.20 ms
+  6,719/10,000 calls | running mean 98.19 ms
+  7,330/10,000 calls | running mean 98.19 ms
+  7,942/10,000 calls | running mean 98.18 ms
+  8,552/10,000 calls | running mean 98.18 ms
+  9,164/10,000 calls | running mean 98.17 ms
+  9,776/10,000 calls | running mean 98.16 ms
+  10,000/10,000 calls | running mean 98.15 ms
+  mean 98.152 ms [98.117, 98.187] | p50 98.100 | p99 99.280 | 98.1522 ms/window | 10 windows/s | lag-1 r 0.18
+--- dit_cfm_7M | batch 2 | 10,000 calls ---
+  608/10,000 calls | running mean 98.61 ms
+  1,217/10,000 calls | running mean 98.59 ms
+  1,825/10,000 calls | running mean 98.59 ms
+  2,434/10,000 calls | running mean 98.59 ms
+  3,043/10,000 calls | running mean 98.58 ms
+  3,651/10,000 calls | running mean 98.60 ms
+  4,259/10,000 calls | running mean 98.60 ms
+  4,867/10,000 calls | running mean 98.61 ms
+  5,476/10,000 calls | running mean 98.61 ms
+  6,096/10,000 calls | running mean 98.42 ms
+  6,721/10,000 calls | running mean 98.19 ms
+  7,349/10,000 calls | running mean 97.96 ms
+  7,985/10,000 calls | running mean 97.67 ms
+  8,625/10,000 calls | running mean 97.37 ms
+  9,265/10,000 calls | running mean 97.12 ms
+  9,908/10,000 calls | running mean 96.87 ms
+  10,000/10,000 calls | running mean 96.83 ms
+  mean 96.831 ms [96.220, 97.443] | p50 98.423 | p99 99.657 | 48.4157 ms/window | 21 windows/s | lag-1 r 0.97
+--- dit_cfm_7M | batch 4 | 10,000 calls ---
+  644/10,000 calls | running mean 93.10 ms
+  1,290/10,000 calls | running mean 92.96 ms
+  1,936/10,000 calls | running mean 92.95 ms
+  2,582/10,000 calls | running mean 92.94 ms
+  3,228/10,000 calls | running mean 92.91 ms
+  3,873/10,000 calls | running mean 92.91 ms
+  4,519/10,000 calls | running mean 92.89 ms
+  5,165/10,000 calls | running mean 92.88 ms
+  5,811/10,000 calls | running mean 92.88 ms
+  6,457/10,000 calls | running mean 92.87 ms
+  7,103/10,000 calls | running mean 92.86 ms
+  7,749/10,000 calls | running mean 92.86 ms
+  8,395/10,000 calls | running mean 92.85 ms
+  9,041/10,000 calls | running mean 92.85 ms
+  9,687/10,000 calls | running mean 92.85 ms
+  10,000/10,000 calls | running mean 92.85 ms
+  mean 92.850 ms [92.824, 92.876] | p50 92.847 | p99 93.566 | 23.2125 ms/window | 43 windows/s | lag-1 r 0.07
+--- dit_cfm_7M | batch 8 | 10,000 calls ---
+  646/10,000 calls | running mean 92.80 ms
+  1,292/10,000 calls | running mean 92.82 ms
+  1,939/10,000 calls | running mean 92.80 ms
+  2,585/10,000 calls | running mean 92.80 ms
+  3,231/10,000 calls | running mean 92.80 ms
+  3,877/10,000 calls | running mean 92.80 ms
+  4,524/10,000 calls | running mean 92.80 ms
+  5,170/10,000 calls | running mean 92.80 ms
+  5,816/10,000 calls | running mean 92.81 ms
+  6,462/10,000 calls | running mean 92.81 ms
+  7,108/10,000 calls | running mean 92.81 ms
+  7,755/10,000 calls | running mean 92.80 ms
+  8,401/10,000 calls | running mean 92.80 ms
+  9,047/10,000 calls | running mean 92.80 ms
+  9,693/10,000 calls | running mean 92.79 ms
+  10,000/10,000 calls | running mean 92.80 ms
+  mean 92.797 ms [92.783, 92.811] | p50 92.773 | p99 93.408 | 11.5996 ms/window | 86 windows/s | lag-1 r 0.27
+--- dit_cfm_7M | batch 16 | 10,000 calls ---
+  644/10,000 calls | running mean 93.19 ms
+  1,288/10,000 calls | running mean 93.19 ms
+  1,932/10,000 calls | running mean 93.19 ms
+  2,575/10,000 calls | running mean 93.20 ms
+  3,218/10,000 calls | running mean 93.23 ms
+  3,861/10,000 calls | running mean 93.23 ms
+  4,504/10,000 calls | running mean 93.23 ms
+  5,148/10,000 calls | running mean 93.22 ms
+  5,789/10,000 calls | running mean 93.26 ms
+  6,430/10,000 calls | running mean 93.28 ms
+  7,074/10,000 calls | running mean 93.27 ms
+  7,718/10,000 calls | running mean 93.25 ms
+  8,362/10,000 calls | running mean 93.24 ms
+  9,005/10,000 calls | running mean 93.23 ms
+  9,649/10,000 calls | running mean 93.22 ms
+  10,000/10,000 calls | running mean 93.22 ms
+  mean 93.216 ms [93.166, 93.266] | p50 93.164 | p99 96.156 | 5.8260 ms/window | 172 windows/s | lag-1 r 0.82
+--- dit_cfm_7M | batch 32 | 10,000 calls ---
+  574/10,000 calls | running mean 104.42 ms
+  1,148/10,000 calls | running mean 104.43 ms
+  1,722/10,000 calls | running mean 104.43 ms
+  2,296/10,000 calls | running mean 104.43 ms
+  2,870/10,000 calls | running mean 104.43 ms
+  3,443/10,000 calls | running mean 104.46 ms
+  4,017/10,000 calls | running mean 104.46 ms
+  4,590/10,000 calls | running mean 104.48 ms
+  5,163/10,000 calls | running mean 104.51 ms
+  5,735/10,000 calls | running mean 104.54 ms
+  6,307/10,000 calls | running mean 104.57 ms
+  6,879/10,000 calls | running mean 104.59 ms
+  7,451/10,000 calls | running mean 104.61 ms
+  8,023/10,000 calls | running mean 104.63 ms
+  8,595/10,000 calls | running mean 104.64 ms
+  9,167/10,000 calls | running mean 104.65 ms
+  9,739/10,000 calls | running mean 104.66 ms
+  10,000/10,000 calls | running mean 104.66 ms
+  mean 104.658 ms [104.605, 104.710] | p50 104.644 | p99 105.345 | 3.2706 ms/window | 306 windows/s | lag-1 r 0.13
+--- dit_cfm_7M | batch 64 | 10,000 calls ---
+  301/10,000 calls | running mean 199.49 ms
+  602/10,000 calls | running mean 199.54 ms
+  903/10,000 calls | running mean 199.60 ms
+  1,204/10,000 calls | running mean 199.63 ms
+  1,504/10,000 calls | running mean 199.66 ms
+  1,806/10,000 calls | running mean 199.58 ms
+  2,108/10,000 calls | running mean 199.51 ms
+  2,409/10,000 calls | running mean 199.50 ms
+  2,710/10,000 calls | running mean 199.52 ms
+  3,011/10,000 calls | running mean 199.55 ms
+  3,312/10,000 calls | running mean 199.53 ms
+  3,613/10,000 calls | running mean 199.51 ms
+  3,914/10,000 calls | running mean 199.50 ms
+  4,215/10,000 calls | running mean 199.50 ms
+  4,516/10,000 calls | running mean 199.48 ms
+  4,817/10,000 calls | running mean 199.46 ms
+  5,118/10,000 calls | running mean 199.47 ms
+  5,419/10,000 calls | running mean 199.47 ms
+  5,720/10,000 calls | running mean 199.47 ms
+  6,021/10,000 calls | running mean 199.48 ms
+  6,322/10,000 calls | running mean 199.49 ms
+  6,623/10,000 calls | running mean 199.49 ms
+  6,924/10,000 calls | running mean 199.49 ms
+  7,225/10,000 calls | running mean 199.49 ms
+  7,526/10,000 calls | running mean 199.48 ms
+  7,827/10,000 calls | running mean 199.49 ms
+  8,128/10,000 calls | running mean 199.49 ms
+  8,429/10,000 calls | running mean 199.49 ms
+  8,730/10,000 calls | running mean 199.48 ms
+  9,031/10,000 calls | running mean 199.47 ms
+  9,333/10,000 calls | running mean 199.47 ms
+  9,635/10,000 calls | running mean 199.45 ms
+  9,936/10,000 calls | running mean 199.45 ms
+  10,000/10,000 calls | running mean 199.45 ms
+  mean 199.453 ms [199.399, 199.507] | p50 199.371 | p99 200.184 | 3.1165 ms/window | 321 windows/s | lag-1 r 0.13

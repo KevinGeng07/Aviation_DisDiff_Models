@@ -1,0 +1,63 @@
+{
+  "model": "gru3_1L_256",
+  "folder": "finished_ckpt/3_gru/gru3_1L_256_a0.5",
+  "device": "cuda",
+  "batch_size": 8,
+  "params": 5016838,
+  "settings": {
+    "n_calls": 10000,
+    "n_warmup": 50,
+    "n_samples": 1,
+    "n_steps": 20,
+    "amp": false,
+    "synthetic": false,
+    "random_weights": false,
+    "ckpt": "best.pt",
+    "n_blocks": 50
+  },
+  "hardware": {
+    "host": "n0159.savio3",
+    "cpu": "Intel(R) Xeon(R) Silver 4112 CPU @ 2.60GHz",
+    "torch": "2.14.1+cu130",
+    "slurm_job": "43579403",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti",
+    "cuda": "13.0"
+  },
+  "wall_s_last_link": 1007.1,
+  "calls": 10000,
+  "mean_ms": 100.0808918578783,
+  "mean_ci95": [
+    100.06408219953853,
+    100.09770151621807
+  ],
+  "iid_ci95_halfwidth": 0.00260293059181217,
+  "std_ms": 0.13280258121490662,
+  "min_ms": 99.75034603849053,
+  "max_ms": 101.53976897709072,
+  "lag1_autocorr": 0.07249646415997031,
+  "ms_per_window": 12.510111482234787,
+  "ms_per_window_ci95": [
+    12.508010274942317,
+    12.512212689527258
+  ],
+  "windows_per_s": 79.93533881932773,
+  "windows_per_s_ci95": [
+    79.92191507717908,
+    79.9487670715566
+  ],
+  "p50_ms": 100.07070348365232,
+  "p50_ci95": [
+    100.06778594106436,
+    100.07362195756286
+  ],
+  "p90_ms": 100.22132653975859,
+  "p90_ci95": [
+    100.21800000686198,
+    100.22528807166964
+  ],
+  "p99_ms": 100.53886178298853,
+  "p99_ci95": [
+    100.42800090741366,
+    100.6415190640837
+  ]
+}

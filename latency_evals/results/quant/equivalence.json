@@ -1,0 +1,26 @@
+{
+  "device": "cuda",
+  "tol": 0.001,
+  "results": {
+    "swi_dit_4_256": {
+      "velocity_max_abs": 2.491474151611328e-05,
+      "sample_max_abs": 4.5299530029296875e-06,
+      "sample_scale": 4.042159080505371,
+      "replaced": {
+        "mha": 4,
+        "gru": 0
+      },
+      "ok": true
+    },
+    "gru3_1L_256": {
+      "velocity_max_abs": 0.0031290054321289062,
+      "sample_max_abs": 0.0018197298049926758,
+      "sample_scale": 4.144311428070068,
+      "replaced": {
+        "mha": 3,
+        "gru": 1
+      },
+      "ok": false
+    }
+  }
+}
