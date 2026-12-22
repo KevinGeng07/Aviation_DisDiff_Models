@@ -288,6 +288,8 @@ def cmd_collect(args):
             if not p.name.endswith(".partial.json")]
     if not rows:
         sys.exit(f"No results in {RESULTS}/cpu or /gpu yet")
+    for r in rows:                     # result files say "cuda"; the summary groups by cpu / gpu
+        r["device"] = "gpu" if r["device"].startswith("cuda") else r["device"]
     order = {m: i for i, m in enumerate(MODELS)}
     rows.sort(key=lambda r: (r["device"], order.get(r["model"], 99), r["batch_size"]))
     lines = ["# Latency sweep", ""]
@@ -328,9 +330,13 @@ def cmd_collect(args):
     (RESULTS / "summary.json").write_text(json.dumps(rows, indent=2))
     print("\n".join(lines))
 
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        print(f"matplotlib not installed: wrote {RESULTS}/summary.md and summary.json, skipped latency.png")
+        return
     devs = [d for d in ("cpu", "gpu") if any(r["device"] == d for r in rows)]
     fig, axes = plt.subplots(2, len(devs), figsize=(6 * len(devs), 8), squeeze=False)
     for j, dev in enumerate(devs):

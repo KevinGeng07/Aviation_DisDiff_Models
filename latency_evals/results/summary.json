@@ -1738,7 +1738,7 @@
   {
     "model": "dit_cfm_20M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_20M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 1,
     "params": 20725638,
     "settings": {
@@ -1801,7 +1801,7 @@
   {
     "model": "dit_cfm_20M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_20M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 2,
     "params": 20725638,
     "settings": {
@@ -1864,7 +1864,7 @@
   {
     "model": "dit_cfm_20M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_20M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 4,
     "params": 20725638,
     "settings": {
@@ -1927,7 +1927,7 @@
   {
     "model": "dit_cfm_20M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_20M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 8,
     "params": 20725638,
     "settings": {
@@ -1990,7 +1990,7 @@
   {
     "model": "dit_cfm_20M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_20M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 16,
     "params": 20725638,
     "settings": {
@@ -2053,7 +2053,7 @@
   {
     "model": "dit_cfm_20M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_20M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 32,
     "params": 20725638,
     "settings": {
@@ -2116,7 +2116,7 @@
   {
     "model": "dit_cfm_20M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_20M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 64,
     "params": 20725638,
     "settings": {
@@ -2179,7 +2179,7 @@
   {
     "model": "dit_cfm_7M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_7M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 1,
     "params": 7125766,
     "settings": {
@@ -2242,7 +2242,7 @@
   {
     "model": "dit_cfm_7M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_7M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 2,
     "params": 7125766,
     "settings": {
@@ -2305,7 +2305,7 @@
   {
     "model": "dit_cfm_7M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_7M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 4,
     "params": 7125766,
     "settings": {
@@ -2368,7 +2368,7 @@
   {
     "model": "dit_cfm_7M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_7M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 8,
     "params": 7125766,
     "settings": {
@@ -2431,7 +2431,7 @@
   {
     "model": "dit_cfm_7M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_7M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 16,
     "params": 7125766,
     "settings": {
@@ -2494,7 +2494,7 @@
   {
     "model": "dit_cfm_7M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_7M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 32,
     "params": 7125766,
     "settings": {
@@ -2557,7 +2557,7 @@
   {
     "model": "dit_cfm_7M",
     "folder": "finished_ckpt/1_teacher/dit_cfm_7M",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 64,
     "params": 7125766,
     "settings": {
@@ -2620,7 +2620,7 @@
   {
     "model": "swi_dit_4_256",
     "folder": "finished_ckpt/alpha/distill_4_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 1,
     "params": 5016838,
     "settings": {
@@ -2683,7 +2683,7 @@
   {
     "model": "swi_dit_4_256",
     "folder": "finished_ckpt/alpha/distill_4_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 2,
     "params": 5016838,
     "settings": {
@@ -2746,7 +2746,7 @@
   {
     "model": "swi_dit_4_256",
     "folder": "finished_ckpt/alpha/distill_4_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 4,
     "params": 5016838,
     "settings": {
@@ -2809,7 +2809,7 @@
   {
     "model": "swi_dit_4_256",
     "folder": "finished_ckpt/alpha/distill_4_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 8,
     "params": 5016838,
     "settings": {
@@ -2872,7 +2872,7 @@
   {
     "model": "swi_dit_4_256",
     "folder": "finished_ckpt/alpha/distill_4_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 16,
     "params": 5016838,
     "settings": {
@@ -2935,7 +2935,7 @@
   {
     "model": "swi_dit_4_256",
     "folder": "finished_ckpt/alpha/distill_4_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 32,
     "params": 5016838,
     "settings": {
@@ -2998,7 +2998,7 @@
   {
     "model": "swi_dit_4_256",
     "folder": "finished_ckpt/alpha/distill_4_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 64,
     "params": 5016838,
     "settings": {
@@ -3061,7 +3061,7 @@
   {
     "model": "gru3_1L_256",
     "folder": "finished_ckpt/3_gru/gru3_1L_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 1,
     "params": 5016838,
     "settings": {
@@ -3124,7 +3124,7 @@
   {
     "model": "gru3_1L_256",
     "folder": "finished_ckpt/3_gru/gru3_1L_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 2,
     "params": 5016838,
     "settings": {
@@ -3187,7 +3187,7 @@
   {
     "model": "gru3_1L_256",
     "folder": "finished_ckpt/3_gru/gru3_1L_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 4,
     "params": 5016838,
     "settings": {
@@ -3250,7 +3250,7 @@
   {
     "model": "gru3_1L_256",
     "folder": "finished_ckpt/3_gru/gru3_1L_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 8,
     "params": 5016838,
     "settings": {
@@ -3313,7 +3313,7 @@
   {
     "model": "gru3_1L_256",
     "folder": "finished_ckpt/3_gru/gru3_1L_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 16,
     "params": 5016838,
     "settings": {
@@ -3376,7 +3376,7 @@
   {
     "model": "gru3_1L_256",
     "folder": "finished_ckpt/3_gru/gru3_1L_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 32,
     "params": 5016838,
     "settings": {
@@ -3439,7 +3439,7 @@
   {
     "model": "gru3_1L_256",
     "folder": "finished_ckpt/3_gru/gru3_1L_256_a0.5",
-    "device": "cuda",
+    "device": "gpu",
     "batch_size": 64,
     "params": 5016838,
     "settings": {

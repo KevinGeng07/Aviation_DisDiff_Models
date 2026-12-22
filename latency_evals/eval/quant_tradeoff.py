@@ -384,6 +384,10 @@ def main():
     pl.add_argument("--x", default="avgFDE", choices=METRICS)
     pl.add_argument("--batch_size", type=int, default=32)
     args = p.parse_args()
+    # true fp32 everywhere: on Ampere (A40) cuDNN's GRU and matmuls otherwise default to TF32, which
+    # alone moves the original GRU3 by ~2e-3 and made the rewrite check fail on the first A40 run
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
     {"check": cmd_check, "time": cmd_time, "crosscheck": cmd_crosscheck, "plot": cmd_plot}[args.cmd](args)
 
 
