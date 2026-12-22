@@ -1,0 +1,68 @@
+
+=== SWI_DiT 4_256: comparisons ['int8_ptq_vs_qat', 'int4_ptq_vs_qat', 'lora_split_vs_shared', 'moe_split_vs_shared'] | missing models none
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04/best.pt (epoch 18)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/7_lora/shared/4_256/ptq/sharedlora_fp16_ptq_int4_4_256_steps04_a0.5/model/best.pt (epoch 7)
+Model: swi_dit_lora {'base_arch': 'swi_dit', 'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3, 'lora_rank': 16, 'lora_alpha': 32, 'lora_input_dropout': 0.1, 'lora_dropout': 0.05, 'lora_blocks': None, 'lora_dtype': 'fp16', 'lora_shared': True} | 5,025,030 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/7_lora/split/4_256/ptq/lora_fp16_ptq_int4_4_256_steps04_a0.5/model/best.pt (epoch 5)
+Model: swi_dit_lora {'base_arch': 'swi_dit', 'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3, 'lora_rank': 16, 'lora_alpha': 32, 'lora_input_dropout': 0.1, 'lora_dropout': 0.05, 'lora_blocks': None, 'lora_dtype': 'fp16'} | 5,049,606 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/7_moelora/shared/4_256/ptq/sharedmoelora_n12_k6_r16_fp16_ptq_int4_4_256_steps04_a0.5/model/best.pt (epoch 9)
+Model: swi_dit_lora {'base_arch': 'swi_dit', 'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3, 'lora_rank': 16, 'lora_alpha': 32, 'lora_input_dropout': 0.1, 'lora_dropout': 0.05, 'lora_blocks': None, 'lora_dtype': 'fp16', 'lora_shared': True, 'lora_experts': 12, 'lora_top_k': 6} | 5,121,286 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/7_moelora/split/4_256/ptq/moelora_n8_k4_r16_fp16_ptq_int4_4_256_steps04_a0.5/model/best.pt (epoch 7)
+Model: swi_dit_lora {'base_arch': 'swi_dit', 'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3, 'lora_rank': 16, 'lora_alpha': 32, 'lora_input_dropout': 0.1, 'lora_dropout': 0.05, 'lora_blocks': None, 'lora_dtype': 'fp16', 'lora_experts': 8, 'lora_top_k': 4} | 5,295,366 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/6_qat/qat_int4_progressive_4_256_a0.5_e20/model/best.pt (epoch 16)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/6_qat/qat_int8_progressive_4_256_a0.5_e20/model/best.pt (epoch 16)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  batch 1/247 | 256 windows | 3 s
+  batch 21/247 | 5376 windows | 24 s
+  batch 41/247 | 10496 windows | 47 s
+  batch 61/247 | 15616 windows | 69 s
+  batch 81/247 | 20736 windows | 92 s
+  batch 101/247 | 25856 windows | 114 s
+  batch 121/247 | 30976 windows | 137 s
+  batch 141/247 | 36096 windows | 159 s
+  batch 161/247 | 41216 windows | 182 s
+  batch 181/247 | 46336 windows | 204 s
+  batch 201/247 | 51456 windows | 227 s
+  batch 221/247 | 56576 windows | 249 s
+  batch 241/247 | 61696 windows | 272 s
+  int8_ptq_vs_qat        mean over steps, FFN 1-4: 1.000±0.000  1.000±0.000  1.000±0.000  0.999±0.000
+  int4_ptq_vs_qat        mean over steps, FFN 1-4: 0.985±0.000  0.979±0.000  0.977±0.001  0.902±0.013
+  lora_split_vs_shared   mean over steps, FFN 1-4: 0.657±0.005  0.790±0.002  0.831±0.005  0.834±0.005
+  moe_split_vs_shared    mean over steps, FFN 1-4: 0.633±0.006  0.866±0.002  0.820±0.004  0.826±0.012
+
+=== GRU3 1L_256: comparisons ['int8_ptq_vs_qat', 'int4_ptq_vs_qat', 'lora_split_vs_shared', 'moe_split_vs_shared'] | missing models none
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04/best.pt (epoch 18)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/7_lora/shared/gru3/ptq/sharedlora_fp16_ptq_int4_gru3_steps04_a0.5/model/best.pt (epoch 9)
+Model: swi_dit_lora {'base_arch': 'gru_swi_dit_3', 'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3, 'lora_rank': 16, 'lora_alpha': 32, 'lora_input_dropout': 0.1, 'lora_dropout': 0.05, 'lora_blocks': None, 'lora_dtype': 'fp16', 'lora_shared': True} | 5,025,030 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/7_lora/split/gru3/ptq/lora_fp16_ptq_int4_gru3_steps04_a0.5/model/best.pt (epoch 9)
+Model: swi_dit_lora {'base_arch': 'gru_swi_dit_3', 'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3, 'lora_rank': 16, 'lora_alpha': 32, 'lora_input_dropout': 0.1, 'lora_dropout': 0.05, 'lora_blocks': None, 'lora_dtype': 'fp16'} | 5,049,606 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/7_moelora/shared/gru3/ptq/sharedmoelora_n12_k6_r16_fp16_ptq_int4_gru3_steps04_a0.5/model/best.pt (epoch 7)
+Model: swi_dit_lora {'base_arch': 'gru_swi_dit_3', 'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3, 'lora_rank': 16, 'lora_alpha': 32, 'lora_input_dropout': 0.1, 'lora_dropout': 0.05, 'lora_blocks': None, 'lora_dtype': 'fp16', 'lora_shared': True, 'lora_experts': 12, 'lora_top_k': 6} | 5,121,286 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/7_moelora/split/gru3/ptq/moelora_n8_k4_r16_fp16_ptq_int4_gru3_steps04_a0.5/model/best.pt (epoch 3)
+Model: swi_dit_lora {'base_arch': 'gru_swi_dit_3', 'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3, 'lora_rank': 16, 'lora_alpha': 32, 'lora_input_dropout': 0.1, 'lora_dropout': 0.05, 'lora_blocks': None, 'lora_dtype': 'fp16', 'lora_experts': 8, 'lora_top_k': 4} | 5,295,366 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/6_qat/qat_int4_progressive_gru3_1L_256_a0.5_e20/model/best.pt (epoch 13)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/6_qat/qat_int8_progressive_gru3_1L_256_a0.5_e20/model/best.pt (epoch 8)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  batch 1/247 | 256 windows | 1 s
+  batch 21/247 | 5376 windows | 26 s
+  batch 41/247 | 10496 windows | 51 s
+  batch 61/247 | 15616 windows | 75 s
+  batch 81/247 | 20736 windows | 100 s
+  batch 101/247 | 25856 windows | 125 s
+  batch 121/247 | 30976 windows | 150 s
+  batch 141/247 | 36096 windows | 174 s
+  batch 161/247 | 41216 windows | 199 s
+  batch 181/247 | 46336 windows | 224 s
+  batch 201/247 | 51456 windows | 249 s
+  batch 221/247 | 56576 windows | 273 s
+  batch 241/247 | 61696 windows | 298 s
+  int8_ptq_vs_qat        mean over steps, FFN 1-4: 1.000±0.000  1.000±0.000  1.000±0.000  0.999±0.000
+  int4_ptq_vs_qat        mean over steps, FFN 1-4: 0.978±0.000  0.966±0.001  0.942±0.002  0.873±0.013
+  lora_split_vs_shared   mean over steps, FFN 1-4: 0.715±0.001  0.806±0.003  0.865±0.002  0.814±0.010
+  moe_split_vs_shared    mean over steps, FFN 1-4: 0.686±0.004  0.816±0.006  0.833±0.003  0.836±0.008
+
+→ /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/results/eval/cka/cka_compression.json
