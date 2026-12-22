@@ -13,6 +13,7 @@
 #   DEVICES=gpu bash latency_evals/savio/submit.sh                  # GPU only
 #   MODELS="dit_cfm_20M" DEVICES=cpu bash latency_evals/savio/submit.sh
 #   CPU_CONSTRAINT=<feature> bash latency_evals/savio/submit.sh     # pin one savio3 node type
+#   GPU=A40 DEVICES=gpu bash latency_evals/savio/submit.sh          # GPU half on an A40 instead of a 2080 Ti
 # Rerunning is safe: (device, model) pairs with jobs queued or running, and finished pairs, are skipped.
 # ---------------------------------------------------------------------------
 set -e
@@ -29,7 +30,12 @@ THREADS=${THREADS:-32}                       # CPU intra-op threads (savio3 node
 CPU_CONSTRAINT=${CPU_CONSTRAINT:-}
 NC_PATH=${NC_PATH:-/global/scratch/users/kevingeng/aviation-bayen/data/trajectories_adsblol_seq86_stage2.nc}
 PY=$HOME/.conda/envs/adsb/bin/python
-GPU_SB="--account=$ACCOUNT --partition=savio3_gpu --qos=gtx2080_gpu3_normal --gres=gpu:GTX2080TI:1 --nodes=1 --ntasks=1 --cpus-per-task=2"
+GPU=${GPU:-GTX2080TI}                         # GTX2080TI or A40 (all GPU results in one figure must share it)
+case $GPU in
+  A40) GPU_REQ="--qos=a40_gpu3_normal --gres=gpu:A40:1 --cpus-per-task=8" ;;
+  *)   GPU_REQ="--qos=gtx2080_gpu3_normal --gres=gpu:GTX2080TI:1 --cpus-per-task=2" ;;
+esac
+GPU_SB="--account=$ACCOUNT --partition=savio3_gpu $GPU_REQ --nodes=1 --ntasks=1"
 CPU_SB="--account=$ACCOUNT --partition=savio3 --qos=savio_normal --nodes=1 --ntasks=1 --exclusive ${CPU_CONSTRAINT:+--constraint=$CPU_CONSTRAINT}"
 LOGS=latency_evals/results/logs; mkdir -p "$LOGS"
 
