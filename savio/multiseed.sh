@@ -44,6 +44,15 @@ STEP=finished_ckpt/5_stepwise_distillation
 S4=configs/students/swi_dit_4L_256.json
 mkdir -p logs "$OUTD"
 
+# every base student needs the teacher; without it each job dies in seconds and all jobs waiting
+# on it end up DependencyNeverSatisfied
+TEACHER=${TEACHER_CKPT:-finished_ckpt/1_teacher/dit_cfm_20M/best.pt}
+if [ ! -f "$TEACHER" ]; then
+  echo "ERROR: teacher checkpoint $TEACHER not found. Restore it first:"
+  echo "  $PY finished_ckpt/decompress_ckpts.py 1_teacher"
+  exit 1
+fi
+
 log() { echo "$*" >&2; }
 # id of the queued/running job of this name; a job stuck on DependencyNeverSatisfied (the job it
 # waited for failed or hit its time limit) is cancelled instead, so the caller resubmits it
