@@ -45,7 +45,18 @@ S4=configs/students/swi_dit_4L_256.json
 mkdir -p logs "$OUTD"
 
 log() { echo "$*" >&2; }
-jid() { squeue -h -u "$USER" -n "$1" -o %i 2>/dev/null | head -1; }
+# id of the queued/running job of this name; a job stuck on DependencyNeverSatisfied (the job it
+# waited for failed or hit its time limit) is cancelled instead, so the caller resubmits it
+jid() {
+  local id reason
+  read -r id reason < <(squeue -h -u "$USER" -n "$1" -o "%i %r" 2>/dev/null | head -1)
+  if [ "${reason:-}" = DependencyNeverSatisfied ]; then
+    log "  cancel  $1 ($id: what it waited for failed or timed out; resubmitting)"
+    [ "$DRY" = 1 ] || scancel "$id"
+    return
+  fi
+  echo "${id:-}"
+}
 last_epoch() { local e; e=$(tail -1 "$1" 2>/dev/null | cut -d, -f1); [[ $e =~ ^[0-9]+$ ]] && echo "$e" || echo 0; }
 
 # base student → prints the job id to wait for ("" if already finished)
@@ -64,7 +75,8 @@ base() {   # name student alpha seed dir
 # progressive distillation of a base → prints the job id to wait for ("" if already finished)
 prog() {   # name base_dir seed dep
   local name=$1 bdir=$2 seed=$3 dep=$4 id
-  if [ "$(last_epoch "$STEP/$name/model/steps_01/metrics.csv")" -ge $EPOCHS_PER_ROUND ]; then
+  if [ -f "$STEP/$name/model/steps_01/done" ] || \
+     [ "$(last_epoch "$STEP/$name/model/steps_01/metrics.csv")" -ge $EPOCHS_PER_ROUND ]; then
     log "  done    $name"; return; fi
   id=$(jid "$name"); if [ -n "$id" ]; then log "  queued  $name ($id)"; echo "$id"; return; fi
   log "  submit  $name ${dep:+(after $dep)}"
