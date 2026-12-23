@@ -16,9 +16,10 @@ Which weights are quantized (fp8 / int8 / int4): every 2-D weight matrix — nn.
 attention in/out projections, GRU weights — except embedding tables (pos_emb). Biases and
 LayerNorms stay fp32. With --scope mixed (or both) a second variant <prec>_mixed also keeps the
 conditioning / input / output layers (adaLN, trel_mlp, tflow_mlp, input_proj, output_head) in
-fp32, since errors there shift every block. --act_quant adds <prec>_wa variants that also
-quantize activations at nn.Linear inputs (dynamic, per token); attention projections are run
-by PyTorch outside nn.Linear.forward, so they stay weight-only there.
+fp32, since errors there shift every block. --act_quant adds <prec>_wa variants (W8A8 / W4A4)
+that also quantize activations (dynamic, per token) at the input of every quantized weight's
+matmul: nn.Linear, the attention QKV / output projections and the GRU input / recurrent
+projections (eval/act_quant.py). Attention scores, softmax, LayerNorm and residuals stay fp32.
 
 Output: results/eval/stage_6_precision/<model name>.json, rewritten after every precision. Re-running
 with the same settings skips precisions already in it (resumes a job cut off by its time limit).
@@ -153,13 +154,14 @@ def build_variant(model, variant, group_size):
             scale_bytes += p.shape[0] * groups * 2          # fp16 scales
     hooks = 0
     if "wa" in flags:
-        for name, mod in m.named_modules():
-            if isinstance(mod, nn.Linear) and f"{name}.weight" in targets:
-                mod.register_forward_pre_hook(lambda _m, a, p=prec: (fake_quant_act(a[0], p), *a[1:]))
-                hooks += 1
+        import act_quant
+        counts = act_quant.install(m, targets)      # nn.Linear, attention projections and GRU
+        act_quant.set_prec(m, prec)
+        hooks = sum(counts.values())
     size = (n_q * BITS[prec] / 8 + scale_bytes + (total - n_q) * 4) / 2**20
     return m, {"precision": prec, "simulated": True, "scope": "mixed" if "mixed" in flags else "all",
-               "activations": "dynamic per-token at nn.Linear inputs" if "wa" in flags else "fp32",
+               "activations": "dynamic per-token at every quantized weight's matmul input "
+                              "(nn.Linear, attention in/out projections, GRU ih/hh)" if "wa" in flags else "fp32",
                "quantized_tensors": len(targets), "act_quant_layers": hooks,
                "quantized_fraction": n_q / total, "size_mb": size,
                "int4_group_size": group_size if prec == "int4" else None}
