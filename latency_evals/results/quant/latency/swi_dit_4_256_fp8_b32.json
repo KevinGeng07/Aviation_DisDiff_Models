@@ -1,0 +1,29 @@
+{
+  "model": "swi_dit_4_256",
+  "precision": "fp8",
+  "settings": {
+    "n_calls": 10000,
+    "n_warmup": 50,
+    "batch_size": 32,
+    "synthetic": false,
+    "random_weights": false,
+    "compile": true,
+    "n_blocks": 50,
+    "group_size": 64,
+    "n_samples": 1,
+    "n_steps": 4
+  },
+  "hardware": {
+    "host": "n0262.savio3",
+    "cpu": "AMD EPYC 7443P 24-Core Processor",
+    "torch": "2.14.1+cu130",
+    "slurm_job": "43650418",
+    "gpu": "NVIDIA A40",
+    "cuda": "13.0"
+  },
+  "available": false,
+  "info": {
+    "precision": "fp8",
+    "error": "no native fp8 on this device (cuda, capability (8, 6); needs sm_89+, e.g. L40 / H100)"
+  }
+}

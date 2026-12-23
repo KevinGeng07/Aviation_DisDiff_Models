@@ -1,0 +1,63 @@
+{
+  "model": "swi_dit_4_256",
+  "steps": 1,
+  "folder": "finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_01",
+  "batch_size": 32,
+  "params": 5016838,
+  "settings": {
+    "n_calls": 10000,
+    "n_warmup": 50,
+    "batch_size": 32,
+    "synthetic": false,
+    "random_weights": false,
+    "ckpt": "best.pt",
+    "n_blocks": 50,
+    "n_samples": 1,
+    "amp": false
+  },
+  "hardware": {
+    "host": "n0273.savio3",
+    "cpu": "AMD EPYC 7302P 16-Core Processor",
+    "torch": "2.14.1+cu130",
+    "slurm_job": "43650393",
+    "gpu": "NVIDIA A40",
+    "cuda": "13.0"
+  },
+  "wall_s_last_link": 40.7,
+  "calls": 10000,
+  "mean_ms": 3.911487110087182,
+  "mean_ci95": [
+    3.91080883603475,
+    3.9121653841396142
+  ],
+  "iid_ci95_halfwidth": 0.0005261131480119584,
+  "std_ms": 0.026842507551630534,
+  "min_ms": 3.8792500272393227,
+  "max_ms": 6.059524952434003,
+  "lag1_autocorr": 0.03372037487942317,
+  "ms_per_window": 0.12223397219022444,
+  "ms_per_window_ci95": [
+    0.12221277612608594,
+    0.12225516825436294
+  ],
+  "windows_per_s": 8181.031689322571,
+  "windows_per_s_ci95": [
+    8179.613297978613,
+    8182.450572666053
+  ],
+  "p50_ms": 3.9058689726516604,
+  "p50_ci95": [
+    3.905719961039722,
+    3.9060189155861735
+  ],
+  "p90_ms": 3.937239944934845,
+  "p90_ci95": [
+    3.9366789860650897,
+    3.937880974262953
+  ],
+  "p99_ms": 3.9582798338960856,
+  "p99_ci95": [
+    3.955503925681114,
+    3.9617560105398297
+  ]
+}

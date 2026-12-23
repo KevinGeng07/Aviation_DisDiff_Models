@@ -1,0 +1,35 @@
+{
+  "settings": {
+    "ckpt": "best.pt",
+    "n_samples": 20,
+    "n_steps": 20,
+    "max_batches": null,
+    "turn_deg": 45.0,
+    "nc_path": "/global/scratch/users/kevingeng/aviation-bayen/data/trajectories_adsblol_seq86_stage2.nc"
+  },
+  "n_windows": 63016,
+  "n_turning": 15023,
+  "results_m": {
+    "scratch_4_256_s43": {
+      "minADE": 300.26377607720656,
+      "minFDE": 564.099207257383,
+      "avgADE": 1045.3000673316103,
+      "avgFDE": 2587.1487137815197,
+      "minFDE_turn": 1320.2966064420623,
+      "avgFDE_turn": 5167.602844778631,
+      "minADE_std": 540.563423606137,
+      "minADE_p1": 25.018338108062743,
+      "minADE_p99": 2537.3327880859374,
+      "minFDE_std": 1146.1802829244987,
+      "minFDE_p1": 8.897361803054809,
+      "minFDE_p99": 5370.277050781244,
+      "avgADE_std": 1367.5259216248903,
+      "avgFDE_std": 3278.05476487299,
+      "minFDE_turn_std": 1767.1909177785974,
+      "avgFDE_turn_std": 4309.705082423653
+    }
+  },
+  "folders": {
+    "scratch_4_256_s43": "finished_ckpt/baseline/scratch_4_256_s43/model"
+  }
+}
