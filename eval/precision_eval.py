@@ -20,6 +20,12 @@ fp32, since errors there shift every block. --act_quant adds <prec>_wa variants 
 that also quantize activations (dynamic, per token) at the input of every quantized weight's
 matmul: nn.Linear, the attention QKV / output projections and the GRU input / recurrent
 projections (eval/act_quant.py). Attention scores, softmax, LayerNorm and residuals stay fp32.
+--half adds <variant>_fp16 for each of those: the same rounding, with every weight and activation
+that is NOT int8/int4 (incl. the sensitive layers of _mixed) in fp16 under autocast, as deployed:
+    int8_fp16           W8A16 (weight-only int8, fp16 compute)
+    int8_mixed_wa_fp16  W8A8, adaLN / time MLPs / input / output layers in fp16
+--act_precs sets the activation precision separately (default: the weights'): with
+--precisions int4 --act_precs int8 the variants are int4[_mixed]_a8[_fp16] = W4A8.
 
 Output: results/eval/stage_6_precision/<model name>.json, rewritten after every precision. Re-running
 with the same settings skips precisions already in it (resumes a job cut off by its time limit).
@@ -55,6 +61,7 @@ CAST       = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat
 BITS       = {"fp32": 32, "fp16": 16, "bf16": 16, "fp8": 8, "int8": 8, "int4": 4}
 SENSITIVE  = ("adaLN", "trel_mlp", "tflow_mlp", "input_proj", "output_head")
 FP8_MAX    = 448.0                                # largest float8 e4m3 value
+ACT_FLAGS  = {"a8": "int8", "a4": "int4"}         # variant flag → activation precision (W4A8 = int4_a8)
 
 
 # ---------------------------------------------------------------------------
@@ -153,15 +160,21 @@ def build_variant(model, variant, group_size):
             groups = (p.shape[1] // group_size if prec == "int4" and group_size and p.shape[1] % group_size == 0 else 1)
             scale_bytes += p.shape[0] * groups * 2          # fp16 scales
     hooks = 0
-    if "wa" in flags:
+    act_prec = prec if "wa" in flags else next((ACT_FLAGS[f] for f in flags if f in ACT_FLAGS), None)
+    if act_prec:
         import act_quant
         counts = act_quant.install(m, targets)      # nn.Linear, attention projections and GRU
-        act_quant.set_prec(m, prec)
+        act_quant.set_prec(m, act_prec)
         hooks = sum(counts.values())
-    size = (n_q * BITS[prec] / 8 + scale_bytes + (total - n_q) * 4) / 2**20
+    half = "fp16" in flags
+    if half:       # everything not quantized (incl. the sensitive layers with mixed) runs in fp16
+        m = CastModel(m, torch.float16)
+    size = (n_q * BITS[prec] / 8 + scale_bytes + (total - n_q) * (2 if half else 4)) / 2**20
+    rest = "fp16" if half else "fp32"
     return m, {"precision": prec, "simulated": True, "scope": "mixed" if "mixed" in flags else "all",
-               "activations": "dynamic per-token at every quantized weight's matmul input "
-                              "(nn.Linear, attention in/out projections, GRU ih/hh)" if "wa" in flags else "fp32",
+               "rest": rest,
+               "activations": f"{act_prec}, dynamic per-token at every quantized weight's matmul input "
+                              "(nn.Linear, attention in/out projections, GRU ih/hh)" if act_prec else rest,
                "quantized_tensors": len(targets), "act_quant_layers": hooks,
                "quantized_fraction": n_q / total, "size_mb": size,
                "int4_group_size": group_size if prec == "int4" else None}
@@ -182,9 +195,15 @@ def variants(args):
             continue
         for scope in (["all", "mixed"] if args.scope == "both" else [args.scope]):
             base = p if scope == "all" else f"{p}_mixed"
-            out.append(base)
-            if args.act_quant:
-                out.append(f"{base}_wa")
+            acts = []
+            if args.act_quant:     # _wa: activations at the weights' precision; _a8 / _a4: at int8 / int4
+                for ap in args.act_precs or [p]:
+                    tag = "wa" if ap == p else next(f for f, q in ACT_FLAGS.items() if q == ap)
+                    acts.append(f"{base}_{tag}")
+            for v in [base] + acts:
+                out.append(v)
+                if args.half:
+                    out.append(f"{v}_fp16")
     return out
 
 
@@ -196,6 +215,12 @@ def main():
                    help="fp8/int8/int4: quantize every weight matrix (all), keep conditioning/input/output "
                         "layers fp32 (mixed), or both")
     p.add_argument("--act_quant", action="store_true", help="also run <prec>_wa: activations quantized too")
+    p.add_argument("--act_precs", nargs="+", choices=list(ACT_FLAGS.values()), default=None,
+                   help="--act_quant: activation precision(s) (default: each weight precision, <prec>_wa); "
+                        "e.g. --precisions int4 --act_precs int8 → int4_a8 = W4A8")
+    p.add_argument("--half", action="store_true",
+                   help="also run <variant>_fp16: the same quantization with everything else in fp16 "
+                        "(int8_fp16 = W8A16; int8_mixed_wa_fp16 = W8A8 with 16-bit sensitive layers)")
     p.add_argument("--group_size", type=int, default=64, help="int4 weights: inputs per scale")
     p.add_argument("--nc_path", default=str(ROOT / "Data" / "trajectories_adsblol_seq86_stage2.nc"))
     p.add_argument("--ckpt", default="best.pt")

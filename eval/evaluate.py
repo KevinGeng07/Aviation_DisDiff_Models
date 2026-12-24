@@ -157,6 +157,9 @@ def load_model(folder, ckpt_name, device):
 
     model = build_model(cfg).to(device)
     model.load_state_dict(model_weights(ckpt))   # EMA weights if saved, like training's val
+    if cfg.get("base_act_quant"):                # LoRA on a W8A8 / W4A4 base: score it as deployed
+        from models.Swi_DiT_LoRA import apply_base_act_quant
+        apply_base_act_quant(model, cfg)
     model.eval()
 
     # the split seed decides the test aircraft; older checkpoints only stored "seed" (= split then)

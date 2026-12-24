@@ -101,6 +101,12 @@ def resolve_config(args):
     if args.base_quant is not None:
         cfg["base_quant"] = None if args.base_quant == "none" else args.base_quant
     cfg["base_group_size"] = args.group_size
+    if args.base_scope is not None:
+        cfg["base_scope"] = args.base_scope
+    if args.base_act_quant:
+        if cfg.get("base_quant") not in ("int8", "int4", "fp8"):
+            sys.exit("--base_act_quant needs --base_quant int8 / int4 / fp8")
+        cfg["base_act_quant"] = cfg["base_quant"]
     for k in ("lora_dtype", "lora_rank", "lora_alpha", "lora_experts", "lora_top_k"):
         if getattr(args, k) is not None:
             cfg["model"][k] = getattr(args, k)
@@ -122,7 +128,7 @@ def size_report(model, cfg):
     if quant in ("fp16", "bf16"):
         return {"base_mb": (total - lora) * 2 / 2**20, "lora_mb": lora * lora_bytes / 2**20,
                 "fp32_mb": total * 4 / 2**20}
-    targets = set(quant_targets(model, keep_sensitive=False)) if quant else set()
+    targets = set(quant_targets(model, keep_sensitive=cfg.get("base_scope") == "mixed")) if quant else set()
     q = sum(params[n].numel() for n in targets)
     scales = sum(params[n].shape[0] * (params[n].shape[1] // gs if quant == "int4" else 1) * 2 for n in targets)
     rest = total - q - lora
@@ -160,6 +166,12 @@ def main(args):
     del base_ckpt
     if base_qat and base_qat.get("prec") != quant:
         print(f"WARNING: the base was QAT-trained for {base_qat.get('prec')} but --base_quant is {quant}")
+    if base_qat and (base_qat.get("act_quant") or None) != cfg.get("base_act_quant"):
+        print(f"WARNING: the base was QAT-trained with activations {base_qat.get('act_quant') or 'fp32'} "
+              f"but base_act_quant is {cfg.get('base_act_quant') or 'off'}")
+    if base_qat and base_qat.get("scope", "all") != cfg.get("base_scope", "all"):
+        print(f"WARNING: the base was QAT-trained with scope {base_qat.get('scope')} "
+              f"but base_scope is {cfg.get('base_scope', 'all')}")
     elif not base_qat and quant in ("int8", "int4", "fp8"):
         print(f"NOTE: the base is not a QAT checkpoint, so its {quant} rounding is plain PTQ")
 
@@ -274,7 +286,8 @@ def main(args):
               "optimizer_state": optimizer.state_dict(), "scheduler_state": scheduler.state_dict(),
               "scaler_state": scaler.state_dict(), "global_step": global_step, "best_fde": best_fde,
               "val_fde": vfde, "n_steps": args.n_steps, "method": "lora",
-              "lora": {"base_quant": quant, "lora_dtype": lora_dtype, "target": args.target},
+              "lora": {"base_quant": quant, "lora_dtype": lora_dtype, "target": args.target,
+                       "base_scope": cfg.get("base_scope", "all"), "base_act_quant": cfg.get("base_act_quant")},
               "student_config": cfg, "train_config": {**vars(args), **run_info}, "metrics": metrics}
         mark = ""
         if vfde < best_fde:
@@ -299,6 +312,10 @@ def build_parser():
                    help="round the frozen base to this once (default: the config's base_quant); "
                         "none = fp32 base")
     p.add_argument("--group_size", type=int, default=64, help="int4 base: inputs per scale (match QAT)")
+    p.add_argument("--base_scope", choices=("all", "mixed"), default=None,
+                   help="mixed: keep the base's adaLN / time MLPs / input / output layers unrounded (match QAT)")
+    p.add_argument("--base_act_quant", action="store_true",
+                   help="also quantize the base's activations at --base_quant (W8A8 / W4A4 base; match QAT)")
     p.add_argument("--lora_dtype", choices=("fp32", "fp16", "bf16"), default=None)
     p.add_argument("--lora_rank", type=int, default=None)
     p.add_argument("--lora_alpha", type=float, default=None)

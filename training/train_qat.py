@@ -32,6 +32,7 @@ Usage (from the repo root; on Savio use savio/stage6_qat.sh):
         --base finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04
     python training/train_qat.py ... --prec int4 --group_size 64 --epochs 10
     python training/train_qat.py ... --prec int8 --act_quant      # W8A8 → finished_ckpt/6_qat/w8a8/
+    python training/train_qat.py ... --prec int4 --act_quant --act_prec int8 --scope mixed   # W4A8 → 6_qat/w4a8/
 Resubmitting with the same output dir resumes from last.pt.
 """
 import argparse
@@ -72,11 +73,11 @@ class QATModel(nn.Module):
     eval/act_quant.py), switched on only for this call, so the same model run directly (e.g. as
     the fp32 target) is unaffected. The wrapped model's state_dict is unchanged."""
 
-    def __init__(self, model, targets, prec, group_size, act_quant=False):
+    def __init__(self, model, targets, prec, group_size, act_prec=None):
         super().__init__()
         self.model, self.targets, self.prec, self.group_size = model, targets, prec, group_size
-        self.act_quant = act_quant
-        self.aq_counts = act_quant_install(model, targets) if act_quant else None
+        self.act_prec = act_prec                     # None: weights only; int8 / int4 / fp8: activations too
+        self.aq_counts = act_quant_install(model, targets) if act_prec else None
 
     def forward(self, *args, **kwargs):
         params = dict(self.model.named_parameters())
@@ -84,9 +85,9 @@ class QATModel(nn.Module):
         for n in self.targets:
             w = params[n]
             q[n] = w + (fake_quant(w, self.prec, self.group_size).to(w.dtype) - w).detach()
-        if not self.act_quant:
+        if not self.act_prec:
             return torch.func.functional_call(self.model, q, args, kwargs)
-        act_quant.set_prec(self.model, self.prec)
+        act_quant.set_prec(self.model, self.act_prec)
         try:
             return torch.func.functional_call(self.model, q, args, kwargs)
         finally:
@@ -97,9 +98,12 @@ def act_quant_install(model, targets):
     return act_quant.install(model, targets)
 
 
-def wa_tag(prec):
-    """Folder / name tag of a weight + activation run: int8 → w8a8, int4 → w4a4, fp8 → w8a8fp8."""
-    return {"int8": "w8a8", "int4": "w4a4", "fp8": "w8a8fp8"}[prec]
+def wa_tag(prec, act_prec=None):
+    """Folder / name tag of a weight + activation run: w<weight bits>a<activation bits>, e.g. int8 → w8a8,
+    int4 → w4a4, int4 weights + int8 activations → w4a8; fp8 in either adds an fp8 suffix."""
+    act_prec = act_prec or prec
+    bits = {"int8": 8, "int4": 4, "fp8": 8}
+    return f"w{bits[prec]}a{bits[act_prec]}" + ("fp8" if "fp8" in (prec, act_prec) else "")
 
 
 def make_target_fn(args, base_model, device):
@@ -148,7 +152,7 @@ def main(args):
                       else args.base)
     scope_tag = "" if args.scope == "all" else "_mixed"
     if args.act_quant:     # weight + activation runs live in their own folder: 6_qat/w8a8/, 6_qat/w4a4/
-        tag = wa_tag(args.prec)
+        tag = wa_tag(args.prec, args.act_prec)
         default_out = ROOT / "finished_ckpt" / "6_qat" / tag / f"qat_{tag}{scope_tag}_{label}" / "model"
     else:
         default_out = ROOT / "finished_ckpt" / "6_qat" / f"qat_{args.prec}{scope_tag}_{label}" / "model"
@@ -172,13 +176,14 @@ def main(args):
     model.load_state_dict(base_model.state_dict())
     targets = quant_targets(model, keep_sensitive=args.scope == "mixed")
     n_q = sum(dict(model.named_parameters())[n].numel() for n in targets)
-    print(f"QAT {args.prec}{' weights + activations (' + wa_tag(args.prec) + ')' if args.act_quant else ' weights'} "
+    print(f"QAT {args.prec}{' weights + ' + args.act_prec + ' activations (' + wa_tag(args.prec, args.act_prec) + ')' if args.act_quant else ' weights'} "
           f"({args.scope}{f', group {args.group_size}' if args.prec == 'int4' else ''}) | "
           f"{len(targets)} weight tensors, {n_q / sum(p.numel() for p in model.parameters()):.1%} of params | "
           f"{args.n_steps} Euler steps | split seed {split_seed} → {out_dir}")
 
     ema = EMA(model, decay=args.ema_decay)
-    q_model, q_ema = (QATModel(m, targets, args.prec, args.group_size, args.act_quant) for m in (model, ema.shadow))
+    act_prec = args.act_prec if args.act_quant else None
+    q_model, q_ema = (QATModel(m, targets, args.prec, args.group_size, act_prec) for m in (model, ema.shadow))
     if args.act_quant:
         print(f"Activation quantization on (per-token, STE) at modules: {q_model.aq_counts}")
     target_fn, target_desc = make_target_fn(args, base_model, device)
@@ -200,7 +205,7 @@ def main(args):
 
     # References: the fp32 model, and the same model quantized without training (= PTQ)
     fp32_fde = validate_fde(base_model, val_loader, device, feat_std, args.seed, args.n_steps)
-    ptq_fde = validate_fde(QATModel(base_model, targets, args.prec, args.group_size, args.act_quant),
+    ptq_fde = validate_fde(QATModel(base_model, targets, args.prec, args.group_size, act_prec),
                            val_loader, device, feat_std, args.seed, args.n_steps)
     print(f"val minFDE@5 ({args.n_steps} steps): fp32 {fp32_fde:.1f}m | {args.prec} PTQ (no training) "
           f"{ptq_fde:.1f}m", flush=True)
@@ -251,7 +256,7 @@ def main(args):
               "n_steps": args.n_steps, "method": "qat",
               "qat": {"prec": args.prec, "scope": args.scope,
                       "group_size": args.group_size if args.prec == "int4" else None,
-                      "act_quant": args.prec if args.act_quant else None},
+                      "act_quant": act_prec},
               "student_config": cfg, "train_config": {**vars(args), **run_info}, "metrics": metrics}
         mark = ""
         if vfde < best_fde:
@@ -276,6 +281,8 @@ def build_parser():
     p.add_argument("--act_quant", action="store_true",
                    help="also quantize activations (W8A8 for int8, W4A4 for int4): dynamic per-token "
                         "at every quantized matmul input, STE; output goes to finished_ckpt/6_qat/<w8a8|w4a4>/")
+    p.add_argument("--act_prec", choices=("int8", "int4", "fp8"), default=None,
+                   help="--act_quant: activation precision (default: --prec), e.g. --prec int4 --act_prec int8 = W4A8")
     p.add_argument("--scope", choices=("all", "mixed"), default="all",
                    help="all: every weight matrix; mixed: keep conditioning/input/output layers fp32")
     p.add_argument("--target", choices=("self", "two_step"), default="self",
@@ -308,4 +315,6 @@ def build_parser():
 
 
 if __name__ == "__main__":
-    main(build_parser().parse_args())
+    a = build_parser().parse_args()
+    a.act_prec = a.act_prec or a.prec
+    main(a)

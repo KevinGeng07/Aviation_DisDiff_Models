@@ -18,6 +18,10 @@ Config (configs/LoRAs/*.json), loaded with models/registry.py like every other m
      "base_checkpoint": "<run folder / progressive round / .pt>",   # used by from_config()
      "base_quant": null,          # or "fp16" / "int8" / "int4" / "fp8": round the frozen base once at load
      "base_group_size": 64,       #   (int4 inputs per scale)
+     "base_scope": "all",         #   or "mixed": keep adaLN / time MLPs / input / output layers unrounded
+     "base_act_quant": null,      #   or "int8" / "int4": also quantize the base's activations (W8A8 / W4A4,
+                                  #   eval/act_quant.py), on at load, in training and eval alike; the
+                                  #   adapter sees the unquantized input (it runs in lora_dtype)
      "model": {"base_arch": "swi_dit",        # or "gru_swi_dit_3" (any registry arch)
                ...the base model's kwargs..., "lora_rank": 16, "lora_alpha": 32,
                "lora_input_dropout": 0.1,             # dropout on h before A
@@ -108,7 +112,7 @@ class LoRAMixin:
                                f"{unexpected[:5]} (are the config's base_arch / kwargs the base's?)")
         self.freeze_base()
 
-    def quantize_base(self, prec, group_size=64):
+    def quantize_base(self, prec, group_size=64, keep_sensitive=False):
         """Round the frozen base weights to `prec` once, in place; LoRA is not rounded.
         int8 / int4 / fp8: eval/precision_eval.py's quantizer on the 2-D weight matrices (embedding
         tables stay fp32), exactly as PTQ / QAT do. fp16 / bf16: every base parameter is rounded to
@@ -124,7 +128,7 @@ class LoRAMixin:
                 for n in targets:
                     params[n].copy_(params[n].to(dt).to(params[n].dtype))
             return targets
-        targets = quant_targets(self, keep_sensitive=False)
+        targets = quant_targets(self, keep_sensitive=keep_sensitive)
         with torch.no_grad():
             for n in targets:
                 params[n].copy_(fake_quant(params[n], prec, group_size).to(params[n].dtype))
@@ -142,6 +146,22 @@ class LoRAMixin:
     def lora_state_dict(self):
         """Only the adapter weights (small; the base comes from base_checkpoint)."""
         return {k: v for k, v in self.state_dict().items() if ".lora." in k}
+
+
+def apply_base_act_quant(model, cfg):
+    """Turn on the config's base activation quantization (no-op without base_act_quant). Called by
+    from_config and by eval/evaluate.py's load_model, so a W8A8-base LoRA is scored as deployed."""
+    prec = cfg.get("base_act_quant")
+    if not prec:
+        return None
+    try:
+        from eval import act_quant
+    except ImportError:
+        import act_quant
+    from eval.precision_eval import quant_targets                 # skips .lora. weights
+    counts = act_quant.install(model, quant_targets(model, keep_sensitive=cfg.get("base_scope") == "mixed"))
+    act_quant.set_prec(model, prec)
+    return counts
 
 
 _CLASSES = {}
@@ -180,12 +200,15 @@ def from_config(config, device="cpu"):
     model.load_base(model_weights(ckpt))                  # EMA weights if saved
     quant = cfg.get("base_quant")
     if quant:
-        targets = model.quantize_base(quant, cfg.get("base_group_size", 64))
+        targets = model.quantize_base(quant, cfg.get("base_group_size", 64),
+                                      keep_sensitive=cfg.get("base_scope") == "mixed")
+    aq = apply_base_act_quant(model, cfg)
     n_train = sum(p.numel() for p in model.trainable_parameters())
     n_all = sum(p.numel() for p in model.parameters())
     print(f"LoRA on {cfg['model'].get('base_arch', 'swi_dit')}: base {base} (epoch {ckpt.get('epoch')}) | "
           f"{f'ONE shared MoE-LoRA ({model.lora_experts} experts, top-{model.lora_top_k}) on' if model.lora_shared and model.lora_experts else 'ONE shared adapter on' if model.lora_shared else f'MoE-LoRA ({model.lora_experts} experts, top-{model.lora_top_k}) on' if model.lora_experts else 'adapters on'} {model.lora_paths} | {n_train:,} trainable / {n_all:,} params ({n_train / n_all:.2%})"
-          + (f" | base {quant} ({len(targets)} weight tensors)" if quant else " | base fp32")
+          + (f" | base {quant} ({len(targets)} weight tensors, scope {cfg.get('base_scope', 'all')})" if quant else " | base fp32")
+          + (f" | base activations {cfg['base_act_quant']} at {aq}" if aq else "")
           + f" | LoRA {cfg['model'].get('lora_dtype', 'fp32')}")
     return model, ckpt.get("n_steps")
 

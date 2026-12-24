@@ -30,14 +30,18 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from precision_eval import fake_quant_act
+try:
+    from precision_eval import fake_quant_act
+except ImportError:                     # imported as eval.act_quant without eval/ on sys.path
+    from eval.precision_eval import fake_quant_act
 
 
 def _q(mod, x):
     p = getattr(mod, "_aq_prec", None)
     if p is None:
         return x
-    return x + (fake_quant_act(x, p).to(x.dtype) - x).detach()
+    # in fp32 even under fp16 autocast (the 1e-12 scale floor underflows to 0 in fp16)
+    return x + (fake_quant_act(x.float(), p).to(x.dtype) - x).detach()
 
 
 def _linear_hook(mod, args):
