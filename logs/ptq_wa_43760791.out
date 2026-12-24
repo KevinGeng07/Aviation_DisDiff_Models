@@ -1,3 +1,0 @@
-torch 2.14.1+cu130 | CUDA True | NVIDIA GeForce RTX 2080 Ti | fp8 dtype True
-Stage 6 precision | models: finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04 finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04 | extra args: --precisions fp32 int8 int4 --act_quant --no_latency --out_dir results/eval/stage_6_precision/wa
-Job finished at Wed Dec 23 16:05:47 PST 2026 with exit code 1

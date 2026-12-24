@@ -1,4 +1,0 @@
-torch 2.14.1+cu130 | CUDA True | NVIDIA GeForce RTX 2080 Ti
-QAT int8 + activations (scope all, group 64) | base finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04 | target self  | epochs 20 | lr 2e-5 → /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/6_qat/w8a8/qat_w8a8_progressive_4_256_a0.5_e20/model
-Base: Loaded finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04/best.pt (epoch 18, val_fde 1014.8581405639649) | {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
-QAT failed
