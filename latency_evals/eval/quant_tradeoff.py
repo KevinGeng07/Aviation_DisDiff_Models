@@ -107,6 +107,19 @@ def cmd_check(args):
 
 
 # ── time ────────────────────────────────────────────────────────────────────
+
+def strict_fp32():
+    """True fp32 everywhere: on Ampere (A40) cuDNN's GRU and matmuls otherwise default to TF32,
+    which alone moves the original GRU3 by ~2e-3 and fails the rewrite check."""
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.set_float32_matmul_precision("highest")
+
+
+def tf32_flags():
+    return {"matmul": torch.backends.cuda.matmul.allow_tf32, "cudnn": torch.backends.cudnn.allow_tf32,
+            "precision": torch.get_float32_matmul_precision()}
+
 def cmd_time(args):
     device = pick_device(args.device)
     if device.type == "cuda":
@@ -135,12 +148,15 @@ def cmd_time(args):
         model, seed, steps = load(name, device, args.random_weights)
         obs, t_rel = windows(args, device, seed, 16 * args.batch_size if args.synthetic else args.n_calls * args.batch_size)
         rw, counts = qm.rewrite(model)
+        strict_fp32()   # timing the previous model (torchao / compile) can switch TF32 back on
         eq = qm.max_abs_diff(model, rw, obs[:256], t_rel[:256], steps)
         if eq["sample_max_abs"] > args.tol:
-            sys.exit(f"{name}: rewrite differs from the original by {eq['sample_max_abs']:.2e}; run `check`")
+            sys.exit(f"{name}: rewrite differs from the original by {eq['sample_max_abs']:.2e} "
+                     f"(TF32 flags: {tf32_flags()}); run `check`")
         probe = probe_inputs(obs, t_rel)
         for prec in todo:
             print(f"\n=== {name} | {prec} ===", flush=True)
+            strict_fp32()   # every precision timed from the same fp32 settings
             if prec == "fp32_original":
                 runner, info = model, {"precision": "fp32", "backend": "original model (nn.MultiheadAttention / "
                                                                     "cuDNN GRU), eager", "quantized_fraction": 0.0}
@@ -386,8 +402,7 @@ def main():
     args = p.parse_args()
     # true fp32 everywhere: on Ampere (A40) cuDNN's GRU and matmuls otherwise default to TF32, which
     # alone moves the original GRU3 by ~2e-3 and made the rewrite check fail on the first A40 run
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = False
+    strict_fp32()
     {"check": cmd_check, "time": cmd_time, "crosscheck": cmd_crosscheck, "plot": cmd_plot}[args.cmd](args)
 
 

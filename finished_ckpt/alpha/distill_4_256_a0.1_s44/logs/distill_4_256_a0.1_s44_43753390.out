@@ -1,0 +1,10 @@
+Python: /global/home/users/kevingeng/.conda/envs/adsb/bin/python
+torch 2.14.1+cu130 | netCDF4 1.7.4
+CUDA available: True
+Device: NVIDIA GeForce RTX 2080 Ti
+Run: distill_4_256_a0.1_s44 | student: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/configs/students/swi_dit_4L_256.json | gpus=1 | alpha=0.1 | epochs=100 | batch=256 | seed=44 | split_seed=42
+Loss weighting: turn_weight=0 (continuous, threshold 45°) | vrate_weight=0 | z_weight=1 | time_weighting=step
+Teacher: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/configs/teacher_dit_cfm_20M.json → /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/1_teacher/dit_cfm_20M/best.pt
+Output: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/alpha/distill_4_256_a0.1_s44/model
+Training on cuda x 1 GPU(s) — CFM + SWI_DiT distillation (dit_cfm_20M → swi_dit_4L_256, alpha=0.1, turn_weight=0.0 (continuous), vrate_weight=0.0 (ref 10.0, deadband 1.0 m/s), z_weight=1.0, time_weighting=step, seed=44, split_seed=42)
+Job finished at Wed Dec 23 13:44:51 PST 2026 with exit code 1

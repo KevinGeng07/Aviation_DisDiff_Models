@@ -1,0 +1,105 @@
+{
+  "model": "qat_w8a8_progressive_gru3_1L_256_a0.5_e20_4step",
+  "folder": "finished_ckpt/6_qat/w8a8/qat_w8a8_progressive_gru3_1L_256_a0.5_e20/model",
+  "settings": {
+    "ckpt": "best.pt",
+    "nc_path": "/global/scratch/users/kevingeng/aviation-bayen/data/trajectories_adsblol_seq86_stage2.nc",
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "group_size": 64,
+    "accuracy": {
+      "n_samples": 20,
+      "max_batches": null,
+      "turn_deg": 45.0
+    },
+    "latency": null,
+    "bf16_native": false
+  },
+  "steps": 4,
+  "params": 5016838,
+  "n_windows": 63016,
+  "n_turning": 15023,
+  "results": {
+    "fp32": {
+      "precision": "fp32",
+      "simulated": false,
+      "quantized_fraction": 0.0,
+      "size_mb": 19.137718200683594,
+      "accuracy": {
+        "minADE": 395.22015665230356,
+        "minFDE": 599.6647725751199,
+        "avgADE": 1087.1682287286164,
+        "avgFDE": 2480.0925657769453,
+        "minFDE_turn": 1357.6117317053954,
+        "avgFDE_turn": 4936.55451621316,
+        "minADE_std": 542.6717095915768,
+        "minADE_p1": 104.36415519714356,
+        "minADE_p99": 2673.9652465820304,
+        "minFDE_std": 1181.9714993886007,
+        "minFDE_p1": 16.937779235839844,
+        "minFDE_p99": 5740.790209960912,
+        "avgADE_std": 1310.4747924712065,
+        "avgFDE_std": 3140.0893758448883,
+        "minFDE_turn_std": 1892.601632114745,
+        "avgFDE_turn_std": 4276.00678238231
+      }
+    },
+    "int8": {
+      "precision": "int8",
+      "simulated": true,
+      "scope": "all",
+      "activations": "fp32",
+      "quantized_tensors": 31,
+      "act_quant_layers": 0,
+      "quantized_fraction": 0.9934161717001825,
+      "size_mb": 4.912631988525391,
+      "int4_group_size": null,
+      "accuracy": {
+        "minADE": 389.10442616229165,
+        "minFDE": 597.2156655433987,
+        "avgADE": 1081.7623718269467,
+        "avgFDE": 2478.9695247288387,
+        "minFDE_turn": 1357.3197279633468,
+        "avgFDE_turn": 4946.946302063398,
+        "minADE_std": 543.1176974318885,
+        "minADE_p1": 101.55454521179199,
+        "minADE_p99": 2673.2932983398414,
+        "minFDE_std": 1181.3376468232732,
+        "minFDE_p1": 17.090350532531737,
+        "minFDE_p99": 5717.287841796856,
+        "avgADE_std": 1313.3928037386759,
+        "avgFDE_std": 3143.7460855136687,
+        "minFDE_turn_std": 1890.5129231603107,
+        "avgFDE_turn_std": 4277.757959322849
+      }
+    },
+    "int8_wa": {
+      "precision": "int8",
+      "simulated": true,
+      "scope": "all",
+      "activations": "dynamic per-token at every quantized weight's matmul input (nn.Linear, attention in/out projections, GRU ih/hh)",
+      "quantized_tensors": 31,
+      "act_quant_layers": 25,
+      "quantized_fraction": 0.9934161717001825,
+      "size_mb": 4.912631988525391,
+      "int4_group_size": null,
+      "accuracy": {
+        "minADE": 477.1113104428588,
+        "minFDE": 585.3067584956102,
+        "avgADE": 1135.010793916674,
+        "avgFDE": 2485.3507545454727,
+        "minFDE_turn": 1341.4448564934808,
+        "avgFDE_turn": 4921.79050260954,
+        "minADE_std": 519.538758246398,
+        "minADE_p1": 222.65332717895507,
+        "minADE_p99": 2680.9855590820302,
+        "minFDE_std": 1167.7554008208433,
+        "minFDE_p1": 18.973719120025635,
+        "minFDE_p99": 5623.2598144531175,
+        "avgADE_std": 1294.484137772785,
+        "avgFDE_std": 3123.691838967882,
+        "minFDE_turn_std": 1872.9389096489012,
+        "avgFDE_turn_std": 4255.012895696881
+      }
+    }
+  }
+}

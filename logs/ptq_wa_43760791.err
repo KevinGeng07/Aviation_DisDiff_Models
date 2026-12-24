@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/eval/precision_eval.py", line 325, in <module>
+    main()
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/eval/precision_eval.py", line 227, in main
+    ds = nc.Dataset(args.nc_path, "r")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/netCDF4/_netCDF4.pyx", line 2521, in netCDF4._netCDF4.Dataset.__init__
+  File "src/netCDF4/_netCDF4.pyx", line 2158, in netCDF4._netCDF4._ensure_nc_success
+FileNotFoundError: [Errno 2] No such file or directory: '/global/scratch/users/kevingeng/aviation-bayen/data/trajectories_adsblol_seq86_stage2.nc'
