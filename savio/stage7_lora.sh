@@ -16,7 +16,7 @@
 #   One LoRA shared by every FFN: CONFIG=configs/LoRAs/swi_dit_4L_256_shared_lora.json (rank/alpha in it)
 #   fp32 / fp16 base: BASE = the progressive round (…/steps_04) with QUANT=none / QUANT=fp16
 #   MoE-LoRA: EXPERTS=8,TOP_K=2,RANK=16 (alpha = 2·rank) and EVAL_DIR=results/eval/stage_7_moelora/runs
-#   W8A8 / W4A4 base (activations quantized too): BASE_ACT_QUANT=1; 16-bit sensitive layers: BASE_SCOPE=mixed
+#   W8A8 / W4A4 base (activations quantized too): BASE_ACT_QUANT=1 (W4A8: QUANT=int4,BASE_ACT_PREC=int8); 16-bit sensitive layers: BASE_SCOPE=mixed
 #   (match how the QAT base was trained); EVAL_ARGS="--precisions fp32 fp16" adds the all-16-bit row
 # Resubmitting the same command resumes (training from last.pt; eval skips finished variants).
 # ---------------------------------------------------------------------------
@@ -65,7 +65,7 @@ ARGS=(--nc_path $NC_PATH --config "$CONFIG" --base "$BASE" --base_quant $QUANT -
 [ -n "$EXPERTS" ] && ARGS+=(--lora_experts $EXPERTS --lora_top_k ${TOP_K:-2})   # MoE-LoRA
 [ -n "$RANK" ] && ARGS+=(--lora_rank $RANK)
 [ -n "$BASE_SCOPE" ] && ARGS+=(--base_scope $BASE_SCOPE)
-[ "${BASE_ACT_QUANT:-0}" = 1 ] && ARGS+=(--base_act_quant)
+[ "${BASE_ACT_QUANT:-0}" = 1 ] && ARGS+=(--base_act_quant ${BASE_ACT_PREC:+--base_act_prec $BASE_ACT_PREC})
 # output folder: lora[_shared][_r<rank>a<alpha>]_<dtype>_<base>[_<prec>base], named by train_lora.py
 OUT=${OUTPUT_DIR:-$($PYTHON training/train_lora.py "${ARGS[@]}" --print_out_dir | tail -1)}
 [ -n "$OUT" ] || { echo "Could not work out the output folder"; exit 1; }

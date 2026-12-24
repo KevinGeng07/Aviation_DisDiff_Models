@@ -120,8 +120,8 @@ METHODS = ("ptq", "qat")
 def collect(kind, arch, method):
     rows, missing, invalid = {}, {}, {}
     for run_dir in sorted((CKPT / kind / arch).glob("*/*")):
-        if not run_dir.is_dir():
-            continue
+        if not run_dir.is_dir() or run_dir.parent.name.startswith("OLD_") or "_w8a8_" in run_dir.name or "_w4a8_" in run_dir.name:
+            continue    # archived weight-only QAT runs / W8A8-W4A8 runs (eval/collect_stage7_wa.py)
         m = NAME.match(run_dir.name)
         rel = str(run_dir.relative_to(ROOT))
         if not m or m["arch"] != arch or bool(m["shared"]) != (kind == "shared") or m["method"] != run_dir.parent.name:

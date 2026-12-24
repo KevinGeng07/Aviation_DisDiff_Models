@@ -63,6 +63,7 @@ from precision_eval import build_variant               # noqa: E402
 from models.registry import build_model                # noqa: E402
 
 FC = "finished_ckpt"
+OLD = {"qat": "OLD_qat"}   # weight-only QAT adapters, archived by savio/archive_stage7_qat.sh
 EV = "results/eval"
 ARCHS = {
     "4_256": {"name": "swi_dit_4_256", "label": "SWI_DiT 4_256", "prog": "progressive_4_256_a0.5_e20",
@@ -94,7 +95,7 @@ def model_specs(a, args):
     for p in ("int8", "int4"):
         s[f"ptq_{p}"] = {"label": f"{p} PTQ", "folder": base, "variant": p, "acc": ptq_json, "acc_row": p}
         qf = f"qat_{p}_{prog}"
-        s[f"qat_{p}"] = {"label": f"{p} QAT", "folder": f"{FC}/6_qat/{qf}/model", "variant": p,
+        s[f"qat_{p}"] = {"label": f"{p} QAT", "folder": f"{FC}/6_qat/OLD_intX/{qf}/model", "variant": p,
                          "acc": [f"{EV}/stage_6_precision/runs/{qf}_4step.json", f"{EV}/stage_6_precision/{qf}_4step.json"],
                          "acc_row": p}
     for key, typ, kind, run, lab in (
@@ -102,8 +103,9 @@ def model_specs(a, args):
             ("lora_shared", "lora", "shared", f"sharedlora_{tail}", "LoRA r16, shared (one for all FFNs)"),
             ("moe_split", "moelora", "split", f"moelora_n{n1}_k{k1}_r{r1}_{tail}", f"MoE-LoRA n{n1} k{k1} r{r1}, split"),
             ("moe_shared", "moelora", "shared", f"sharedmoelora_n{n2}_k{k2}_r{r2}_{tail}", f"MoE-LoRA n{n2} k{k2} r{r2}, shared")):
-        s[key] = {"label": f"{lab}, on the {q} {m.upper()} base ({dt})", "folder": f"{FC}/7_{typ}/{kind}/{a}/{m}/{run}/model",
-                  "variant": "fp32", "acc": [f"{EV}/stage_7_{typ}/runs/{kind}/{run}_4step.json"], "acc_row": "fp32",
+        s[key] = {"label": f"{lab}, on the {q} {m.upper()} base ({dt})", "folder": f"{FC}/7_{typ}/{kind}/{a}/{OLD.get(m, m)}/{run}/model",
+                  "variant": "fp32", "acc": [f"{EV}/stage_7_{typ}/runs/{kind}/{OLD.get(m, m)}/{run}_4step.json"
+                                            if m in OLD else f"{EV}/stage_7_{typ}/runs/{kind}/{run}_4step.json"], "acc_row": "fp32",
                   "run": run}
     return s
 

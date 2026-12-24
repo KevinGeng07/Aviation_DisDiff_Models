@@ -6,7 +6,7 @@ Models (label → folder; steps are read from the checkpoint, 20 if it stores no
     4_256_full              finished_ckpt/alpha/distill_4_256_a0.5/model                       20-step student
     gru3_full               finished_ckpt/3_gru/gru3_1L_256_a0.5/model                         20-step student
     4_256_int8ptq_lora      7_lora/split/4_256/ptq/lora_fp16_ptq_int8_…                        4 steps
-    4_256_int4qat_shmoe     7_moelora/shared/4_256/qat/sharedmoelora_n12_k6_r16_fp16_qat_int4_… 4 steps
+    4_256_int4qat_shmoe     7_moelora/shared/4_256/OLD_qat/sharedmoelora_n12_k6_r16_fp16_qat_int4_… 4 steps
     gru3_int8ptq_lora       same, gru3
     gru3_int4qat_shmoe      same, gru3
 
@@ -59,10 +59,10 @@ MODELS = {
     "4_256_full":          "finished_ckpt/alpha/distill_4_256_a0.5/model",
     "gru3_full":           "finished_ckpt/3_gru/gru3_1L_256_a0.5/model",
     "4_256_int8ptq_lora":  "finished_ckpt/7_lora/split/4_256/ptq/lora_fp16_ptq_int8_4_256_steps04_a0.5/model",
-    "4_256_int4qat_shmoe": "finished_ckpt/7_moelora/shared/4_256/qat/"
+    "4_256_int4qat_shmoe": "finished_ckpt/7_moelora/shared/4_256/OLD_qat/"
                            "sharedmoelora_n12_k6_r16_fp16_qat_int4_4_256_steps04_a0.5/model",
     "gru3_int8ptq_lora":   "finished_ckpt/7_lora/split/gru3/ptq/lora_fp16_ptq_int8_gru3_steps04_a0.5/model",
-    "gru3_int4qat_shmoe":  "finished_ckpt/7_moelora/shared/gru3/qat/"
+    "gru3_int4qat_shmoe":  "finished_ckpt/7_moelora/shared/gru3/OLD_qat/"
                            "sharedmoelora_n12_k6_r16_fp16_qat_int4_gru3_steps04_a0.5/model",
 }
 METRICS = ("minADE", "minFDE", "avgADE", "avgFDE", "minFDE_turn", "avgFDE_turn")

@@ -106,7 +106,7 @@ def resolve_config(args):
     if args.base_act_quant:
         if cfg.get("base_quant") not in ("int8", "int4", "fp8"):
             sys.exit("--base_act_quant needs --base_quant int8 / int4 / fp8")
-        cfg["base_act_quant"] = cfg["base_quant"]
+        cfg["base_act_quant"] = args.base_act_prec or cfg["base_quant"]   # W4A8 base: int4 + --base_act_prec int8
     for k in ("lora_dtype", "lora_rank", "lora_alpha", "lora_experts", "lora_top_k"):
         if getattr(args, k) is not None:
             cfg["model"][k] = getattr(args, k)
@@ -316,6 +316,8 @@ def build_parser():
                    help="mixed: keep the base's adaLN / time MLPs / input / output layers unrounded (match QAT)")
     p.add_argument("--base_act_quant", action="store_true",
                    help="also quantize the base's activations at --base_quant (W8A8 / W4A4 base; match QAT)")
+    p.add_argument("--base_act_prec", choices=("int8", "int4", "fp8"), default=None,
+                   help="--base_act_quant: activation precision (default --base_quant; int8 with an int4 base = W4A8)")
     p.add_argument("--lora_dtype", choices=("fp32", "fp16", "bf16"), default=None)
     p.add_argument("--lora_rank", type=int, default=None)
     p.add_argument("--lora_alpha", type=float, default=None)
