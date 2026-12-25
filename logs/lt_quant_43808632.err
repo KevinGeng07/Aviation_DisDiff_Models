@@ -4,3 +4,4 @@ Skipping import of cpp extensions due to incompatible torch version 2.14.1+cu130
   raw_cnt = _raw_device_count_nvml()
 /global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/utils/data/dataloader.py:1102: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
   super().__init__(loader)
+[2026-12-24T21:11:58.095] error: *** JOB 43808632 ON n0215.savio3 CANCELLED AT 2026-12-24T21:11:58 DUE TO TIME LIMIT ***
