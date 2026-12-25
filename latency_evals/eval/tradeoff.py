@@ -20,7 +20,12 @@ Subcommands (from the repo root):
   order-statistic CIs on p50/p99.
 - One call = euler_sample for 32 windows × K futures (--n_samples, default 20 = the K the accuracy
   is scored at), fp32, at the point's step count, the whole batch in one model call.
-- Writes latency_evals/results/tradeoff/latency/<model>_s<NN>_b32_k<K>.{json,npy}.
+- --batch_size (default 32) and --compile_mode: eager (default; the model as trained), default or
+  reduce-overhead (attention / GRU rewritten as nn.Linear like quant_tradeoff.py, checked equal to the
+  original, torch.compile'd; reduce-overhead = CUDA graphs). Deployment setting: --batch_size 1 --n_samples 20
+  --compile_mode reduce-overhead, the same as quant_tradeoff.py's headline deployment point.
+- Writes latency_evals/results/tradeoff/latency/<model>_s<NN>_b<B>[_k<K>][_c|_ro].{json,npy}; plot files
+  get the same suffix except for batch 32, K 20, eager (steps.md, steps.json, steps_tradeoff.png).
 - Resumable: partial timings are saved every 250 calls, and finished points are skipped.
 
 `plot` compiles accuracy from existing results (test split, K = 20 futures, metres):
@@ -49,6 +54,7 @@ import torch
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import latency_sweep as ls                                     # noqa: E402  (also puts ROOT, eval/ on sys.path)
+import quant_models as qm                                      # noqa: E402
 from evaluate import load_model, pick_device                    # noqa: E402
 from latency import real_windows, synthetic_windows             # noqa: E402
 from models.registry import build_model                         # noqa: E402
@@ -88,6 +94,29 @@ MARKERS = {"swi_dit_4_256": "o", "gru3_1L_256": "^"}
 INK, INK_MUTED, GRID = "#1f1f1f", "#5c5c5c", "#e4e4e4"
 
 
+# --compile_mode → file-name suffix. eager = the model as trained (nn.MultiheadAttention / cuDNN GRU);
+# default / reduce-overhead = the same rewrite quant_tradeoff.py times (attention / GRU as nn.Linear,
+# checked equal to the original), torch.compile'd; reduce-overhead adds CUDA graphs.
+MODE_TAGS = {"eager": "", "default": "_c", "reduce-overhead": "_ro"}
+
+
+def tag(args):
+    """b<batch>, plus _k<K> unless K = 1 (the earliest files keep their names), plus the compile-mode tag."""
+    return f"b{args.batch_size}" + ("" if args.n_samples == 1 else f"_k{args.n_samples}") + MODE_TAGS[args.compile_mode]
+
+
+def out_suffix(args):
+    """steps.md / .json / _tradeoff.png keep their names for batch 32, K 20, eager; other settings get their own."""
+    return "" if tag(args) == "b32_k20" else f"_{tag(args)}"
+
+
+def strict_fp32():
+    """True fp32 (no TF32 in cuDNN's GRU or matmuls on the A40), as in quant_tradeoff.py."""
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.set_float32_matmul_precision("highest")
+
+
 def folder_for(m, steps):
     return MODELS[m]["base"] if steps == 20 else f"{MODELS[m]['progressive']}/steps_{steps:02d}"
 
@@ -109,12 +138,16 @@ def cmd_time(args):
     settings = {k: getattr(args, k) for k in ("n_calls", "n_warmup", "batch_size", "synthetic",
                                               "random_weights", "ckpt", "n_blocks")}
     settings.update(n_samples=args.n_samples, amp=False)
+    if args.compile_mode != "eager":                # key left out for eager, so earlier files still match
+        settings.update(compile_mode=args.compile_mode, strict_fp32=True)
+        strict_fp32()
+        torch._dynamo.config.cache_size_limit = 64
     print(f"Device: {ls.hw_key(hw)} | settings {settings}", flush=True)
 
     pools = {}
     for m in args.models:
         for steps in args.steps:
-            name = f"{m}_s{steps:02d}_b{args.batch_size}_k{args.n_samples}"
+            name = f"{m}_s{steps:02d}_{tag(args)}"
             res_path = out_dir / f"{name}.json"
             if res_path.exists():
                 prev = json.loads(res_path.read_text())
@@ -138,23 +171,38 @@ def cmd_time(args):
             obs, t_rel = pools[key]
             targs = SimpleNamespace(n_samples=args.n_samples, n_steps=steps, amp=False, n_warmup=args.n_warmup,
                                     n_calls=args.n_calls, save_every=args.save_every)
+            info, runner = {"compile_mode": args.compile_mode}, model
+            if args.compile_mode != "eager":
+                from torch._dynamo.utils import counters
+                runner = qm.rewrite(model)[0]
+                eq = qm.max_abs_diff(model, runner, obs[:256], t_rel[:256], steps)
+                if eq["sample_max_abs"] > 1e-3:
+                    sys.exit(f"{name}: rewrite differs from the original by {eq['sample_max_abs']:.2e}")
+                skips0, breaks0 = counters["inductor"].get("cudagraph_skips", 0), sum(counters["graph_break"].values())
+                runner = torch.compile(runner, **({} if args.compile_mode == "default" else {"mode": args.compile_mode}))
+                info["rewrite_max_abs"] = eq["sample_max_abs"]
             meta = {"settings": settings, "hw": ls.hw_key(hw), "point": name}
             torch.manual_seed(0)
             t0 = time.time()
-            times = ls.time_pair(model, obs, t_rel, device, args.batch_size, targs,
+            times = ls.time_pair(runner, obs, t_rel, device, args.batch_size, targs,
                                  out_dir / f"{name}.partial.npy", out_dir / f"{name}.partial.json", meta)
             summ = ls.summarize(times, args.batch_size, args.n_blocks)
-            res = {"model": m, "steps": steps, "folder": folder, "batch_size": args.batch_size, "n_samples": args.n_samples,
+            if args.compile_mode != "eager":
+                info["graph_breaks"] = sum(counters["graph_break"].values()) - breaks0
+                # > 0 under reduce-overhead: part of the model ran without CUDA graphs (not a fair point)
+                info["cudagraph_skips"] = counters["inductor"].get("cudagraph_skips", 0) - skips0
+            res = {"model": m, "info": info, "steps": steps, "folder": folder, "batch_size": args.batch_size, "n_samples": args.n_samples,
                    "params": sum(p.numel() for p in model.parameters()), "settings": settings,
                    "hardware": hw, "wall_s_last_link": round(time.time() - t0, 1), **summ}
             ls.atomic_write(out_dir / f"{name}.npy", lambda p: ls.save_npy(p, times.astype(np.float32)))
             ls.atomic_write(res_path, lambda p: p.write_text(json.dumps(res, indent=2)))
             (out_dir / f"{name}.partial.npy").unlink(missing_ok=True)
             (out_dir / f"{name}.partial.json").unlink(missing_ok=True)
-            print(f"  mean {summ['mean_ms']:.3f} ms [{summ['mean_ci95'][0]:.3f}, {summ['mean_ci95'][1]:.3f}] | "
+            print(f"  {args.compile_mode} (graph breaks {info.get('graph_breaks', '-')}, cudagraph skips "
+                  f"{info.get('cudagraph_skips', '-')}) | mean {summ['mean_ms']:.3f} ms [{summ['mean_ci95'][0]:.3f}, {summ['mean_ci95'][1]:.3f}] | "
                   f"p50 {summ['p50_ms']:.3f} | p99 {summ['p99_ms']:.3f} | lag-1 r {summ['lag1_autocorr']:.2f}",
                   flush=True)
-            del model
+            del model, runner
             if device.type == "cuda":
                 torch.cuda.empty_cache()
 
@@ -197,7 +245,7 @@ def cmd_plot(args):
     rows = []
     for m in MODELS:
         for steps in STEPS:
-            lp = lat_dir / f"{m}_s{steps:02d}_b{BATCH}_k{args.n_samples}.json"
+            lp = lat_dir / f"{m}_s{steps:02d}_{tag(args)}.json"
             lat = json.loads(lp.read_text()) if lp.exists() else None
             acc, src = accuracy(m, steps)
             rows.append({"model": m, "label": MODELS[m]["label"], "steps": steps, "folder": folder_for(m, steps),
@@ -211,14 +259,14 @@ def cmd_plot(args):
     if missing:
         print("No latency yet for: " + ", ".join(missing) + " (run `tradeoff.py time`); plotting the rest")
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "steps.json").write_text(json.dumps(rows, indent=2))
+    (OUT / f"steps{out_suffix(args)}.json").write_text(json.dumps(rows, indent=2))
 
     # table
     hws = sorted({r["hardware"] for r in rows if r["hardware"]})
     fmt = lambda a: f"{a['mean']:.1f} ± {a['std']:.1f}" if a["std"] is not None else f"{a['mean']:.1f} (no std)"
-    lines = [f"# Accuracy vs latency across step counts (batch {BATCH}, K = {args.n_samples})", "",
+    lines = [f"# Accuracy vs latency across step counts (batch {args.batch_size}, K = {args.n_samples}, {args.compile_mode})", "",
              f"Latency hardware: {', '.join(hws) or 'not timed yet'}. Accuracy: test split, K = 20, metres, "
-             f"mean ± std over windows. Latency: ms per call of {BATCH} windows × {args.n_samples} futures, mean [95% CI].", "",
+             f"mean ± std over windows. Latency: ms per call of {args.batch_size} windows × {args.n_samples} futures, mean [95% CI].", "",
              "| model | steps | minADE | minFDE | avgADE | avgFDE | ms/call [95% CI] | p50 | p99 | ms/window |",
              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in rows:
@@ -230,7 +278,7 @@ def cmd_plot(args):
     lines += ["", "Sources:"] + [f"- {r['label']} {r['steps']} steps: {r['accuracy_source']}" for r in rows]
     if len(hws) > 1:
         lines += ["", "**Warning: latency points come from more than one kind of hardware.**"]
-    (OUT / "steps.md").write_text("\n".join(lines) + "\n")
+    (OUT / f"steps{out_suffix(args)}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:4 + len(rows) + 2]))
 
     # plot
@@ -261,7 +309,7 @@ def cmd_plot(args):
                         color=INK_MUTED)
     ax.set_yscale("log")
     ax.set_xlabel(f"{args.x} (m, test split, K = 20; bars: 95% CI)")
-    ax.set_ylabel(f"latency per call, {BATCH} windows × {args.n_samples} futures (ms, log; bars: 95% CI)")
+    ax.set_ylabel(f"latency per call, {args.batch_size} windows × {args.n_samples} futures (ms, log; bars: 95% CI)")
     ax.set_title(f"Accuracy vs latency across Euler step counts — {', '.join(hws) or 'latency not timed'}",
                  fontsize=10, loc="left")
     ax.grid(True, which="major", color=GRID, lw=0.8)
@@ -284,9 +332,10 @@ def cmd_plot(args):
         ax.text(0.01, 0.05, f"{len(nostd)} point(s) without std: no x error bar", transform=ax.transAxes,
                 fontsize=8, color=INK_MUTED)
     fig.tight_layout()
-    png = OUT / ("steps_tradeoff.png" if args.x == "avgFDE" else f"steps_tradeoff_{args.x}.png")
+    sfx = out_suffix(args)
+    png = OUT / (f"steps_tradeoff{sfx}.png" if args.x == "avgFDE" else f"steps_tradeoff_{args.x}{sfx}.png")
     fig.savefig(png, dpi=200)
-    print(f"\n→ {OUT / 'steps.md'}, steps.json, {png.name}")
+    print(f"\n→ {OUT / f'steps{sfx}.md'}, steps{sfx}.json, {png.name}")
 
 
 def main():
@@ -297,6 +346,8 @@ def main():
     t.add_argument("--models", nargs="+", default=list(MODELS), choices=list(MODELS))
     t.add_argument("--steps", nargs="+", type=int, default=list(STEPS))
     t.add_argument("--batch_size", type=int, default=BATCH)
+    t.add_argument("--compile_mode", choices=list(MODE_TAGS), default="eager",
+                   help="eager (as trained) | default | reduce-overhead (CUDA graphs; deployment setting with batch 1)")
     t.add_argument("--n_samples", type=int, default=20, help="futures per window (K) in each timed call")
     t.add_argument("--n_calls", type=int, default=10000)
     t.add_argument("--n_warmup", type=int, default=50)
@@ -310,6 +361,8 @@ def main():
     pl = sub.add_parser("plot")
     pl.add_argument("--x", default="avgFDE", choices=METRICS)
     pl.add_argument("--n_samples", type=int, default=20, help="K of the latency files to plot")
+    pl.add_argument("--batch_size", type=int, default=BATCH, help="batch of the latency files to plot")
+    pl.add_argument("--compile_mode", choices=list(MODE_TAGS), default="eager")
     args = p.parse_args()
     cmd_time(args) if args.cmd == "time" else cmd_plot(args)
 

@@ -1,7 +1,9 @@
 #!/bin/bash
 # ---------------------------------------------------------------------------
-# Accuracy vs latency across Euler step counts {1,2,4,8,16,20}, SWI_DiT 4_256 and GRU3, batch 32 × K = 20
-# futures per call (the K the accuracy is scored at). One A40 job, from the repo root:
+# Accuracy vs latency across Euler step counts {1,2,4,8,16,20}, SWI_DiT 4_256 and GRU3. Default = the
+# deployment setting: batch 1 × K = 20 futures per call (the K the accuracy is scored at), torch.compile
+# reduce-overhead (CUDA graphs), 10,000 calls → files *_b1_k20_ro.*, steps_b1_k20_ro.md / .png.
+# Throughput point instead: B=32 MODE=eager N_CALLS=3000 (→ *_b32_k20.*, steps.md). One A40 job, from the repo root:
 #   sbatch latency_evals/savio/tradeoff.sh
 # Steps (each resumes / skips what's already done, so resubmitting after a time-out is safe):
 #   1. test-set accuracy WITH std for the 10 progressive e20 checkpoints (1,2,4,8,16 steps × 2 models)
@@ -38,10 +40,12 @@ if [ -z "$SKIP_STD" ]; then
       --out results/eval/stage_5_stepwise/stage5_std_e20.json
 fi
 
-K=${K:-20}; N_CALLS=${N_CALLS:-3000}
-echo "=== 2/3 latency, batch 32 × K $K, $N_CALLS calls per point"
-$PY -u latency_evals/eval/tradeoff.py time --device cuda --nc_path "$NC_PATH" --n_samples $K --n_calls $N_CALLS
+# defaults = the deployment setting shared with quant_tradeoff.sh: 1 aircraft × K = 20 futures, CUDA graphs
+B=${B:-1}; K=${K:-20}; MODE=${MODE:-reduce-overhead}; N_CALLS=${N_CALLS:-10000}
+SET="--batch_size $B --n_samples $K --compile_mode $MODE"
+echo "=== 2/3 latency, batch $B × K $K, $MODE, $N_CALLS calls per point"
+$PY -u latency_evals/eval/tradeoff.py time --device cuda --nc_path "$NC_PATH" $SET --n_calls $N_CALLS
 
 echo "=== 3/3 table + plot"
-$PY -u latency_evals/eval/tradeoff.py plot --n_samples $K
-$PY -u latency_evals/eval/tradeoff.py plot --n_samples $K --x minFDE
+$PY -u latency_evals/eval/tradeoff.py plot $SET
+$PY -u latency_evals/eval/tradeoff.py plot $SET --x minFDE
