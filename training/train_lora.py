@@ -46,6 +46,7 @@ from DataLoaders.ADSBdataset import get_dataloaders
 from models.cfm import forward_cfm
 from models.Swi_DiT_LoRA import from_config
 from eval.evaluate import load_checkpoint
+from eval.precision_eval import Autocast
 from training.loss_weighting import turn_weights, feature_weights, feature_stats, TURN_MODES
 from training.train_distill import EMA, set_seed, weighted_mse
 from training.train_stepwise import (
@@ -210,7 +211,9 @@ def main(args):
     optimizer = AdamW(params, lr=args.lr, weight_decay=args.weight_decay)
     scheduler = CosineAnnealingLR(optimizer, T_max=max(1, args.epochs - 1), eta_min=args.lr * args.min_lr_frac)
     # fp16 LoRA: loss scaling keeps the small fp16 gradients from underflowing (master weights stay fp32)
-    scaler = torch.amp.GradScaler("cuda", enabled=lora_dtype == "fp16" and device.type == "cuda")
+    # (also with --half: the whole forward then runs in fp16)
+    scaler = torch.amp.GradScaler("cuda", enabled=(lora_dtype == "fp16" or args.half) and device.type == "cuda")
+    fwd = (lambda m: Autocast(m)) if args.half else (lambda m: m)   # --half: base + LoRA forward in fp16
     feat_mean_t, feat_std_t = feature_stats(train_loader, device)
 
     start_epoch, global_step, best_fde = 0, 0, float("inf")
@@ -225,7 +228,7 @@ def main(args):
         start_epoch, global_step, best_fde = ck["epoch"] + 1, ck["global_step"], ck["best_fde"]
         print(f"Resumed at epoch {start_epoch}")
 
-    start_fde = validate_fde(model, val_loader, device, feat_std, args.seed, args.n_steps)
+    start_fde = validate_fde(fwd(model), val_loader, device, feat_std, args.seed, args.n_steps)
     teacher_fde = validate_fde(teacher, val_loader, device, feat_std, args.seed, args.n_steps)
     print(f"val minFDE@5 ({args.n_steps} steps): {quant or 'fp32'} base, no LoRA {start_fde:.1f}m | "
           f"teacher at {args.n_steps} steps {teacher_fde:.1f}m", flush=True)
@@ -249,7 +252,7 @@ def main(args):
         model.train()
         total, n_batches = 0.0, 0
         for batch in train_loader:
-            loss = batch_loss(model, batch)
+            loss = batch_loss(fwd(model), batch)
             aux = model.moe_aux_loss()
             if aux is not None:                     # MoE-LoRA: keep the routers' load balanced
                 loss = loss + args.moe_aux_weight * aux
@@ -275,9 +278,9 @@ def main(args):
         ema.shadow.eval()
         torch.manual_seed(args.seed)
         with torch.no_grad():
-            vl = [batch_loss(ema.shadow, b).item() for _, b in zip(range(20), val_loader)]
+            vl = [batch_loss(fwd(ema.shadow), b).item() for _, b in zip(range(20), val_loader)]
         vloss = sum(vl) / len(vl)
-        vfde = validate_fde(ema.shadow, val_loader, device, feat_std, args.seed, args.n_steps)
+        vfde = validate_fde(fwd(ema.shadow), val_loader, device, feat_std, args.seed, args.n_steps)
         metrics = {"epoch": epoch + 1, "lr": f"{epoch_lr:.3e}", "train_loss": f"{total / n_batches:.6f}",
                    "val_loss": f"{vloss:.6f}", "val_minfde": f"{vfde:.1f}",
                    "epoch_time_s": f"{time.time() - epoch_start:.1f}"}
@@ -287,7 +290,8 @@ def main(args):
               "scaler_state": scaler.state_dict(), "global_step": global_step, "best_fde": best_fde,
               "val_fde": vfde, "n_steps": args.n_steps, "method": "lora",
               "lora": {"base_quant": quant, "lora_dtype": lora_dtype, "target": args.target,
-                       "base_scope": cfg.get("base_scope", "all"), "base_act_quant": cfg.get("base_act_quant")},
+                       "base_scope": cfg.get("base_scope", "all"), "base_act_quant": cfg.get("base_act_quant"),
+                       "half": args.half},
               "student_config": cfg, "train_config": {**vars(args), **run_info}, "metrics": metrics}
         mark = ""
         if vfde < best_fde:
@@ -312,6 +316,9 @@ def build_parser():
                    help="round the frozen base to this once (default: the config's base_quant); "
                         "none = fp32 base")
     p.add_argument("--group_size", type=int, default=64, help="int4 base: inputs per scale (match QAT)")
+    p.add_argument("--half", action="store_true",
+                   help="train with the forward (frozen rounded base + adapter) under fp16 autocast: a W8A16 / "
+                        "W4A16 base trained in the precision it runs in (score it on the fp16 eval row)")
     p.add_argument("--base_scope", choices=("all", "mixed"), default=None,
                    help="mixed: keep the base's adaLN / time MLPs / input / output layers unrounded (match QAT)")
     p.add_argument("--base_act_quant", action="store_true",

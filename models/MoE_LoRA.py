@@ -93,7 +93,13 @@ class MoE_Gate(nn.Module):
         return loss
 
     def forward(self, hidden_state):
-        x = hidden_state.float()
+        # the router always runs in fp32, also under fp16 autocast (fp16 eval rows, --half training):
+        # autocast would make gate_linear's logits fp16 while the softmax comes back fp32, and
+        # scatter_ below rejects the mixed dtypes
+        with torch.autocast(device_type=hidden_state.device.type, enabled=False):
+            return self._route(hidden_state.float())
+
+    def _route(self, x):
         clean = self.gate_linear(x)
         logits = clean
         if self.training:

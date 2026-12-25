@@ -56,7 +56,7 @@ from DataLoaders.ADSBdataset import get_dataloaders
 from models.registry import build_model
 from models.cfm import forward_cfm
 from eval.evaluate import load_checkpoint
-from eval.precision_eval import fake_quant, quant_targets
+from eval.precision_eval import Autocast, fake_quant, quant_targets
 from eval import act_quant
 from training.loss_weighting import turn_weights, feature_weights, feature_stats, TURN_MODES
 from training.train_distill import EMA, set_seed, weighted_mse
@@ -106,6 +106,16 @@ def wa_tag(prec, act_prec=None):
     return f"w{bits[prec]}a{bits[act_prec]}" + ("fp8" if "fp8" in (prec, act_prec) else "")
 
 
+def run_tag(args):
+    """Folder / name tag: w8a8 / w4a8 / ... with --act_quant, w8a16 / w4a16 with --half (weight-only
+    quantization, everything else in fp16), None for the plain weight-only runs (fp32 activations)."""
+    if args.act_quant:
+        return wa_tag(args.prec, args.act_prec)
+    if args.half:
+        return f"w{ {'int8': 8, 'int4': 4, 'fp8': 8}[args.prec] }a16" + ("fp8" if args.prec == "fp8" else "")
+    return None
+
+
 def make_target_fn(args, base_model, device):
     """(obs, x_t, t, t_rel) → target velocity, from a frozen model (no grad)."""
     if args.target == "self":
@@ -151,8 +161,8 @@ def main(args):
     label = run_label(str(base_ckpt_path.parent.parent) if base_ckpt_path.parent.name.startswith("steps_")
                       else args.base)
     scope_tag = "" if args.scope == "all" else "_mixed"
-    if args.act_quant:     # weight + activation runs live in their own folder: 6_qat/w8a8/, 6_qat/w4a4/
-        tag = wa_tag(args.prec, args.act_prec)
+    tag = run_tag(args)
+    if tag:                # weight + activation / 16-bit runs live in their own folder: 6_qat/w8a8/, 6_qat/w8a16/
         default_out = ROOT / "finished_ckpt" / "6_qat" / tag / f"qat_{tag}{scope_tag}_{label}" / "model"
     else:
         default_out = ROOT / "finished_ckpt" / "6_qat" / f"qat_{args.prec}{scope_tag}_{label}" / "model"
@@ -184,12 +194,19 @@ def main(args):
     ema = EMA(model, decay=args.ema_decay)
     act_prec = args.act_prec if args.act_quant else None
     q_model, q_ema = (QATModel(m, targets, args.prec, args.group_size, act_prec) for m in (model, ema.shadow))
+    half = (lambda m: Autocast(m)) if args.half else (lambda m: m)    # --half: forward in fp16 (W·A16)
+    q_model, q_ema = half(q_model), half(q_ema)
+    if args.half:
+        print("16-bit activations: the quantized model's forward runs under fp16 autocast "
+              "(fp32 master weights, loss scaling)")
     if args.act_quant:
         print(f"Activation quantization on (per-token, STE) at modules: {q_model.aq_counts}")
     target_fn, target_desc = make_target_fn(args, base_model, device)
     print(f"Target: {target_desc}")
 
     optimizer = AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    # --half: loss scaling keeps the fp16 activation gradients from underflowing
+    scaler = torch.amp.GradScaler("cuda", enabled=args.half and device.type == "cuda")
     scheduler = CosineAnnealingLR(optimizer, T_max=max(1, args.epochs - 1), eta_min=args.lr * args.min_lr_frac)
     feat_mean_t, feat_std_t = feature_stats(train_loader, device)
 
@@ -200,12 +217,14 @@ def main(args):
         ema.shadow.load_state_dict(ck["ema_state"])
         optimizer.load_state_dict(ck["optimizer_state"])
         scheduler.load_state_dict(ck["scheduler_state"])
+        if ck.get("scaler_state"):
+            scaler.load_state_dict(ck["scaler_state"])
         start_epoch, global_step, best_fde = ck["epoch"] + 1, ck["global_step"], ck["best_fde"]
         print(f"Resumed at epoch {start_epoch}")
 
     # References: the fp32 model, and the same model quantized without training (= PTQ)
     fp32_fde = validate_fde(base_model, val_loader, device, feat_std, args.seed, args.n_steps)
-    ptq_fde = validate_fde(QATModel(base_model, targets, args.prec, args.group_size, act_prec),
+    ptq_fde = validate_fde(half(QATModel(base_model, targets, args.prec, args.group_size, act_prec)),
                            val_loader, device, feat_std, args.seed, args.n_steps)
     print(f"val minFDE@5 ({args.n_steps} steps): fp32 {fp32_fde:.1f}m | {args.prec} PTQ (no training) "
           f"{ptq_fde:.1f}m", flush=True)
@@ -228,9 +247,11 @@ def main(args):
             loss = weighted_mse(q_model(obs, x_t, t, t_rel), v_tgt, sample_w,
                                 feat_w=feature_weights(args.z_weight, device=device))
             optimizer.zero_grad()
-            loss.backward()
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
-            optimizer.step()
+            scaler.step(optimizer)
+            scaler.update()
             if global_step < args.warmup_steps:
                 for pg in optimizer.param_groups:
                     pg["lr"] = args.lr * (global_step + 1) / args.warmup_steps
@@ -252,11 +273,11 @@ def main(args):
         append_metrics(metrics_path, metrics, METRIC_FIELDS)
         ck = {"epoch": epoch, "model_state": model.state_dict(), "ema_state": ema.shadow.state_dict(),
               "optimizer_state": optimizer.state_dict(), "scheduler_state": scheduler.state_dict(),
-              "global_step": global_step, "best_fde": best_fde, "val_fde": vfde,
-              "n_steps": args.n_steps, "method": "qat",
+              "scaler_state": scaler.state_dict(), "global_step": global_step, "best_fde": best_fde,
+              "val_fde": vfde, "n_steps": args.n_steps, "method": "qat",
               "qat": {"prec": args.prec, "scope": args.scope,
                       "group_size": args.group_size if args.prec == "int4" else None,
-                      "act_quant": act_prec},
+                      "act_quant": act_prec, "half": args.half},
               "student_config": cfg, "train_config": {**vars(args), **run_info}, "metrics": metrics}
         mark = ""
         if vfde < best_fde:
@@ -283,6 +304,9 @@ def build_parser():
                         "at every quantized matmul input, STE; output goes to finished_ckpt/6_qat/<w8a8|w4a4>/")
     p.add_argument("--act_prec", choices=("int8", "int4", "fp8"), default=None,
                    help="--act_quant: activation precision (default: --prec), e.g. --prec int4 --act_prec int8 = W4A8")
+    p.add_argument("--half", action="store_true",
+                   help="16-bit activations: train the quantized model under fp16 autocast (W8A16 / W4A16 "
+                        "without --act_quant) → finished_ckpt/6_qat/<w8a16|w4a16>/qat_<tag>_<base>/model")
     p.add_argument("--scope", choices=("all", "mixed"), default="all",
                    help="all: every weight matrix; mixed: keep conditioning/input/output layers fp32")
     p.add_argument("--target", choices=("self", "two_step"), default="self",

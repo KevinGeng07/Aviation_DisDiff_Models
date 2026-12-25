@@ -138,6 +138,23 @@ class CastModel(nn.Module):
             return self.model(*args, **kwargs).float()
 
 
+class Autocast(nn.Module):
+    """Training-time 16-bit activations: the forward under fp16 autocast, the weights NOT cast (fp32
+    master weights keep their gradients), the velocity back as fp32. Used by --half in
+    training/train_qat.py and train_lora.py so W8A16 / W4A16 models train in the precision they run in."""
+
+    def __init__(self, model, dtype=torch.float16):
+        super().__init__()
+        self.model, self.dtype = model, dtype
+
+    def forward(self, *args, **kwargs):
+        dev = next(a for a in args if torch.is_tensor(a)).device.type
+        if dev != "cuda":                       # CPU fp16 autocast is unsupported/slow: smoke tests only
+            return self.model(*args, **kwargs)
+        with torch.autocast(device_type=dev, dtype=self.dtype):
+            return self.model(*args, **kwargs).float()
+
+
 def build_variant(model, variant, group_size):
     """(model to run, info dict). The base model is copied, never changed in place."""
     prec, flags = variant.split("_", 1) if "_" in variant else (variant, "")
@@ -201,8 +218,9 @@ def variants(args):
                     tag = "wa" if ap == p else next(f for f, q in ACT_FLAGS.items() if q == ap)
                     acts.append(f"{base}_{tag}")
             for v in [base] + acts:
-                out.append(v)
-                if args.half:
+                if not getattr(args, "half_only", False):
+                    out.append(v)
+                if args.half or getattr(args, "half_only", False):
                     out.append(f"{v}_fp16")
     return out
 
@@ -221,6 +239,9 @@ def main():
     p.add_argument("--half", action="store_true",
                    help="also run <variant>_fp16: the same quantization with everything else in fp16 "
                         "(int8_fp16 = W8A16; int8_mixed_wa_fp16 = W8A8 with 16-bit sensitive layers)")
+    p.add_argument("--half_only", action="store_true",
+                   help="like --half but ONLY the _fp16 rows of quantized precisions (int8 → int8_fp16 = W8A16, "
+                        "int4 → int4_fp16 = W4A16; no fp32-activation int8 / int4 rows); fp32 / fp16 / bf16 unchanged")
     p.add_argument("--group_size", type=int, default=64, help="int4 weights: inputs per scale")
     p.add_argument("--nc_path", default=str(ROOT / "Data" / "trajectories_adsblol_seq86_stage2.nc"))
     p.add_argument("--ckpt", default="best.pt")

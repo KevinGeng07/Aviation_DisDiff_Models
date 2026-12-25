@@ -28,6 +28,21 @@ Real low-precision versions of a trained model, for latency (latency_evals/eval/
                  asymmetric (a zero point per group) and the kernel computes in bf16
      fp8         torchao float8 weight-only; needs an sm_89+ GPU (L40/H100). On an A40 (sm_86) it
                  fails, and the point is reported as "no kernel"
+     w8a16       torchao int8 weight-only on an fp16 model: int8 weights dequantized inside the fp16
+                 matmul, fp16 activations = precision_eval's int8_fp16 (bf16 if fp16 has no kernel)
+     w8a16_mixed the same, SENSITIVE layers' weights left in fp16                = int8_mixed_fp16
+     (int4 above is already W4A16: weight-only, bf16 activations and compute)
+     w8a8        torchao int8 dynamic-activation + int8 weight (Int8DynamicActivationInt8WeightConfig):
+                 weights symmetric per output channel, activations symmetric per token, quantized on the
+                 fly each call, int8 × int8 matmul (torch._int_mm, int8 tensor cores; A40 / 2080 Ti ok).
+                 Same scheme as precision_eval's simulated int8_wa. Everything else stays fp32.
+     w8a8_mixed  the same int8 kernel on every Linear except the SENSITIVE ones (adaLN, trel_mlp,
+                 tflow_mlp, input_proj, output_head), which run in fp16 with the rest of the model
+                 = precision_eval's int8_mixed_wa_fp16 (bf16 if fp16 has no kernel; recorded)
+     w4a8_mixed  int4 weights × int8 activations, SENSITIVE layers in fp16 (= int4_mixed_a8_fp16).
+                 torchao has no general CUDA W4A8 kernel. Marlin QQQ (CUDA sm_80+) is tried, but it only
+                 takes group size 128 or per-channel, and the QAT models use 64, so expect "no kernel"
+                 (reported as such rather than timing a dequantize fallback)
    Linear layers the int4 kernel can't take (in_features not a multiple of 128, out_features not a
    multiple of 8: the 6-feature input/output layers) stay in bf16; the quantized fraction of the
    weights is reported for every precision.
@@ -165,11 +180,28 @@ def _linear_fraction(model, quantized):
     return q / total if total else 0.0
 
 
+SENSITIVE = ("adaLN", "trel_mlp", "tflow_mlp", "input_proj", "output_head")   # = eval/precision_eval.py
+
+
 def _torchao_configs(prec, group_size):
     """Candidate torchao configs, newest API first (names changed across torchao releases)."""
     import torchao.quantization as tq
     c = []
-    if prec == "int8":
+    if prec in ("w8a8", "w8a8_mixed"):
+        if hasattr(tq, "Int8DynamicActivationInt8WeightConfig"):
+            c.append(("Int8DynamicActivationInt8WeightConfig()", lambda: tq.Int8DynamicActivationInt8WeightConfig()))
+        if hasattr(tq, "int8_dynamic_activation_int8_weight"):
+            c.append(("int8_dynamic_activation_int8_weight()", lambda: tq.int8_dynamic_activation_int8_weight()))
+    elif prec == "w4a8_mixed":
+        try:
+            from torchao.dtypes import MarlinQQQLayout
+        except ImportError:
+            MarlinQQQLayout = None
+        if MarlinQQQLayout is not None and hasattr(tq, "Int8DynamicActivationInt4WeightConfig"):
+            c.append((f"Int8DynamicActivationInt4WeightConfig(group_size={group_size}, MarlinQQQLayout)",
+                      lambda: tq.Int8DynamicActivationInt4WeightConfig(group_size=group_size, layout=MarlinQQQLayout(),
+                                                                       mapping_type=tq.MappingType.SYMMETRIC)))
+    elif prec in ("int8", "w8a16", "w8a16_mixed"):
         if hasattr(tq, "Int8WeightOnlyConfig"):
             c.append(("Int8WeightOnlyConfig()", lambda: tq.Int8WeightOnlyConfig()))
         if hasattr(tq, "int8_weight_only"):
@@ -214,10 +246,17 @@ def make_precision(rewritten, prec, probe, group_size=64):
     except ImportError as e:
         return None, {"precision": prec, "error": f"torchao not installed: {e}"}
 
+    configs = _torchao_configs(prec, group_size)
+    if not configs:
+        why = {"w4a8_mixed": "no W4A8 CUDA kernel in this torchao (Marlin QQQ layout not available)"}
+        return None, {"precision": prec, "error": why.get(prec, f"torchao has no config for {prec}")}
+    mixed = prec.endswith("_mixed")
+    # mixed: the unquantized (sensitive) layers run in fp16, as the simulated *_fp16 variants
+    dtypes = [torch.float16, torch.bfloat16] if mixed or prec == "w8a16" else \
+        [torch.bfloat16 if prec in ("int4", "fp8") else None]
     errors = []
-    for desc, make_cfg in _torchao_configs(prec, group_size):
+    for (desc, make_cfg), dtype in ((c, d) for d in dtypes for c in configs):
         m = copy.deepcopy(rewritten)
-        dtype = torch.bfloat16 if prec in ("int4", "fp8") else None
         if dtype is not None:
             m = m.to(dtype)
         chosen = set()
@@ -229,6 +268,10 @@ def make_precision(rewritten, prec, probe, group_size=64):
                 return False
             if prec == "fp8" and (mod.in_features % 16 or mod.out_features % 16):
                 return False
+            if mixed and any(k in fqn.split(".") for k in SENSITIVE):
+                return False
+            if prec in ("w8a8", "w8a8_mixed", "w4a8_mixed") and (mod.in_features % 8 or mod.out_features % 8):
+                return False                                        # _int_mm shape limits (the 6-feature layers)
             chosen.add(fqn)
             return True
         try:
@@ -239,10 +282,10 @@ def make_precision(rewritten, prec, probe, group_size=64):
             if probe[0].is_cuda:
                 torch.cuda.synchronize()
         except Exception as e:                                      # noqa: BLE001
-            errors.append(f"{desc}: {type(e).__name__}: {str(e)[:200]}")
+            errors.append(f"{desc} [{dtype}]: {type(e).__name__}: {str(e)[:200]}")
             continue
         return runner, {"precision": prec, "backend": f"torchao {ao_version} {desc}",
-                        "compute_dtype": "bf16" if dtype is not None else "fp32",
+                        "compute_dtype": {None: "fp32", torch.float16: "fp16", torch.bfloat16: "bf16"}[dtype],
                         "quantized_layers": len(chosen),
                         "quantized_fraction": _linear_fraction(rewritten, chosen),
                         "failed_configs": errors}

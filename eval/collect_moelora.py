@@ -12,7 +12,9 @@ EVAL_DIR=results/eval/stage_7_moelora/runs).
 
 Each file holds, per base precision: the no-LoRA references (fp32, PTQ), the single-LoRA r16 run from
 results/eval/stage_7_lora/runs/split/ for comparison, every sweep config (all metrics, epochs, best
-epoch), and the best config by test minFDE.
+epoch), and the best config by validation minFDE (best_by_test is kept for reference only).
+W8A16 / W4A16 sweeps (run names …_<ptq|qat>_<w8a16|w4a16>_…) use the eval's fp16 row and the
+references in results/eval/stage_6_precision/a16/.
  All numbers: test split, ground truth.
 
 Usage (from the repo root):
@@ -33,8 +35,10 @@ EVALS = "results/eval/stage_7_moelora/runs"
 S6 = "results/eval/stage_6_precision"
 ARCHS = ("4_256", "gru3")
 PTQ_REF = {"4_256": "progressive_4_256_a0.5_e20_4step.json", "gru3": "progressive_gru3_1L_256_a0.5_e20_4step.json"}
-NAME = re.compile(r"^(?:moelora_n(?P<n>\d+)_k(?P<k>\d+)|lora)_r(?P<r>\d+)_(?P<dtype>fp16|fp32)_ptq_"
-                  r"(?P<prec>int8|int4)_(?P<arch>4_256|gru3)_steps04_a0\.5$")
+NAME = re.compile(r"^(?:moelora_n(?P<n>\d+)_k(?P<k>\d+)|lora)_r(?P<r>\d+)_(?P<dtype>fp16|fp32)_(?P<method>ptq|qat)_"
+                  r"(?P<prec>int8|int4|w8a16|w4a16)_(?P<arch>4_256|gru3)_steps04_a0\.5$")
+A16 = f"{S6}/a16"              # W8A16 / W4A16 references (savio/stage6_qat.sh HALF=1, precision_eval --half_only)
+A16_VARIANT = {"w8a16": "int8_fp16", "w4a16": "int4_fp16"}
 COLS = ("minADE", "minFDE", "avgFDE", "minFDE_turn")
 N_FFN = 4                      # adapted SwiGLUs: 4_256 has one per block (4), GRU3 has ff + ff_1..3 (4)
 
@@ -57,10 +61,25 @@ def row(path, variant="fp32"):
 
 
 def run_info(model_dir):
-    """(epochs, best epoch by val minFDE) from the run's metrics.csv."""
+    """(epochs, best epoch by val minFDE, that val minFDE) from the run's metrics.csv."""
     f = model_dir / "metrics.csv"
     rows = {int(x["epoch"]): float(x["val_minfde"]) for x in csv.DictReader(f.open())} if f.exists() else {}
-    return (len(rows), min(rows, key=rows.get)) if rows else (None, None)
+    if not rows:
+        return None, None, None
+    best = min(rows, key=rows.get)
+    return len(rows), best, rows[best]
+
+
+def a16_refs(arch, prec):
+    """No-adapter references of a W8A16 / W4A16 sweep: fp32 / fp16 student, PTQ and QAT base (fp16 rows)."""
+    prog, v, refs = PTQ_REF[arch].replace("_4step.json", ""), A16_VARIANT[prec], {}
+    for lab, path, var in (("fp32 (no LoRA)", f"{A16}/{prog}_4step.json", "fp32"),
+                           ("fp16 (no LoRA)", f"{A16}/{prog}_4step.json", "fp16"),
+                           (f"{prec} PTQ (no LoRA)", f"{A16}/{prog}_4step.json", v),
+                           (f"{prec} QAT (no LoRA)", f"{A16}/qat_{prec}_{prog}_4step.json", v)):
+        if (r := row(path, var)):
+            refs[lab] = r
+    return refs
 
 
 def collect(arch, ckpt=CKPT, evals=EVALS):
@@ -70,35 +89,45 @@ def collect(arch, ckpt=CKPT, evals=EVALS):
         if (r := row(f"{d}/{PTQ_REF[arch]}")):
             refs["fp32"] = r
             break
-    for prec in ("int8", "int4"):
-        block = {"references": {}, "configs": {}, "missing": {}, "best": None}
-        if refs:
+    found = {(m["method"], m["prec"]) for d in ("ptq", "qat") for run in (ckpt / arch / d).glob("*lora_*")
+             if (m := NAME.match(run.name)) and m["arch"] == arch and m["method"] == d}
+    for method, prec in sorted(found):
+        block = {"references": {}, "configs": {}, "missing": {}, "best": None, "best_by_test": None}
+        if prec in A16_VARIANT:
+            block["references"] = a16_refs(arch, prec)
+        elif refs:
             block["references"]["fp32 (no LoRA)"] = refs["fp32"]
             src = refs["fp32"]["file"]
             if (r := row(src, prec)):
                 block["references"][f"{prec} PTQ (no LoRA)"] = r
         if (r := row(f"results/eval/stage_7_lora/runs/split/lora_fp32_ptq_{prec}_{arch}_steps04_a0.5_4step.json")):
             block["references"][f"{prec} PTQ + LoRA r16 (split)"] = r
-        for run in sorted((ckpt / arch / "ptq").glob("*lora_*")):
+        for run in sorted((ckpt / arch / method).glob("*lora_*")):
             m = NAME.match(run.name)
-            if not m or m["arch"] != arch or m["prec"] != prec:
+            if not m or m["arch"] != arch or m["prec"] != prec or m["method"] != method:
                 continue
             n, k, rank = (int(m["n"]) if m["n"] else None), (int(m["k"]) if m["k"] else None), int(m["r"])
             key = (f"n{n}_k{k}_r{rank}" if n else f"plain_r{rank}") + ("" if m["dtype"] == "fp32" else f"_{m['dtype']}")
             total, active = n_params(n, k, rank)
             ev = f"{evals}/{run.name}_4step.json"
-            r = row(ev)
+            # W·A16 runs: the fp16 row is the model as deployed (fall back to fp32 if it is missing)
+            r = (row(ev, "fp16") or row(ev)) if prec in A16_VARIANT else row(ev)
             if r is None:
                 block["missing"][key] = {"folder": str(run.relative_to(ROOT)), "expected_eval": ev,
                                          "trained": (run / "model" / "done").exists()}
                 continue
-            epochs, best = run_info(run / "model")
+            epochs, best, val_fde = run_info(run / "model")
             block["configs"][key] = {"experts": n, "top_k": k, "rank": rank, "lora_dtype": m["dtype"],
                                      "params_total": total, "params_active": active,
-                                     "epochs": epochs, "best_epoch": best, **r}
+                                     "epochs": epochs, "best_epoch": best, "val_minFDE": val_fde, **r}
         if block["configs"]:
-            block["best"] = min(block["configs"], key=lambda k: block["configs"][k]["minFDE"])
-        out[prec] = block
+            cfgs = block["configs"]
+            # pick the config on VALIDATION (best val minFDE@5 from training), so the test numbers stay
+            # an unbiased estimate; the test-set pick is kept only for reference
+            with_val = [k for k in cfgs if cfgs[k]["val_minFDE"] is not None]
+            block["best"] = min(with_val, key=lambda k: cfgs[k]["val_minFDE"]) if with_val else None
+            block["best_by_test"] = min(cfgs, key=lambda k: cfgs[k]["minFDE"])
+        out[prec if method == "ptq" and prec in ("int8", "int4") else f"{method}_{prec}"] = block
     return out
 
 
@@ -112,7 +141,8 @@ def main(args):
                                  "split": "test (ground truth)", "bases": data}, indent=2) + "\n")
         print(f"\n== {f}")
         for prec, b in data.items():
-            print(f"  [{prec}] {len(b['configs'])} evaluated, {len(b['missing'])} missing | best {b['best']}")
+            print(f"  [{prec}] {len(b['configs'])} evaluated, {len(b['missing'])} missing | best (val) {b['best']}"
+                  f" | best (test, reference only) {b.get('best_by_test')}")
             print(f"  {'config':32} {'ep':>4} {'total':>8} {'active':>8} " + " ".join(f"{c:>11}" for c in COLS))
             for k, r in {**b["references"], **b["configs"]}.items():
                 ep = f"{r['best_epoch']}/{r['epochs']}" if r.get("epochs") else ""
