@@ -9,7 +9,7 @@ Points (per model):
                            finished_ckpt/alpha/distill_4_256_a0.5, finished_ckpt/3_gru/gru3_1L_256_a0.5
 
 Subcommands (from the repo root):
-    python latency_evals/eval/tradeoff.py time                     # latency now: GPU, batch 32, 10,000 calls/point
+    python latency_evals/eval/tradeoff.py time                     # latency now: GPU, batch 32 × K 20, 10,000 calls/point
     python latency_evals/eval/tradeoff.py plot                     # compile accuracy + latency → table + plot
     python latency_evals/eval/tradeoff.py plot --x minFDE          # same plot with minFDE on the x axis
     python latency_evals/eval/tradeoff.py time --device cpu --random_weights --synthetic --n_calls 100   # smoke test
@@ -18,8 +18,9 @@ Subcommands (from the repo root):
 - Uses the timing method and confidence intervals of latency_sweep.py: test windows already
   on the device, synchronized calls, 50 warmup calls, a batch-means 95% CI on the mean, and
   order-statistic CIs on p50/p99.
-- One call = euler_sample for 32 windows × 1 future, fp32, at the point's step count.
-- Writes latency_evals/results/tradeoff/latency/<model>_s<NN>_b32.{json,npy}.
+- One call = euler_sample for 32 windows × K futures (--n_samples, default 20 = the K the accuracy
+  is scored at), fp32, at the point's step count, the whole batch in one model call.
+- Writes latency_evals/results/tradeoff/latency/<model>_s<NN>_b32_k<K>.{json,npy}.
 - Resumable: partial timings are saved every 250 calls, and finished points are skipped.
 
 `plot` compiles accuracy from existing results (test split, K = 20 futures, metres):
@@ -107,13 +108,13 @@ def cmd_time(args):
     out_dir.mkdir(parents=True, exist_ok=True)
     settings = {k: getattr(args, k) for k in ("n_calls", "n_warmup", "batch_size", "synthetic",
                                               "random_weights", "ckpt", "n_blocks")}
-    settings.update(n_samples=1, amp=False)
+    settings.update(n_samples=args.n_samples, amp=False)
     print(f"Device: {ls.hw_key(hw)} | settings {settings}", flush=True)
 
     pools = {}
     for m in args.models:
         for steps in args.steps:
-            name = f"{m}_s{steps:02d}_b{args.batch_size}"
+            name = f"{m}_s{steps:02d}_b{args.batch_size}_k{args.n_samples}"
             res_path = out_dir / f"{name}.json"
             if res_path.exists():
                 prev = json.loads(res_path.read_text())
@@ -135,7 +136,7 @@ def cmd_time(args):
                 pools[key] = synthetic_windows(16 * args.batch_size, device) if args.synthetic \
                     else real_windows(args.nc_path, seed, args.n_calls * args.batch_size, device)
             obs, t_rel = pools[key]
-            targs = SimpleNamespace(n_samples=1, n_steps=steps, amp=False, n_warmup=args.n_warmup,
+            targs = SimpleNamespace(n_samples=args.n_samples, n_steps=steps, amp=False, n_warmup=args.n_warmup,
                                     n_calls=args.n_calls, save_every=args.save_every)
             meta = {"settings": settings, "hw": ls.hw_key(hw), "point": name}
             torch.manual_seed(0)
@@ -143,7 +144,7 @@ def cmd_time(args):
             times = ls.time_pair(model, obs, t_rel, device, args.batch_size, targs,
                                  out_dir / f"{name}.partial.npy", out_dir / f"{name}.partial.json", meta)
             summ = ls.summarize(times, args.batch_size, args.n_blocks)
-            res = {"model": m, "steps": steps, "folder": folder, "batch_size": args.batch_size,
+            res = {"model": m, "steps": steps, "folder": folder, "batch_size": args.batch_size, "n_samples": args.n_samples,
                    "params": sum(p.numel() for p in model.parameters()), "settings": settings,
                    "hardware": hw, "wall_s_last_link": round(time.time() - t0, 1), **summ}
             ls.atomic_write(out_dir / f"{name}.npy", lambda p: ls.save_npy(p, times.astype(np.float32)))
@@ -196,7 +197,7 @@ def cmd_plot(args):
     rows = []
     for m in MODELS:
         for steps in STEPS:
-            lp = lat_dir / f"{m}_s{steps:02d}_b{BATCH}.json"
+            lp = lat_dir / f"{m}_s{steps:02d}_b{BATCH}_k{args.n_samples}.json"
             lat = json.loads(lp.read_text()) if lp.exists() else None
             acc, src = accuracy(m, steps)
             rows.append({"model": m, "label": MODELS[m]["label"], "steps": steps, "folder": folder_for(m, steps),
@@ -215,9 +216,9 @@ def cmd_plot(args):
     # table
     hws = sorted({r["hardware"] for r in rows if r["hardware"]})
     fmt = lambda a: f"{a['mean']:.1f} ± {a['std']:.1f}" if a["std"] is not None else f"{a['mean']:.1f} (no std)"
-    lines = ["# Accuracy vs latency across step counts (batch 32)", "",
+    lines = [f"# Accuracy vs latency across step counts (batch {BATCH}, K = {args.n_samples})", "",
              f"Latency hardware: {', '.join(hws) or 'not timed yet'}. Accuracy: test split, K = 20, metres, "
-             "mean ± std over windows. Latency: ms per call of 32 windows × 1 future, mean [95% CI].", "",
+             f"mean ± std over windows. Latency: ms per call of {BATCH} windows × {args.n_samples} futures, mean [95% CI].", "",
              "| model | steps | minADE | minFDE | avgADE | avgFDE | ms/call [95% CI] | p50 | p99 | ms/window |",
              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in rows:
@@ -260,7 +261,7 @@ def cmd_plot(args):
                         color=INK_MUTED)
     ax.set_yscale("log")
     ax.set_xlabel(f"{args.x} (m, test split, K = 20; bars: 95% CI)")
-    ax.set_ylabel(f"latency per call, batch {BATCH} (ms, log scale; bars: 95% CI)")
+    ax.set_ylabel(f"latency per call, {BATCH} windows × {args.n_samples} futures (ms, log; bars: 95% CI)")
     ax.set_title(f"Accuracy vs latency across Euler step counts — {', '.join(hws) or 'latency not timed'}",
                  fontsize=10, loc="left")
     ax.grid(True, which="major", color=GRID, lw=0.8)
@@ -296,6 +297,7 @@ def main():
     t.add_argument("--models", nargs="+", default=list(MODELS), choices=list(MODELS))
     t.add_argument("--steps", nargs="+", type=int, default=list(STEPS))
     t.add_argument("--batch_size", type=int, default=BATCH)
+    t.add_argument("--n_samples", type=int, default=20, help="futures per window (K) in each timed call")
     t.add_argument("--n_calls", type=int, default=10000)
     t.add_argument("--n_warmup", type=int, default=50)
     t.add_argument("--n_blocks", type=int, default=50)
@@ -307,6 +309,7 @@ def main():
     t.add_argument("--nc_path", default=str(ROOT / "Data" / "trajectories_adsblol_seq86_stage2.nc"))
     pl = sub.add_parser("plot")
     pl.add_argument("--x", default="avgFDE", choices=METRICS)
+    pl.add_argument("--n_samples", type=int, default=20, help="K of the latency files to plot")
     args = p.parse_args()
     cmd_time(args) if args.cmd == "time" else cmd_plot(args)
 

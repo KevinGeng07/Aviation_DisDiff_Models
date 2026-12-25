@@ -80,7 +80,7 @@ WA_DIR = "results/eval/stage_6_precision/wa"
 A16_DIR = "results/eval/stage_6_precision/a16"
 
 
-def rows_for(name):
+def rows_for(name, ptq_only=False):
     """Accuracy rows of one model: (label, timed precision, accuracy file, variant key in it, weights
     folder or None = the stage 5 model). fp32 / fp16 / bf16 / fp8 keep label = prec; int8 / int4 weights
     are only reported with 16-bit (W8A16 / W4A16) or 8-bit activations, never with fp32 ones."""
@@ -100,7 +100,7 @@ def rows_for(name):
         v = "int8_mixed_wa_fp16" if w == "w8a8" else "int4_mixed_a8_fp16"
         out.append((f"{w}_mixed_qat", f"{w}_mixed", f"{WA_DIR}/qat_{w}_mixed_{run}_4step.json", v,
                     f"finished_ckpt/6_qat/{w}/qat_{w}_mixed_{run}/model"))
-    return out
+    return [r for r in out if r[4] is None] if ptq_only else out
 # categorical slots (dataviz reference palette); 6 hues can't all separate in a scatter, so every
 # point also gets its own marker shape and a text label
 COLORS = {"fp32": "#257de0", "fp16": "#00b894", "bf16": "#008a17", "fp8": "#f2a600", "int8": "#ee7fac",
@@ -167,9 +167,21 @@ def tf32_flags():
     return {"matmul": torch.backends.cuda.matmul.allow_tf32, "cudnn": torch.backends.cudnn.allow_tf32,
             "precision": torch.get_float32_matmul_precision()}
 
+MODE_TAGS = {"default": "", "reduce-overhead": "_ro"}     # torch.compile mode → file-name suffix
+
+
 def tag(args):
-    """Latency file suffix: b<batch>, plus _k<K> unless K = 1 (the earlier files keep their names)."""
-    return f"b{args.batch_size}" + ("" if args.n_samples == 1 else f"_k{args.n_samples}")
+    """Latency file suffix: b<batch>, plus _k<K> unless K = 1 (the earlier files keep their names), plus
+    _ro for --compile_mode reduce-overhead (CUDA graphs)."""
+    return (f"b{args.batch_size}" + ("" if args.n_samples == 1 else f"_k{args.n_samples}")
+            + MODE_TAGS[getattr(args, "compile_mode", "default")])
+
+
+def out_suffix(args):
+    """precision.md / .json / _tradeoff.png keep their names for the headline setting (batch 32, K 20,
+    default compile); any other setting gets its own files."""
+    s = "" if tag(args) == "b32_k20" else f"_{tag(args)}"
+    return s + ("_ptq" if getattr(args, "ptq_only", False) else "")
 
 
 def cmd_time(args):
@@ -182,6 +194,8 @@ def cmd_time(args):
     settings = {k: getattr(args, k) for k in ("n_calls", "n_warmup", "batch_size", "synthetic", "random_weights",
                                               "compile", "n_blocks", "group_size")}
     settings.update(n_samples=args.n_samples, n_steps=4)
+    if args.compile_mode != "default":              # key left out by default, so earlier files still match
+        settings["compile_mode"] = args.compile_mode
     print(f"Device: {ls.hw_key(hw)} | settings {settings}", flush=True)
     torch._dynamo.config.cache_size_limit = 64
 
@@ -224,9 +238,12 @@ def cmd_time(args):
                 path.write_text(json.dumps({"model": name, "precision": prec, "settings": settings, "hardware": hw,
                                             "available": False, "info": info}, indent=2))
                 continue
+            from torch._dynamo.utils import counters
+            skips0 = sum(counters["inductor"].get(k, 0) for k in ("cudagraph_skips",))
+            breaks0 = sum(counters["graph_break"].values())
             if compiled:
                 try:
-                    runner = torch.compile(runner)
+                    runner = torch.compile(runner, **({} if args.compile_mode == "default" else {"mode": args.compile_mode}))
                     with torch.no_grad():
                         runner(*probe)
                 except Exception as e:                              # noqa: BLE001
@@ -241,13 +258,21 @@ def cmd_time(args):
             times = ls.time_pair(runner, obs, t_rel, device, args.batch_size, targs,
                                  out_dir / f"{path.stem}.partial.npy", out_dir / f"{path.stem}.partial.json", meta)
             summ = ls.summarize(times, args.batch_size, args.n_blocks)
+            if compiled:
+                info["compile_mode"] = args.compile_mode
+                info["graph_breaks"] = sum(counters["graph_break"].values()) - breaks0
+                if args.compile_mode == "reduce-overhead":
+                    # > 0: inductor skipped CUDA-graph capture for (part of) this model, so the point
+                    # includes launch overhead the others don't (not a fair reduce-overhead point)
+                    info["cudagraph_skips"] = counters["inductor"].get("cudagraph_skips", 0) - skips0
             res = {"model": name, "precision": prec, "available": True, "settings": settings, "hardware": hw,
                    "info": info, "rewrite_check": eq, "wall_s": round(time.time() - t0, 1), **summ}
             ls.atomic_write(out_dir / f"{path.stem}.npy", lambda p: ls.save_npy(p, times.astype(np.float32)))
             ls.atomic_write(path, lambda p: p.write_text(json.dumps(res, indent=2)))
             (out_dir / f"{path.stem}.partial.npy").unlink(missing_ok=True)
             (out_dir / f"{path.stem}.partial.json").unlink(missing_ok=True)
-            print(f"  {info.get('backend')} | compiled {compiled} | quantized {info.get('quantized_fraction', 0):.1%} | "
+            print(f"  {info.get('backend')} | compiled {compiled} {args.compile_mode if compiled else ''} "
+                  f"(graph breaks {info.get('graph_breaks', '-')}, cudagraph skips {info.get('cudagraph_skips', '-')}) | quantized {info.get('quantized_fraction', 0):.1%} | "
                   f"mean {summ['mean_ms']:.3f} ms [{summ['mean_ci95'][0]:.3f}, {summ['mean_ci95'][1]:.3f}] | "
                   f"p99 {summ['p99_ms']:.3f}", flush=True)
             del runner
@@ -279,7 +304,7 @@ def cmd_crosscheck(args):
         fm, fs = ds.stats["feature_mean"], ds.stats["feature_std"]
         obs0 = next(iter(loader))
         probe = probe_inputs(obs0["obs"].to(device), obs0["t_rel"].to(device))
-        for label, prec, _, variant, folder in rows_for(name):
+        for label, prec, _, variant, folder in rows_for(name, args.ptq_only):
             if prec not in args.precisions:
                 continue
             key = f"{name}/{label}"
@@ -326,7 +351,7 @@ def cmd_plot(args):
             print(f"{accf} missing (run the stage 6 PTQ eval of the e20 model first); skipping {name}")
             continue
         base = lat_dir / f"{name}_fp32_original_{tag(args)}.json"
-        for label, prec, acc_path, variant, folder in rows_for(name):
+        for label, prec, acc_path, variant, folder in rows_for(name, args.ptq_only):
             accf = ROOT / acc_path
             acc = json.loads(accf.read_text()) if accf.exists() else {"results": {}}
             if variant not in acc["results"]:
@@ -355,11 +380,11 @@ def cmd_plot(args):
     if not rows:
         sys.exit("Nothing to plot")
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "precision.json").write_text(json.dumps(rows, indent=2))
+    (OUT / f"precision{out_suffix(args)}.json").write_text(json.dumps(rows, indent=2))
 
     hws = sorted({r["hardware"] for r in rows if r["hardware"]})
     lines = ["# Accuracy vs latency across precisions (4-step students, PTQ)", "",
-             f"Latency: {', '.join(hws) or 'not timed yet'}, batch {args.batch_size} × {args.n_samples} future(s), 4 Euler steps, "
+             f"Latency: {', '.join(hws) or 'not timed yet'}, batch {args.batch_size} × {args.n_samples} future(s), 4 Euler steps, torch.compile mode {args.compile_mode}, "
              "mean ms per call [95% CI]. Accuracy: test split, K = 20, mean ± std (fp8/int8/int4 = simulated "
              "weight-only PTQ; w8a8* / w4a8* = simulated weight + activation quantization, *_qat = QAT weights, "
              "timed with the same kernel as the PTQ row). Cross-check: real quantized model − simulated, "
@@ -382,7 +407,7 @@ def cmd_plot(args):
         if o:
             lines.append(f"- {MODELS[name]['label']}: original model (nn.MultiheadAttention / cuDNN GRU, eager) "
                          f"fp32 {o:.3f} ms/call; the plotted fp32 is the rewritten, compiled model.")
-    (OUT / "precision.md").write_text("\n".join(lines) + "\n")
+    (OUT / f"precision{out_suffix(args)}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
     import matplotlib
@@ -439,9 +464,10 @@ def cmd_plot(args):
              "GPU (plotted at fp32 latency).\n† the real kernel's accuracy differs by > 1% (see precision.md).   "
              "lower-left = better", fontsize=7.5, color=INK_MUTED)
     fig.tight_layout(rect=(0, 0.07, 1, 0.96))
-    png = OUT / ("precision_tradeoff.png" if args.x == "avgFDE" else f"precision_tradeoff_{args.x}.png")
+    png = OUT / (f"precision_tradeoff{out_suffix(args)}.png" if args.x == "avgFDE" else
+                 f"precision_tradeoff_{args.x}{out_suffix(args)}.png")
     fig.savefig(png, dpi=200)
-    print(f"\n→ {OUT / 'precision.md'}, precision.json, {png.name}")
+    print(f"\n→ {OUT / f'precision{out_suffix(args)}.md'}, precision{out_suffix(args)}.json, {png.name}")
 
 
 def main():
@@ -455,6 +481,8 @@ def main():
     common.add_argument("--nc_path", default=str(ROOT / "Data" / "trajectories_adsblol_seq86_stage2.nc"))
     common.add_argument("--synthetic", action="store_true")
     common.add_argument("--random_weights", action="store_true", help="smoke tests only")
+    common.add_argument("--ptq_only", action="store_true",
+                        help="crosscheck / plot: only the PTQ rows (no QAT weights); plot files get a _ptq suffix")
     c = sub.add_parser("check", parents=[common]); c.add_argument("--tol", type=float, default=1e-3)
     t = sub.add_parser("time", parents=[common])
     t.add_argument("--batch_size", type=int, default=32)
@@ -464,12 +492,16 @@ def main():
     t.add_argument("--n_blocks", type=int, default=50)
     t.add_argument("--save_every", type=int, default=500)
     t.add_argument("--compile", action=argparse.BooleanOptionalAction, default=True)
+    t.add_argument("--compile_mode", choices=list(MODE_TAGS), default="default",
+                   help="torch.compile mode; reduce-overhead = CUDA graphs (files *_ro.json)")
     t.add_argument("--tol", type=float, default=1e-3)
     x = sub.add_parser("crosscheck", parents=[common]); x.add_argument("--n_windows", type=int, default=2048)
     pl = sub.add_parser("plot")
+    pl.add_argument("--ptq_only", action="store_true", help="only the PTQ rows; files get a _ptq suffix")
     pl.add_argument("--x", default="avgFDE", choices=METRICS)
     pl.add_argument("--batch_size", type=int, default=32)
     pl.add_argument("--n_samples", type=int, default=20, help="K of the latency files to plot")
+    pl.add_argument("--compile_mode", choices=list(MODE_TAGS), default="default")
     args = p.parse_args()
     # true fp32 everywhere: on Ampere (A40) cuDNN's GRU and matmuls otherwise default to TF32, which
     # alone moves the original GRU3 by ~2e-3 and made the rewrite check fail on the first A40 run

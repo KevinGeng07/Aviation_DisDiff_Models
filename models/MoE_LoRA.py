@@ -95,15 +95,17 @@ class MoE_Gate(nn.Module):
     def forward(self, hidden_state):
         # the router always runs in fp32, also under fp16 autocast (fp16 eval rows, --half training):
         # autocast would make gate_linear's logits fp16 while the softmax comes back fp32, and
-        # scatter_ below rejects the mixed dtypes
+        # scatter_ below rejects the mixed dtypes. The weights are upcast too, so a model cast with
+        # .half() (precision_eval's fp16 row) routes in fp32 as well; for fp32 weights .float() is a no-op.
         with torch.autocast(device_type=hidden_state.device.type, enabled=False):
             return self._route(hidden_state.float())
 
     def _route(self, x):
-        clean = self.gate_linear(x)
+        clean = F.linear(x, self.gate_linear.weight.float())
         logits = clean
         if self.training:
-            logits = clean + torch.randn_like(clean) * F.softplus(self.noise_linear(x))
+            noise = F.linear(x, self.noise_linear.weight.float())
+            logits = clean + torch.randn_like(clean) * F.softplus(noise)
         vals, idx = torch.topk(logits, self.top_k, dim=-1)
         if self.top_k == 1:
             # Switch-style: the chosen expert's probability under the softmax over ALL experts. A

@@ -45,6 +45,8 @@ DRY=${DRY:-0}
 mkdir -p logs
 export EVAL_ARGS="--precisions fp32 fp16"     # read by stage7_lora.sh (--export=ALL)
 
+# a run counts as done only when its eval has both rows (the MoE fp16 row used to crash: re-eval those)
+has_rows() { python3 -c "import json,sys; r=json.load(open(sys.argv[1]))['results']; sys.exit(0 if all('accuracy' in r.get(v, {}) for v in ('fp32', 'fp16')) else 1)" "$1" 2>/dev/null; }
 n=0
 for A in $ARCHS; do
   if [ "$A" = gru3 ]; then
@@ -86,7 +88,7 @@ for A in $ARCHS; do
         CK=finished_ckpt/7_$T/$K/$A/$M; EV=results/eval/stage_7_$T/runs/$K
         for D in $DTYPES; do
           RUN=${PRE}_${D}_${W}_${M}_${A}
-          if [ -f "$CK/$RUN/model/done" ] && [ -f "$EV/${RUN}_4step.json" ]; then echo "done     $CK/$RUN"; continue; fi
+          if [ -f "$CK/$RUN/model/done" ] && has_rows "$EV/${RUN}_4step.json"; then echo "done     $CK/$RUN"; continue; fi
           if [ -n "$(squeue -h -u "$USER" -n "a16_$RUN" -o %i 2>/dev/null)" ]; then echo "queued   $CK/$RUN"; continue; fi
           n=$((n + 1))
           if [ "$DRY" = 1 ]; then echo "submit   $CK/$RUN"; continue; fi
