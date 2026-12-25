@@ -1,0 +1,11 @@
+
+== results/eval/stage_7_moelora/sweep_w4a16_e10/4_256.json
+  [qat_w4a16] 1 evaluated, 0 missing | best (val) plain_r144_fp16 | best (test, reference only) plain_r144_fp16
+  config                             ep    total   active      minADE      minFDE      avgFDE minFDE_turn
+  fp32 (no LoRA)                                                331.6       583.6      2481.9      1345.7
+  fp16 (no LoRA)                                                332.4       583.6      2482.3      1345.6
+  w4a16 PTQ (no LoRA)                                          1335.7      1143.4      3410.7      1591.8
+  w4a16 QAT (no LoRA)                                           416.3       601.7      2539.9      1362.4
+  plain_r144_fp16                  9/10  294,912  294,912       345.5       586.0      2495.3      1344.1
+
+== results/eval/stage_7_moelora/sweep_w4a16_e10/gru3.json

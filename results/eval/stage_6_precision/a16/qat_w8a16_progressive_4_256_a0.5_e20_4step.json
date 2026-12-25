@@ -1,0 +1,101 @@
+{
+  "model": "qat_w8a16_progressive_4_256_a0.5_e20_4step",
+  "folder": "finished_ckpt/6_qat/w8a16/qat_w8a16_progressive_4_256_a0.5_e20/model",
+  "settings": {
+    "ckpt": "best.pt",
+    "nc_path": "/global/scratch/users/kevingeng/aviation-bayen/data/trajectories_adsblol_seq86_stage2.nc",
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "group_size": 64,
+    "accuracy": {
+      "n_samples": 20,
+      "max_batches": null,
+      "turn_deg": 45.0
+    },
+    "latency": null,
+    "bf16_native": false
+  },
+  "steps": 4,
+  "params": 5016838,
+  "n_windows": 63016,
+  "n_turning": 15023,
+  "results": {
+    "fp32": {
+      "precision": "fp32",
+      "simulated": false,
+      "quantized_fraction": 0.0,
+      "size_mb": 19.137718200683594,
+      "accuracy": {
+        "minADE": 362.28308337924597,
+        "minFDE": 591.8746950954172,
+        "avgADE": 1076.6048433198018,
+        "avgFDE": 2494.9872201355606,
+        "minFDE_turn": 1355.8466024134088,
+        "avgFDE_turn": 4990.121466095737,
+        "minADE_std": 543.2931316325545,
+        "minADE_p1": 75.77377204895019,
+        "minADE_p99": 2566.513317871094,
+        "minFDE_std": 1170.1927272484443,
+        "minFDE_p1": 14.868868017196656,
+        "minFDE_p99": 5656.349877929682,
+        "avgADE_std": 1338.759628447204,
+        "avgFDE_std": 3187.4666950650208,
+        "minFDE_turn_std": 1821.1708780492384,
+        "avgFDE_turn_std": 4258.3573388586265
+      }
+    },
+    "fp16": {
+      "precision": "fp16",
+      "simulated": false,
+      "quantized_fraction": 1.0,
+      "size_mb": 9.568859100341797,
+      "accuracy": {
+        "minADE": 362.92042246091273,
+        "minFDE": 591.9243657178831,
+        "avgADE": 1077.203686737297,
+        "avgFDE": 2495.824861815848,
+        "minFDE_turn": 1355.7816088654297,
+        "avgFDE_turn": 4990.959538863326,
+        "minADE_std": 543.1184677968133,
+        "minADE_p1": 77.06087074279785,
+        "minADE_p99": 2569.6337890624923,
+        "minFDE_std": 1170.1987158226991,
+        "minFDE_p1": 14.275481033325196,
+        "minFDE_p99": 5654.204052734373,
+        "avgADE_std": 1338.7668457775565,
+        "avgFDE_std": 3187.5444198755044,
+        "minFDE_turn_std": 1820.9474277801003,
+        "avgFDE_turn_std": 4258.062975369988
+      }
+    },
+    "int8_fp16": {
+      "precision": "int8",
+      "simulated": true,
+      "scope": "all",
+      "rest": "fp16",
+      "activations": "fp16",
+      "quantized_tensors": 31,
+      "act_quant_layers": 0,
+      "quantized_fraction": 0.9934161717001825,
+      "size_mb": 4.849632263183594,
+      "int4_group_size": null,
+      "accuracy": {
+        "minADE": 336.42911536417836,
+        "minFDE": 585.7088346889332,
+        "avgADE": 1041.4398820215301,
+        "avgFDE": 2475.933366749119,
+        "minFDE_turn": 1349.8488187172247,
+        "avgFDE_turn": 4968.324872695201,
+        "minADE_std": 547.160066471838,
+        "minADE_p1": 52.76525402069092,
+        "minADE_p99": 2565.890283203125,
+        "minFDE_std": 1169.2304342364782,
+        "minFDE_p1": 14.318158197402955,
+        "minFDE_p99": 5629.297924804687,
+        "avgADE_std": 1340.7520247523282,
+        "avgFDE_std": 3182.1481973928835,
+        "minFDE_turn_std": 1820.497573027274,
+        "avgFDE_turn_std": 4253.290124655424
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+Traceback (most recent call last):
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/eval/precision_eval.py", line 371, in <module>
+    main()
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/eval/precision_eval.py", line 332, in main
+    acc, state["n_windows"], state["n_turning"] = evaluate(
+                                                  ^^^^^^^^^
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/eval/evaluate.py", line 227, in evaluate
+    preds, chunk = sample(model, obs, t_rel, n_samples, n_steps, device, chunk, amp)  # (K, B, 43, 6)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/eval/evaluate.py", line 195, in sample
+    return euler_sample(model, obs, t_rel, n_samples=n_samples, n_steps=n_steps,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/models/cfm.py", line 92, in euler_sample
+    v_pred = torch.cat([
+                       ^
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/models/cfm.py", line 93, in <listcomp>
+    model(obs_rep[i:i + chunk], x[i:i + chunk], t_tensor[i:i + chunk], trel_rep[i:i + chunk])
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/eval/precision_eval.py", line 138, in forward
+    return self.model(*args, **kwargs).float()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/models/Swi_DiT.py", line 217, in forward
+    tokens = block(tokens, cond, mask=self.attn_mask)                  # hint: self.attn_mask
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/models/Swi_DiT.py", line 109, in forward
+    x = x + self.ff(h)                     # hint: residual connection
+            ^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/models/MoE_LoRA.py", line 173, in forward
+    return self.base(hidden_state) + self.lora(hidden_state)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/models/MoE_LoRA.py", line 149, in forward
+    g = self.gate(hidden_state)                            # (..., E) fp32
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/models/MoE_LoRA.py", line 100, in forward
+    return self._route(hidden_state.float())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/models/MoE_LoRA.py", line 103, in _route
+    clean = self.gate_linear(x)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/home/users/kevingeng/.conda/envs/adsb/lib/python3.11/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: expected mat1 and mat2 to have the same dtype, but got: float != c10::Half

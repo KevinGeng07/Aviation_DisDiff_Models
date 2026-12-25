@@ -1,0 +1,8 @@
+{
+  "arch": "gru3",
+  "method": "ptq",
+  "lora": "moe",
+  "steps": 4,
+  "split": "test (ground truth)",
+  "bases": {}
+}
