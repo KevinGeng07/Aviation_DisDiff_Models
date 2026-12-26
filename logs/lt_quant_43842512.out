@@ -1,0 +1,419 @@
+name, driver_version, compute_cap
+NVIDIA A40, 580.196.11, 8.6
+torch 2.14.1+cu130 | torchao 0.14.1 | CUDA 13.0
+=== 1/4 rewrite check
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04/best.pt (epoch 18)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+swi_dit_4_256: replaced {'mha': 4, 'gru': 0} | velocity max |Δ| 2.49e-05 | 4-step sample max |Δ| 4.53e-06 (scale 4.04) → OK
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04/best.pt (epoch 18)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+gru3_1L_256: replaced {'mha': 3, 'gru': 1} | velocity max |Δ| 1.30e-05 | 4-step sample max |Δ| 2.98e-06 (scale 4.14) → OK
+=== 2/4 latency, batch 1, K 20, compile reduce-overhead
+Device: NVIDIA A40 | settings {'n_calls': 10000, 'n_warmup': 50, 'batch_size': 1, 'synthetic': False, 'random_weights': False, 'compile': True, 'n_blocks': 50, 'group_size': 64, 'n_samples': 20, 'n_steps': 4, 'compile_mode': 'reduce-overhead'}
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04/best.pt (epoch 18)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+
+=== swi_dit_4_256 | fp32 ===
+  8,720/10,000 calls | running mean 6.80 ms
+  10,000/10,000 calls | running mean 6.81 ms
+  pytorch fp32 | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 0.0% | mean 6.807 ms [6.795, 6.819] | p99 6.940
+
+=== swi_dit_4_256 | fp16 ===
+  10,000/10,000 calls | running mean 2.25 ms
+  fp16 weights + autocast | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 100.0% | mean 2.249 ms [2.249, 2.250] | p99 2.300
+
+=== swi_dit_4_256 | bf16 ===
+  10,000/10,000 calls | running mean 2.35 ms
+  bf16 weights + autocast | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 100.0% | mean 2.352 ms [2.352, 2.353] | p99 2.413
+
+=== swi_dit_4_256 | fp8 ===
+  no kernel: no native fp8 on this device (cuda, capability (8, 6); needs sm_89+, e.g. L40 / H100)
+
+=== swi_dit_4_256 | int4 ===
+  6,157/10,000 calls | running mean 9.66 ms
+  10,000/10,000 calls | running mean 9.67 ms
+  torchao 0.14.1 Int4WeightOnlyConfig(group_size=64, version=1) | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 99.3% | mean 9.667 ms [9.665, 9.668] | p99 9.748
+
+=== swi_dit_4_256 | w8a16 ===
+  10,000/10,000 calls | running mean 2.72 ms
+  torchao 0.14.1 Int8WeightOnlyConfig() | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 99.3% | mean 2.718 ms [2.717, 2.719] | p99 2.791
+
+=== swi_dit_4_256 | w8a16_mixed ===
+  10,000/10,000 calls | running mean 2.61 ms
+  torchao 0.14.1 Int8WeightOnlyConfig() | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 67.9% | mean 2.612 ms [2.611, 2.612] | p99 2.670
+
+=== swi_dit_4_256 | w8a8 ===
+  torch.compile failed (RuntimeError: self.size(0) needs to be greater than 16, but got 4); timing eager
+  355/10,000 calls | running mean 169.37 ms
+  709/10,000 calls | running mean 169.41 ms
+  1,063/10,000 calls | running mean 169.41 ms
+  1,417/10,000 calls | running mean 169.47 ms
+  1,769/10,000 calls | running mean 169.71 ms
+  2,123/10,000 calls | running mean 169.67 ms
+  2,477/10,000 calls | running mean 169.68 ms
+  2,831/10,000 calls | running mean 169.67 ms
+  3,186/10,000 calls | running mean 169.64 ms
+  3,540/10,000 calls | running mean 169.65 ms
+  3,894/10,000 calls | running mean 169.64 ms
+  4,248/10,000 calls | running mean 169.64 ms
+  4,602/10,000 calls | running mean 169.64 ms
+  4,956/10,000 calls | running mean 169.63 ms
+  5,310/10,000 calls | running mean 169.64 ms
+  5,664/10,000 calls | running mean 169.63 ms
+  6,018/10,000 calls | running mean 169.64 ms
+  6,370/10,000 calls | running mean 169.69 ms
+  6,724/10,000 calls | running mean 169.69 ms
+  7,078/10,000 calls | running mean 169.70 ms
+  7,432/10,000 calls | running mean 169.70 ms
+  7,786/10,000 calls | running mean 169.69 ms
+  8,140/10,000 calls | running mean 169.69 ms
+  8,494/10,000 calls | running mean 169.69 ms
+  8,848/10,000 calls | running mean 169.69 ms
+  9,202/10,000 calls | running mean 169.69 ms
+  9,556/10,000 calls | running mean 169.69 ms
+  9,910/10,000 calls | running mean 169.68 ms
+  10,000/10,000 calls | running mean 169.68 ms
+  torchao 0.14.1 Int8DynamicActivationInt8WeightConfig() | compiled False  (graph breaks -, cudagraph skips -) | quantized 99.3% | mean 169.681 ms [169.594, 169.768] | p99 171.865
+
+=== swi_dit_4_256 | w8a8_mixed ===
+  10,000/10,000 calls | running mean 2.61 ms
+  torchao 0.14.1 Int8DynamicActivationInt8WeightConfig() | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 67.9% | mean 2.607 ms [2.607, 2.608] | p99 2.670
+
+=== swi_dit_4_256 | w4a8_mixed ===
+  no kernel: no torchao config worked
+    Int8DynamicActivationInt4WeightConfig(group_size=64, MarlinQQQLayout) [torch.float16]: AssertionError: Unsupported groupsize = 64
+    Int8DynamicActivationInt4WeightConfig(group_size=64, MarlinQQQLayout) [torch.bfloat16]: AssertionError: Unsupported groupsize = 64
+
+=== swi_dit_4_256 | fp32_original ===
+  5,372/10,000 calls | running mean 11.09 ms
+  10,000/10,000 calls | running mean 11.11 ms
+  original model (nn.MultiheadAttention / cuDNN GRU), eager | compiled False  (graph breaks -, cudagraph skips -) | quantized 0.0% | mean 11.109 ms [11.088, 11.130] | p99 11.393
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04/best.pt (epoch 18)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+
+=== gru3_1L_256 | fp32 ===
+  4,859/10,000 calls | running mean 12.27 ms
+  9,716/10,000 calls | running mean 12.27 ms
+  10,000/10,000 calls | running mean 12.27 ms
+  pytorch fp32 | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 0.0% | mean 12.271 ms [12.270, 12.273] | p99 12.370
+
+=== gru3_1L_256 | fp16 ===
+  10,000/10,000 calls | running mean 5.54 ms
+  fp16 weights + autocast | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 100.0% | mean 5.538 ms [5.537, 5.539] | p99 5.583
+
+=== gru3_1L_256 | bf16 ===
+  9,654/10,000 calls | running mean 6.12 ms
+  10,000/10,000 calls | running mean 6.13 ms
+  bf16 weights + autocast | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 100.0% | mean 6.125 ms [6.124, 6.126] | p99 6.153
+
+=== gru3_1L_256 | fp8 ===
+  no kernel: no native fp8 on this device (cuda, capability (8, 6); needs sm_89+, e.g. L40 / H100)
+
+=== gru3_1L_256 | int4 ===
+  654/10,000 calls | running mean 91.79 ms
+  1,308/10,000 calls | running mean 91.79 ms
+  1,962/10,000 calls | running mean 91.78 ms
+  2,616/10,000 calls | running mean 91.78 ms
+  3,270/10,000 calls | running mean 91.78 ms
+  3,924/10,000 calls | running mean 91.78 ms
+  4,578/10,000 calls | running mean 91.78 ms
+  5,232/10,000 calls | running mean 91.78 ms
+  5,886/10,000 calls | running mean 91.77 ms
+  6,540/10,000 calls | running mean 91.77 ms
+  7,194/10,000 calls | running mean 91.77 ms
+  7,848/10,000 calls | running mean 91.77 ms
+  8,502/10,000 calls | running mean 91.77 ms
+  9,156/10,000 calls | running mean 91.77 ms
+  9,809/10,000 calls | running mean 91.77 ms
+  10,000/10,000 calls | running mean 91.77 ms
+  torchao 0.14.1 Int4WeightOnlyConfig(group_size=64, version=1) | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 99.3% | mean 91.773 ms [91.770, 91.776] | p99 91.880
+
+=== gru3_1L_256 | w8a16 ===
+  9,051/10,000 calls | running mean 6.53 ms
+  10,000/10,000 calls | running mean 6.53 ms
+  torchao 0.14.1 Int8WeightOnlyConfig() | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 99.3% | mean 6.535 ms [6.534, 6.535] | p99 6.548
+
+=== gru3_1L_256 | w8a16_mixed ===
+  9,189/10,000 calls | running mean 6.45 ms
+  10,000/10,000 calls | running mean 6.45 ms
+  torchao 0.14.1 Int8WeightOnlyConfig() | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 78.4% | mean 6.447 ms [6.446, 6.447] | p99 6.461
+
+=== gru3_1L_256 | w8a8 ===
+  torch.compile failed (RuntimeError: self.size(0) needs to be greater than 16, but got 4); timing eager
+  49/10,000 calls | running mean 1236.26 ms
+  98/10,000 calls | running mean 1237.56 ms
+  147/10,000 calls | running mean 1238.16 ms
+  196/10,000 calls | running mean 1237.61 ms
+  245/10,000 calls | running mean 1238.19 ms
+  294/10,000 calls | running mean 1238.55 ms
+  343/10,000 calls | running mean 1238.01 ms
+  392/10,000 calls | running mean 1238.27 ms
+  441/10,000 calls | running mean 1238.42 ms
+  490/10,000 calls | running mean 1238.06 ms
+  539/10,000 calls | running mean 1237.79 ms
+  588/10,000 calls | running mean 1237.84 ms
+  637/10,000 calls | running mean 1237.61 ms
+  686/10,000 calls | running mean 1237.70 ms
+  735/10,000 calls | running mean 1237.77 ms
+  784/10,000 calls | running mean 1237.58 ms
+  833/10,000 calls | running mean 1237.66 ms
+  882/10,000 calls | running mean 1237.70 ms
+  931/10,000 calls | running mean 1237.66 ms
+  980/10,000 calls | running mean 1237.54 ms
+  1,029/10,000 calls | running mean 1237.40 ms
+  1,078/10,000 calls | running mean 1237.39 ms
+  1,127/10,000 calls | running mean 1237.25 ms
+  1,176/10,000 calls | running mean 1237.26 ms
+  1,225/10,000 calls | running mean 1237.25 ms
+  1,274/10,000 calls | running mean 1237.07 ms
+  1,323/10,000 calls | running mean 1237.14 ms
+  1,372/10,000 calls | running mean 1237.16 ms
+  1,422/10,000 calls | running mean 1236.54 ms
+  1,471/10,000 calls | running mean 1236.29 ms
+  1,520/10,000 calls | running mean 1236.29 ms
+  1,569/10,000 calls | running mean 1236.26 ms
+  1,618/10,000 calls | running mean 1236.41 ms
+  1,667/10,000 calls | running mean 1236.53 ms
+  1,716/10,000 calls | running mean 1236.62 ms
+  1,765/10,000 calls | running mean 1236.63 ms
+  1,814/10,000 calls | running mean 1236.76 ms
+  1,863/10,000 calls | running mean 1236.84 ms
+  1,912/10,000 calls | running mean 1236.81 ms
+  1,961/10,000 calls | running mean 1236.79 ms
+  2,010/10,000 calls | running mean 1236.66 ms
+  2,059/10,000 calls | running mean 1236.52 ms
+  2,108/10,000 calls | running mean 1236.46 ms
+  2,157/10,000 calls | running mean 1236.68 ms
+  2,206/10,000 calls | running mean 1236.79 ms
+  2,255/10,000 calls | running mean 1237.03 ms
+  2,304/10,000 calls | running mean 1237.23 ms
+  2,353/10,000 calls | running mean 1237.34 ms
+  2,402/10,000 calls | running mean 1237.26 ms
+  2,451/10,000 calls | running mean 1237.18 ms
+  2,500/10,000 calls | running mean 1237.02 ms
+  2,549/10,000 calls | running mean 1236.88 ms
+  2,598/10,000 calls | running mean 1236.74 ms
+  2,647/10,000 calls | running mean 1236.89 ms
+  2,696/10,000 calls | running mean 1236.72 ms
+  2,745/10,000 calls | running mean 1236.62 ms
+  2,794/10,000 calls | running mean 1236.51 ms
+  2,843/10,000 calls | running mean 1236.56 ms
+  2,892/10,000 calls | running mean 1236.69 ms
+  2,941/10,000 calls | running mean 1236.79 ms
+  2,990/10,000 calls | running mean 1236.83 ms
+  3,039/10,000 calls | running mean 1236.93 ms
+  3,088/10,000 calls | running mean 1236.81 ms
+  3,137/10,000 calls | running mean 1236.61 ms
+  3,186/10,000 calls | running mean 1236.68 ms
+  3,235/10,000 calls | running mean 1236.74 ms
+  3,284/10,000 calls | running mean 1236.56 ms
+  3,333/10,000 calls | running mean 1236.61 ms
+  3,382/10,000 calls | running mean 1236.47 ms
+  3,432/10,000 calls | running mean 1236.23 ms
+  3,482/10,000 calls | running mean 1235.89 ms
+  3,532/10,000 calls | running mean 1235.55 ms
+  3,582/10,000 calls | running mean 1235.25 ms
+  3,632/10,000 calls | running mean 1234.89 ms
+  3,682/10,000 calls | running mean 1234.50 ms
+  3,732/10,000 calls | running mean 1234.09 ms
+  3,782/10,000 calls | running mean 1233.76 ms
+  3,832/10,000 calls | running mean 1233.49 ms
+  3,882/10,000 calls | running mean 1233.36 ms
+  3,932/10,000 calls | running mean 1233.23 ms
+  3,982/10,000 calls | running mean 1233.07 ms
+  4,032/10,000 calls | running mean 1232.87 ms
+  4,082/10,000 calls | running mean 1232.60 ms
+  4,132/10,000 calls | running mean 1232.30 ms
+  4,181/10,000 calls | running mean 1232.21 ms
+  4,231/10,000 calls | running mean 1232.12 ms
+  4,281/10,000 calls | running mean 1231.99 ms
+  4,330/10,000 calls | running mean 1231.93 ms
+  4,380/10,000 calls | running mean 1231.71 ms
+  4,430/10,000 calls | running mean 1231.44 ms
+  4,480/10,000 calls | running mean 1231.24 ms
+  4,530/10,000 calls | running mean 1231.01 ms
+  4,580/10,000 calls | running mean 1230.91 ms
+  4,630/10,000 calls | running mean 1230.79 ms
+  4,679/10,000 calls | running mean 1230.72 ms
+  4,729/10,000 calls | running mean 1230.65 ms
+  4,779/10,000 calls | running mean 1230.37 ms
+  4,829/10,000 calls | running mean 1230.07 ms
+  4,879/10,000 calls | running mean 1229.93 ms
+  4,929/10,000 calls | running mean 1229.75 ms
+  4,979/10,000 calls | running mean 1229.63 ms
+  5,029/10,000 calls | running mean 1229.46 ms
+  5,079/10,000 calls | running mean 1229.41 ms
+  5,129/10,000 calls | running mean 1229.32 ms
+  5,179/10,000 calls | running mean 1229.15 ms
+  5,229/10,000 calls | running mean 1228.98 ms
+  5,279/10,000 calls | running mean 1228.75 ms
+  5,330/10,000 calls | running mean 1228.42 ms
+  5,380/10,000 calls | running mean 1228.19 ms
+  5,431/10,000 calls | running mean 1227.86 ms
+  5,481/10,000 calls | running mean 1227.69 ms
+  5,531/10,000 calls | running mean 1227.52 ms
+  5,581/10,000 calls | running mean 1227.39 ms
+  5,631/10,000 calls | running mean 1227.21 ms
+  5,681/10,000 calls | running mean 1227.08 ms
+  5,731/10,000 calls | running mean 1226.94 ms
+  5,781/10,000 calls | running mean 1226.77 ms
+  5,831/10,000 calls | running mean 1226.62 ms
+  5,881/10,000 calls | running mean 1226.48 ms
+  5,931/10,000 calls | running mean 1226.34 ms
+  5,981/10,000 calls | running mean 1226.19 ms
+  6,031/10,000 calls | running mean 1226.13 ms
+  6,081/10,000 calls | running mean 1226.11 ms
+  6,131/10,000 calls | running mean 1225.96 ms
+  6,181/10,000 calls | running mean 1225.85 ms
+  6,231/10,000 calls | running mean 1225.73 ms
+  6,281/10,000 calls | running mean 1225.68 ms
+  6,331/10,000 calls | running mean 1225.55 ms
+  6,381/10,000 calls | running mean 1225.53 ms
+  6,431/10,000 calls | running mean 1225.41 ms
+  6,481/10,000 calls | running mean 1225.27 ms
+  6,531/10,000 calls | running mean 1225.12 ms
+  6,581/10,000 calls | running mean 1225.01 ms
+  6,631/10,000 calls | running mean 1224.87 ms
+  6,681/10,000 calls | running mean 1224.77 ms
+  6,731/10,000 calls | running mean 1224.66 ms
+  6,781/10,000 calls | running mean 1224.53 ms
+  6,831/10,000 calls | running mean 1224.42 ms
+  6,881/10,000 calls | running mean 1224.32 ms
+  6,931/10,000 calls | running mean 1224.22 ms
+  6,981/10,000 calls | running mean 1224.06 ms
+  7,031/10,000 calls | running mean 1223.88 ms
+  7,081/10,000 calls | running mean 1223.79 ms
+  7,131/10,000 calls | running mean 1223.77 ms
+  7,181/10,000 calls | running mean 1223.67 ms
+  7,231/10,000 calls | running mean 1223.67 ms
+  7,281/10,000 calls | running mean 1223.65 ms
+  7,331/10,000 calls | running mean 1223.64 ms
+  7,381/10,000 calls | running mean 1223.56 ms
+  7,431/10,000 calls | running mean 1223.55 ms
+  7,482/10,000 calls | running mean 1223.36 ms
+  7,532/10,000 calls | running mean 1223.22 ms
+  7,583/10,000 calls | running mean 1223.04 ms
+  7,633/10,000 calls | running mean 1222.89 ms
+  7,683/10,000 calls | running mean 1222.81 ms
+  7,733/10,000 calls | running mean 1222.74 ms
+  7,783/10,000 calls | running mean 1222.64 ms
+  7,833/10,000 calls | running mean 1222.57 ms
+  7,883/10,000 calls | running mean 1222.51 ms
+  7,933/10,000 calls | running mean 1222.45 ms
+  7,983/10,000 calls | running mean 1222.37 ms
+  8,033/10,000 calls | running mean 1222.29 ms
+  8,083/10,000 calls | running mean 1222.23 ms
+  8,133/10,000 calls | running mean 1222.22 ms
+  8,183/10,000 calls | running mean 1222.16 ms
+  8,233/10,000 calls | running mean 1222.09 ms
+  8,283/10,000 calls | running mean 1222.01 ms
+  8,333/10,000 calls | running mean 1221.95 ms
+  8,383/10,000 calls | running mean 1221.90 ms
+  8,433/10,000 calls | running mean 1221.91 ms
+  8,483/10,000 calls | running mean 1221.91 ms
+  8,533/10,000 calls | running mean 1221.87 ms
+  8,583/10,000 calls | running mean 1221.82 ms
+  8,633/10,000 calls | running mean 1221.81 ms
+  8,683/10,000 calls | running mean 1221.76 ms
+  8,733/10,000 calls | running mean 1221.72 ms
+  8,783/10,000 calls | running mean 1221.65 ms
+  8,833/10,000 calls | running mean 1221.61 ms
+  8,883/10,000 calls | running mean 1221.62 ms
+  8,933/10,000 calls | running mean 1221.63 ms
+  8,983/10,000 calls | running mean 1221.63 ms
+  9,033/10,000 calls | running mean 1221.64 ms
+  9,083/10,000 calls | running mean 1221.65 ms
+  9,133/10,000 calls | running mean 1221.64 ms
+  9,184/10,000 calls | running mean 1221.46 ms
+  9,234/10,000 calls | running mean 1221.37 ms
+  9,284/10,000 calls | running mean 1221.31 ms
+  9,334/10,000 calls | running mean 1221.27 ms
+  9,384/10,000 calls | running mean 1221.23 ms
+  9,434/10,000 calls | running mean 1221.19 ms
+  9,484/10,000 calls | running mean 1221.14 ms
+  9,534/10,000 calls | running mean 1221.12 ms
+  9,584/10,000 calls | running mean 1221.09 ms
+  9,634/10,000 calls | running mean 1221.03 ms
+  9,684/10,000 calls | running mean 1220.92 ms
+  9,735/10,000 calls | running mean 1220.79 ms
+  9,786/10,000 calls | running mean 1220.67 ms
+  9,837/10,000 calls | running mean 1220.47 ms
+  9,887/10,000 calls | running mean 1220.42 ms
+  9,937/10,000 calls | running mean 1220.38 ms
+  9,987/10,000 calls | running mean 1220.34 ms
+  10,000/10,000 calls | running mean 1220.32 ms
+  torchao 0.14.1 Int8DynamicActivationInt8WeightConfig() | compiled False  (graph breaks -, cudagraph skips -) | quantized 99.3% | mean 1220.323 ms [1216.740, 1223.906] | p99 1361.987
+
+=== gru3_1L_256 | w8a8_mixed ===
+  8,603/10,000 calls | running mean 6.87 ms
+  10,000/10,000 calls | running mean 6.87 ms
+  torchao 0.14.1 Int8DynamicActivationInt8WeightConfig() | compiled True reduce-overhead (graph breaks 0, cudagraph skips 0) | quantized 78.4% | mean 6.871 ms [6.870, 6.872] | p99 6.890
+
+=== gru3_1L_256 | w4a8_mixed ===
+  no kernel: no torchao config worked
+    Int8DynamicActivationInt4WeightConfig(group_size=64, MarlinQQQLayout) [torch.float16]: AssertionError: Unsupported groupsize = 64
+    Int8DynamicActivationInt4WeightConfig(group_size=64, MarlinQQQLayout) [torch.bfloat16]: AssertionError: Unsupported groupsize = 64
+
+=== gru3_1L_256 | fp32_original ===
+  4,097/10,000 calls | running mean 14.55 ms
+  8,192/10,000 calls | running mean 14.55 ms
+  10,000/10,000 calls | running mean 14.55 ms
+  original model (nn.MultiheadAttention / cuDNN GRU), eager | compiled False  (graph breaks -, cudagraph skips -) | quantized 0.0% | mean 14.546 ms [14.542, 14.551] | p99 14.627
+=== 3/4 cross-check
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04/best.pt (epoch 18)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+swi_dit_4_256/fp32: avgFDE sim 2552.1 real 2552.1 (Δ +0.0 [-0.0, +0.0]) | minFDE Δ -0.0 → consistent
+swi_dit_4_256/fp16: avgFDE sim 2552.3 real 2552.2 (Δ -0.1 [-0.2, +0.1]) | minFDE Δ +0.1 → consistent
+swi_dit_4_256/bf16: avgFDE sim 2575.1 real 2575.3 (Δ +0.2 [-1.0, +1.3]) | minFDE Δ -0.3 → consistent
+swi_dit_4_256/fp8: no kernel (no native fp8 on this device (cuda, capability (8, 6); needs sm_89+, e.g. L40 / H100))
+swi_dit_4_256/w8a16: avgFDE sim 2553.1 real 2562.3 (Δ +9.3 [+6.8, +11.7]) | minFDE Δ +8.2 → DIFFERENT
+swi_dit_4_256/w4a16: avgFDE sim 3456.5 real 2969.9 (Δ -486.6 [-530.0, -443.2]) | minFDE Δ -234.1 → DIFFERENT
+swi_dit_4_256/w8a16_mixed: avgFDE sim 2554.4 real 2552.9 (Δ -1.5 [-3.6, +0.6]) | minFDE Δ +0.3 → consistent
+swi_dit_4_256/w8a8: avgFDE sim 2655.3 real 2631.7 (Δ -23.7 [-29.6, -17.7]) | minFDE Δ -13.4 → DIFFERENT
+swi_dit_4_256/w8a8_mixed: avgFDE sim 2578.6 real 2577.5 (Δ -1.0 [-4.3, +2.2]) | minFDE Δ -2.5 → consistent
+swi_dit_4_256/w4a8_mixed: no kernel (no torchao config worked)
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04/best.pt (epoch 18)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+gru3_1L_256/fp32: avgFDE sim 2505.1 real 2505.1 (Δ -0.0 [-0.1, +0.0]) | minFDE Δ +0.2 → consistent
+gru3_1L_256/fp16: avgFDE sim 2505.8 real 2505.4 (Δ -0.3 [-1.1, +0.4]) | minFDE Δ -0.9 → consistent
+gru3_1L_256/bf16: avgFDE sim 2517.8 real 2545.5 (Δ +27.7 [+22.1, +33.2]) | minFDE Δ +24.2 → DIFFERENT
+gru3_1L_256/fp8: no kernel (no native fp8 on this device (cuda, capability (8, 6); needs sm_89+, e.g. L40 / H100))
+gru3_1L_256/w8a16: avgFDE sim 2515.9 real nan (Δ +nan [+nan, +nan]) | minFDE Δ +nan → DIFFERENT
+gru3_1L_256/w4a16: avgFDE sim 3679.4 real 2767.7 (Δ -911.7 [-956.9, -866.5]) | minFDE Δ -543.5 → DIFFERENT
+gru3_1L_256/w8a16_mixed: avgFDE sim 2513.2 real nan (Δ +nan [+nan, +nan]) | minFDE Δ +nan → DIFFERENT
+gru3_1L_256/w8a8: avgFDE sim 2584.8 real 2546.5 (Δ -38.3 [-44.0, -32.5]) | minFDE Δ -11.4 → DIFFERENT
+gru3_1L_256/w8a8_mixed: avgFDE sim 2545.1 real 2539.1 (Δ -6.1 [-9.2, -2.9]) | minFDE Δ -1.7 → consistent
+gru3_1L_256/w4a8_mixed: no kernel (no torchao config worked)
+=== 4/4 plot
+# Accuracy vs latency across precisions (4-step students, PTQ)
+
+Latency: NVIDIA A40, batch 1 × 20 future(s), 4 Euler steps, torch.compile mode reduce-overhead, mean ms per call [95% CI]. Accuracy: test split, K = 20, mean ± std (fp8/int8/int4 = simulated weight-only PTQ; w8a8* / w4a8* = simulated weight + activation quantization, *_qat = QAT weights, timed with the same kernel as the PTQ row). Cross-check: real quantized model − simulated, same 2,048 test windows.
+
+| model | precision | minADE | minFDE | avgADE | avgFDE | size MB | ms/call [95% CI] | backend | quantized | cross-check Δ avgFDE |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|---|
+| SWI_DiT 4_256 (4 steps) | fp32 | 331.6 ± 547 | 583.6 ± 1167 | 1041.1 ± 1341 | 2481.9 ± 3180 | 19.14 | 6.807 [6.795, 6.819] | pytorch fp32 | 0.0% | +0.0 m (+0.00%) |
+| SWI_DiT 4_256 (4 steps) | fp16 | 332.4 ± 546 | 583.6 ± 1167 | 1041.6 ± 1341 | 2482.3 ± 3179 | 9.57 | 2.249 [2.249, 2.250] | fp16 weights + autocast | 100.0% | -0.1 m (-0.00%) |
+| SWI_DiT 4_256 (4 steps) | bf16 | 371.3 ± 537 | 589.4 ± 1165 | 1073.6 ± 1334 | 2504.9 ± 3179 | 9.57 | 2.352 [2.352, 2.353] | bf16 weights + autocast | 100.0% | +0.2 m (+0.01%) |
+| SWI_DiT 4_256 (4 steps) | fp8* | 466.1 ± 527 | 617.2 ± 1159 | 1180.6 ± 1314 | 2572.9 ± 3148 | 4.91 | no kernel | no native fp8 on this device (cuda, capability (8, 6); needs sm_89+, e.g. L40 / H100) |  | – |
+| SWI_DiT 4_256 (4 steps) | w8a16* | 351.4 ± 543 | 585.8 ± 1167 | 1056.6 ± 1336 | 2481.8 ± 3177 | 4.85 | 2.718 [2.717, 2.719] | torchao 0.14.1 Int8WeightOnlyConfig() | 99.3% | +9.3 m (+0.36%) **differs** |
+| SWI_DiT 4_256 (4 steps) | w4a16* | 1335.7 ± 630 | 1143.4 ± 1234 | 2088.2 ± 1230 | 3410.7 ± 2961 | 2.59 | 9.667 [9.665, 9.668] | torchao 0.14.1 Int4WeightOnlyConfig(group_size=64, version=1) | 99.3% | -486.6 m (-14.08%) **differs** |
+| SWI_DiT 4_256 (4 steps) | w8a16_mixed* | 339.1 ± 545 | 584.7 ± 1167 | 1046.4 ± 1340 | 2484.4 ± 3179 | 6.34 | 2.612 [2.611, 2.612] | torchao 0.14.1 Int8WeightOnlyConfig() | 67.9% | -1.5 m (-0.06%) |
+| SWI_DiT 4_256 (4 steps) | w8a8* | 599.3 ± 503 | 622.4 ± 1151 | 1258.5 ± 1282 | 2583.8 ± 3122 | 4.91 | 169.681 [169.594, 169.768] | torchao 0.14.1 Int8DynamicActivationInt8WeightConfig() | 99.3% | -23.7 m (-0.89%) **differs** |
+| SWI_DiT 4_256 (4 steps) | w8a8_mixed* | 451.3 ± 522 | 588.7 ± 1163 | 1132.4 ± 1316 | 2509.8 ± 3168 | 6.34 | 2.607 [2.607, 2.608] | torchao 0.14.1 Int8DynamicActivationInt8WeightConfig() | 67.9% | -1.0 m (-0.04%) |
+| SWI_DiT 4_256 (4 steps) | w4a8_mixed* | 844.6 ± 515 | 926.0 ± 1193 | 1510.9 ± 1259 | 3023.8 ± 3048 | 4.80 | no kernel | no torchao config worked |  | – |
+| GRU3 1L_256 (4 steps) | fp32 | 329.0 ± 548 | 573.6 ± 1172 | 1019.6 ± 1324 | 2430.4 ± 3145 | 19.14 | 12.271 [12.270, 12.273] | pytorch fp32 | 0.0% | -0.0 m (-0.00%) |
+| GRU3 1L_256 (4 steps) | fp16 | 330.3 ± 548 | 574.0 ± 1172 | 1020.5 ± 1324 | 2430.8 ± 3145 | 9.57 | 5.538 [5.537, 5.539] | fp16 weights + autocast | 100.0% | -0.3 m (-0.01%) |
+| GRU3 1L_256 (4 steps) | bf16 | 364.7 ± 540 | 576.3 ± 1170 | 1046.3 ± 1317 | 2443.0 ± 3141 | 9.57 | 6.125 [6.124, 6.126] | bf16 weights + autocast | 100.0% | +27.7 m (+1.10%) **differs** |
+| GRU3 1L_256 (4 steps) | fp8* | 454.0 ± 524 | 606.6 ± 1165 | 1135.6 ± 1296 | 2497.3 ± 3119 | 4.91 | no kernel | no native fp8 on this device (cuda, capability (8, 6); needs sm_89+, e.g. L40 / H100) |  | – |
+| GRU3 1L_256 (4 steps) | w8a16* | 351.3 ± 544 | 576.8 ± 1172 | 1044.5 ± 1319 | 2441.7 ± 3147 | 4.85 | 6.535 [6.534, 6.535] | torchao 0.14.1 Int8WeightOnlyConfig() | 99.3% | +nan m (+nan%) **differs** |
+| GRU3 1L_256 (4 steps) | w4a16* | 1423.4 ± 615 | 1218.4 ± 1353 | 2222.1 ± 1307 | 3604.4 ± 3101 | 2.59 | 91.773 [91.770, 91.776] | torchao 0.14.1 Int4WeightOnlyConfig(group_size=64, version=1) | 99.3% | -911.7 m (-24.78%) **differs** |
+| GRU3 1L_256 (4 steps) | w8a16_mixed* | 337.8 ± 546 | 576.1 ± 1171 | 1028.8 ± 1322 | 2439.7 ± 3145 | 5.84 | 6.447 [6.446, 6.447] | torchao 0.14.1 Int8WeightOnlyConfig() | 78.4% | +nan m (+nan%) **differs** |
+| GRU3 1L_256 (4 steps) | w8a8* | 545.7 ± 508 | 591.2 ± 1161 | 1195.5 ± 1276 | 2509.5 ± 3109 | 4.91 | 1220.323 [1216.740, 1223.906] | torchao 0.14.1 Int8DynamicActivationInt8WeightConfig() | 99.3% | -38.3 m (-1.48%) **differs** |
+| GRU3 1L_256 (4 steps) | w8a8_mixed* | 444.1 ± 523 | 580.2 ± 1166 | 1109.8 ± 1300 | 2473.7 ± 3131 | 5.84 | 6.871 [6.870, 6.872] | torchao 0.14.1 Int8DynamicActivationInt8WeightConfig() | 78.4% | -6.1 m (-0.24%) |
+| GRU3 1L_256 (4 steps) | w4a8_mixed* | 847.7 ± 505 | 709.2 ± 1198 | 1499.8 ± 1241 | 2708.2 ± 3069 | 4.06 | no kernel | no torchao config worked |  | – |
+
+\* accuracy of simulated quantization (eval/precision_eval.py); latency of the real kernel.
+- SWI_DiT 4_256 (4 steps): original model (nn.MultiheadAttention / cuDNN GRU, eager) fp32 11.109 ms/call; the plotted fp32 is the rewritten, compiled model.
+- GRU3 1L_256 (4 steps): original model (nn.MultiheadAttention / cuDNN GRU, eager) fp32 14.546 ms/call; the plotted fp32 is the rewritten, compiled model.
+
+→ /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/latency_evals/results/quant/precision_b1_k20_ro_ptq.md, precision_b1_k20_ro_ptq.json, precision_tradeoff_b1_k20_ro_ptq.png

@@ -42,6 +42,30 @@
         "minFDE_turn_std": 1800.4297567699516,
         "avgFDE_turn_std": 4240.789451070528
       }
+    },
+    "fp16": {
+      "precision": "fp16",
+      "simulated": false,
+      "quantized_fraction": 1.0,
+      "size_mb": 9.768077850341797,
+      "accuracy": {
+        "minADE": 410.5793676469567,
+        "minFDE": 590.3077469908436,
+        "avgADE": 1104.287362906841,
+        "avgFDE": 2516.7659947597635,
+        "minFDE_turn": 1340.8190493408154,
+        "avgFDE_turn": 4983.147088786777,
+        "minADE_std": 530.9501974339431,
+        "minADE_p1": 140.8469223022461,
+        "minADE_p99": 2616.186669921872,
+        "minFDE_std": 1158.1991264487328,
+        "minFDE_p1": 16.90678997039795,
+        "minFDE_p99": 5526.6388671874965,
+        "avgADE_std": 1328.4020909320197,
+        "avgFDE_std": 3170.9264242314757,
+        "minFDE_turn_std": 1800.2193751212742,
+        "avgFDE_turn_std": 4241.200713420572
+      }
     }
   }
 }

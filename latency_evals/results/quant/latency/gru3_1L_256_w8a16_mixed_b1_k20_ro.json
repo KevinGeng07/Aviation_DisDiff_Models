@@ -1,0 +1,80 @@
+{
+  "model": "gru3_1L_256",
+  "precision": "w8a16_mixed",
+  "available": true,
+  "settings": {
+    "n_calls": 10000,
+    "n_warmup": 50,
+    "batch_size": 1,
+    "synthetic": false,
+    "random_weights": false,
+    "compile": true,
+    "n_blocks": 50,
+    "group_size": 64,
+    "n_samples": 20,
+    "n_steps": 4,
+    "compile_mode": "reduce-overhead"
+  },
+  "hardware": {
+    "host": "n0211.savio3",
+    "cpu": "AMD EPYC 7313P 16-Core Processor",
+    "torch": "2.14.1+cu130",
+    "slurm_job": "43842512",
+    "gpu": "NVIDIA A40",
+    "cuda": "13.0"
+  },
+  "info": {
+    "precision": "w8a16_mixed",
+    "backend": "torchao 0.14.1 Int8WeightOnlyConfig()",
+    "compute_dtype": "fp16",
+    "quantized_layers": 22,
+    "quantized_fraction": 0.7837925003757347,
+    "failed_configs": [],
+    "compiled": true,
+    "compile_mode": "reduce-overhead",
+    "graph_breaks": 0,
+    "cudagraph_skips": 0
+  },
+  "rewrite_check": {
+    "velocity_max_abs": 1.2993812561035156e-05,
+    "sample_max_abs": 2.9802322387695312e-06,
+    "sample_scale": 4.144133567810059
+  },
+  "wall_s": 350.9,
+  "calls": 10000,
+  "mean_ms": 6.446736217103899,
+  "mean_ci95": [
+    6.446054682787698,
+    6.4474177514201
+  ],
+  "iid_ci95_halfwidth": 0.00013165875369670487,
+  "std_ms": 0.006717283351872697,
+  "min_ms": 6.3708198722451925,
+  "max_ms": 6.552342092618346,
+  "lag1_autocorr": -0.07979701073346687,
+  "ms_per_window": 6.446736217103899,
+  "ms_per_window_ci95": [
+    6.446054682787698,
+    6.4474177514201
+  ],
+  "windows_per_s": 155.11725101251858,
+  "windows_per_s_ci95": [
+    155.10085410236388,
+    155.13365138992805
+  ],
+  "p50_ms": 6.446545012295246,
+  "p50_ci95": [
+    6.446375045925379,
+    6.4467149786651134
+  ],
+  "p90_ms": 6.4540541265159845,
+  "p90_ci95": [
+    6.45388406701386,
+    6.454214919358492
+  ],
+  "p99_ms": 6.460753076244146,
+  "p99_ci95": [
+    6.460050819441676,
+    6.461597979068756
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "model": "gru3_1L_256",
+  "precision": "fp32",
+  "available": true,
+  "settings": {
+    "n_calls": 10000,
+    "n_warmup": 50,
+    "batch_size": 1,
+    "synthetic": false,
+    "random_weights": false,
+    "compile": true,
+    "n_blocks": 50,
+    "group_size": 64,
+    "n_samples": 20,
+    "n_steps": 4,
+    "compile_mode": "reduce-overhead"
+  },
+  "hardware": {
+    "host": "n0211.savio3",
+    "cpu": "AMD EPYC 7313P 16-Core Processor",
+    "torch": "2.14.1+cu130",
+    "slurm_job": "43842512",
+    "gpu": "NVIDIA A40",
+    "cuda": "13.0"
+  },
+  "info": {
+    "precision": "fp32",
+    "backend": "pytorch fp32",
+    "quantized_fraction": 0.0,
+    "compiled": true,
+    "compile_mode": "reduce-overhead",
+    "graph_breaks": 0,
+    "cudagraph_skips": 0
+  },
+  "rewrite_check": {
+    "velocity_max_abs": 1.2993812561035156e-05,
+    "sample_max_abs": 2.9802322387695312e-06,
+    "sample_scale": 4.144133567810059
+  },
+  "wall_s": 327.3,
+  "calls": 10000,
+  "mean_ms": 12.271491822879762,
+  "mean_ci95": [
+    12.27016736445501,
+    12.272816281304513
+  ],
+  "iid_ci95_halfwidth": 0.0005398487740624666,
+  "std_ms": 0.02754330479910544,
+  "min_ms": 12.1806759852916,
+  "max_ms": 12.947113020345569,
+  "lag1_autocorr": 0.07417971130521682,
+  "ms_per_window": 12.271491822879762,
+  "ms_per_window_ci95": [
+    12.27016736445501,
+    12.272816281304513
+  ],
+  "windows_per_s": 81.48968474521863,
+  "windows_per_s_ci95": [
+    81.48089053718867,
+    81.49848085176593
+  ],
+  "p50_ms": 12.26671994663775,
+  "p50_ci95": [
+    12.266549980267882,
+    12.266920180991292
+  ],
+  "p90_ms": 12.280375929549336,
+  "p90_ci95": [
+    12.279874878004193,
+    12.281057890504599
+  ],
+  "p99_ms": 12.370229267980903,
+  "p99_ci95": [
+    12.368564959615469,
+    12.372923083603382
+  ]
+}

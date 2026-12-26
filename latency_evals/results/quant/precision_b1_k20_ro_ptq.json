@@ -1,0 +1,2034 @@
+[
+  {
+    "model": "swi_dit_4_256",
+    "label": "SWI_DiT 4_256 (4 steps)",
+    "precision": "fp32",
+    "timed_precision": "fp32",
+    "weights": "PTQ",
+    "variant": "fp32",
+    "accuracy_file": "results/eval/stage_6_precision/wa/runs/progressive_4_256_a0.5_e20_4step.json",
+    "accuracy_simulated": false,
+    "size_mb": 19.137718200683594,
+    "accuracy": {
+      "minADE": {
+        "mean": 331.57687799837043,
+        "std": 546.7480080674247,
+        "n": 63016,
+        "ci95": [
+          327.3079594881002,
+          335.84579650864066
+        ]
+      },
+      "minFDE": {
+        "mean": 583.6176547827387,
+        "std": 1167.1023813885274,
+        "n": 63016,
+        "ci95": [
+          574.5051113700968,
+          592.7301981953806
+        ]
+      },
+      "avgADE": {
+        "mean": 1041.0538812501488,
+        "std": 1341.3556154968371,
+        "n": 63016,
+        "ci95": [
+          1030.580797249186,
+          1051.5269652511117
+        ]
+      },
+      "avgFDE": {
+        "mean": 2481.8705813553306,
+        "std": 3179.74395839027,
+        "n": 63016,
+        "ci95": [
+          2457.043663576751,
+          2506.6974991339102
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 6.807067455141805,
+      "mean_ci95": [
+        6.794654039605647,
+        6.819480870677963
+      ],
+      "p50_ms": 6.810339051298797,
+      "p99_ms": 6.939747636206448,
+      "ms_per_window": 6.807067455141805,
+      "lag1_autocorr": 0.7688818498939165
+    },
+    "backend": "pytorch fp32",
+    "quantized_fraction_real": 0.0,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "pytorch fp32",
+      "n": 2048,
+      "minADE": {
+        "simulated": 328.4965515136719,
+        "real": 328.4964904785156,
+        "diff": -8.006952702999115e-05,
+        "diff_ci95": [
+          -0.00014116353122517467,
+          -1.897551555885002e-05
+        ],
+        "rel_diff": -2.4374540430471825e-07
+      },
+      "minFDE": {
+        "simulated": 563.380615234375,
+        "real": 563.3804931640625,
+        "diff": -0.00015275063924491405,
+        "diff_ci95": [
+          -0.00039421027759090066,
+          8.870898454915732e-05
+        ],
+        "rel_diff": -2.711322224513424e-07
+      },
+      "avgADE": {
+        "simulated": 1076.1142578125,
+        "real": 1076.1141357421875,
+        "diff": -9.934231638908386e-05,
+        "diff_ci95": [
+          -0.00014351523714140058,
+          -5.5169399274745956e-05
+        ],
+        "rel_diff": -9.231577280388592e-08
+      },
+      "avgFDE": {
+        "simulated": 2552.08251953125,
+        "real": 2552.08251953125,
+        "diff": 5.0373375415802e-05,
+        "diff_ci95": [
+          -3.6362856917548925e-05,
+          0.00013710960047319531
+        ],
+        "rel_diff": 1.973814534039775e-08
+      },
+      "consistent": true
+    },
+    "fp32_original_ms": 11.108938551694155
+  },
+  {
+    "model": "swi_dit_4_256",
+    "label": "SWI_DiT 4_256 (4 steps)",
+    "precision": "fp16",
+    "timed_precision": "fp16",
+    "weights": "PTQ",
+    "variant": "fp16",
+    "accuracy_file": "results/eval/stage_6_precision/wa/runs/progressive_4_256_a0.5_e20_4step.json",
+    "accuracy_simulated": false,
+    "size_mb": 9.568859100341797,
+    "accuracy": {
+      "minADE": {
+        "mean": 332.43988355573885,
+        "std": 546.411875243747,
+        "n": 63016,
+        "ci95": [
+          328.1735895152641,
+          336.7061775962136
+        ]
+      },
+      "minFDE": {
+        "mean": 583.6495576272296,
+        "std": 1166.9784366802337,
+        "n": 63016,
+        "ci95": [
+          574.5379819544818,
+          592.7611332999774
+        ]
+      },
+      "avgADE": {
+        "mean": 1041.6188972902219,
+        "std": 1341.0784803686283,
+        "n": 63016,
+        "ci95": [
+          1031.1479771147528,
+          1052.0898174656909
+        ]
+      },
+      "avgFDE": {
+        "mean": 2482.3020667618143,
+        "std": 3179.369274560913,
+        "n": 63016,
+        "ci95": [
+          2457.478074452941,
+          2507.1260590706875
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 2.249375711660832,
+      "mean_ci95": [
+        2.248834164646908,
+        2.2499172586747562
+      ],
+      "p50_ms": 2.2477739257737994,
+      "p99_ms": 2.300006819423288,
+      "ms_per_window": 2.249375711660832,
+      "lag1_autocorr": 0.014603857551040112
+    },
+    "backend": "fp16 weights + autocast",
+    "quantized_fraction_real": 1.0,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "fp16 weights + autocast",
+      "n": 2048,
+      "minADE": {
+        "simulated": 329.46844482421875,
+        "real": 329.4251403808594,
+        "diff": -0.043328240513801575,
+        "diff_ci95": [
+          -0.12969709932804108,
+          0.04304061830043793
+        ],
+        "rel_diff": -0.00013150952872820199
+      },
+      "minFDE": {
+        "simulated": 563.4391479492188,
+        "real": 563.5804443359375,
+        "diff": 0.14129939675331116,
+        "diff_ci95": [
+          -0.3755269944667816,
+          0.6581257581710815
+        ],
+        "rel_diff": 0.00025078022736124694
+      },
+      "avgADE": {
+        "simulated": 1076.6390380859375,
+        "real": 1076.607666015625,
+        "diff": -0.03143976628780365,
+        "diff_ci95": [
+          -0.0701514184474945,
+          0.0072718895971775055
+        ],
+        "rel_diff": -2.9201770303188823e-05
+      },
+      "avgFDE": {
+        "simulated": 2552.2548828125,
+        "real": 2552.18701171875,
+        "diff": -0.06767289340496063,
+        "diff_ci95": [
+          -0.20057088136672974,
+          0.06522509455680847
+        ],
+        "rel_diff": -2.6514942874200642e-05
+      },
+      "consistent": true
+    },
+    "fp32_original_ms": 11.108938551694155
+  },
+  {
+    "model": "swi_dit_4_256",
+    "label": "SWI_DiT 4_256 (4 steps)",
+    "precision": "bf16",
+    "timed_precision": "bf16",
+    "weights": "PTQ",
+    "variant": "bf16",
+    "accuracy_file": "results/eval/stage_6_precision/wa/runs/progressive_4_256_a0.5_e20_4step.json",
+    "accuracy_simulated": false,
+    "size_mb": 9.568859100341797,
+    "accuracy": {
+      "minADE": {
+        "mean": 371.3165461264302,
+        "std": 537.0588490111384,
+        "n": 63016,
+        "ci95": [
+          367.12327897626375,
+          375.5098132765966
+        ]
+      },
+      "minFDE": {
+        "mean": 589.4068988617474,
+        "std": 1164.5691664354974,
+        "n": 63016,
+        "ci95": [
+          580.3141343747603,
+          598.4996633487345
+        ]
+      },
+      "avgADE": {
+        "mean": 1073.5666892572422,
+        "std": 1334.2634144181454,
+        "n": 63016,
+        "ci95": [
+          1063.1489799956776,
+          1083.9843985188068
+        ]
+      },
+      "avgFDE": {
+        "mean": 2504.9494745754055,
+        "std": 3178.720824011952,
+        "n": 63016,
+        "ci95": [
+          2480.1305452617526,
+          2529.7684038890584
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 2.3524883270962165,
+      "mean_ci95": [
+        2.351901799142974,
+        2.353074855049459
+      ],
+      "p50_ms": 2.350691007450223,
+      "p99_ms": 2.413154784590006,
+      "ms_per_window": 2.3524883270962165,
+      "lag1_autocorr": -0.01775453191223397
+    },
+    "backend": "bf16 weights + autocast",
+    "quantized_fraction_real": 1.0,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "bf16 weights + autocast",
+      "n": 2048,
+      "minADE": {
+        "simulated": 367.9690856933594,
+        "real": 368.016357421875,
+        "diff": 0.04726850986480713,
+        "diff_ci95": [
+          -0.5342201590538025,
+          0.6287571787834167
+        ],
+        "rel_diff": 0.00012845783203374594
+      },
+      "minFDE": {
+        "simulated": 569.6134643554688,
+        "real": 569.2987060546875,
+        "diff": -0.314769983291626,
+        "diff_ci95": [
+          -3.7432374954223633,
+          3.1136975288391113
+        ],
+        "rel_diff": -0.0005526027525775135
+      },
+      "avgADE": {
+        "simulated": 1108.880859375,
+        "real": 1109.11376953125,
+        "diff": 0.23291808366775513,
+        "diff_ci95": [
+          -0.13630777597427368,
+          0.6021439433097839
+        ],
+        "rel_diff": 0.00021004788868594915
+      },
+      "avgFDE": {
+        "simulated": 2575.0966796875,
+        "real": 2575.2607421875,
+        "diff": 0.16406145691871643,
+        "diff_ci95": [
+          -0.9752248525619507,
+          1.3033477067947388
+        ],
+        "rel_diff": 6.371079507516697e-05
+      },
+      "consistent": true
+    },
+    "fp32_original_ms": 11.108938551694155
+  },
+  {
+    "model": "swi_dit_4_256",
+    "label": "SWI_DiT 4_256 (4 steps)",
+    "precision": "fp8",
+    "timed_precision": "fp8",
+    "weights": "PTQ",
+    "variant": "fp8",
+    "accuracy_file": "results/eval/stage_6_precision/wa/runs/progressive_4_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 4.912631988525391,
+    "accuracy": {
+      "minADE": {
+        "mean": 466.120948697553,
+        "std": 526.9183664826887,
+        "n": 63016,
+        "ci95": [
+          462.00685676692103,
+          470.23504062818495
+        ]
+      },
+      "minFDE": {
+        "mean": 617.2493016406547,
+        "std": 1158.552971853129,
+        "n": 63016,
+        "ci95": [
+          608.2035106113393,
+          626.2950926699701
+        ]
+      },
+      "avgADE": {
+        "mean": 1180.5656513883876,
+        "std": 1314.133176586538,
+        "n": 63016,
+        "ci95": [
+          1170.3051157125105,
+          1190.8261870642646
+        ]
+      },
+      "avgFDE": {
+        "mean": 2572.9264236339777,
+        "std": 3148.4307872876016,
+        "n": 63016,
+        "ci95": [
+          2548.3439939445416,
+          2597.508853323414
+        ]
+      }
+    },
+    "latency_status": "no kernel",
+    "latency": null,
+    "backend": "no native fp8 on this device (cuda, capability (8, 6); needs sm_89+, e.g. L40 / H100)",
+    "quantized_fraction_real": null,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": false,
+      "info": {
+        "precision": "fp8",
+        "error": "no native fp8 on this device (cuda, capability (8, 6); needs sm_89+, e.g. L40 / H100)"
+      }
+    },
+    "fp32_original_ms": 11.108938551694155
+  },
+  {
+    "model": "swi_dit_4_256",
+    "label": "SWI_DiT 4_256 (4 steps)",
+    "precision": "w8a16",
+    "timed_precision": "w8a16",
+    "weights": "PTQ",
+    "variant": "int8_fp16",
+    "accuracy_file": "results/eval/stage_6_precision/a16/progressive_4_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 4.849632263183594,
+    "accuracy": {
+      "minADE": {
+        "mean": 351.4312762737093,
+        "std": 542.7955178600063,
+        "n": 63016,
+        "ci95": [
+          347.193218156818,
+          355.66933439060057
+        ]
+      },
+      "minFDE": {
+        "mean": 585.7922574041215,
+        "std": 1166.9388684927465,
+        "n": 63016,
+        "ci95": [
+          576.680990673273,
+          594.9035241349701
+        ]
+      },
+      "avgADE": {
+        "mean": 1056.6139580064487,
+        "std": 1335.682221760988,
+        "n": 63016,
+        "ci95": [
+          1046.1851709305365,
+          1067.0427450823609
+        ]
+      },
+      "avgFDE": {
+        "mean": 2481.7658792756997,
+        "std": 3176.6054921188384,
+        "n": 63016,
+        "ci95": [
+          2456.963466125509,
+          2506.5682924258904
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 2.718202392058447,
+      "mean_ci95": [
+        2.7171813190746223,
+        2.7192234650422713
+      ],
+      "p50_ms": 2.716501010581851,
+      "p99_ms": 2.790713096037507,
+      "ms_per_window": 2.718202392058447,
+      "lag1_autocorr": 0.08325462302894326
+    },
+    "backend": "torchao 0.14.1 Int8WeightOnlyConfig()",
+    "quantized_fraction_real": 0.9934161717001825,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8WeightOnlyConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 349.31146240234375,
+        "real": 359.9429931640625,
+        "diff": 10.631549835205078,
+        "diff_ci95": [
+          9.018715858459473,
+          12.244383811950684
+        ],
+        "rel_diff": 0.030435731634497643
+      },
+      "minFDE": {
+        "simulated": 566.7972412109375,
+        "real": 574.9647216796875,
+        "diff": 8.167444229125977,
+        "diff_ci95": [
+          4.276297569274902,
+          12.05859088897705
+        ],
+        "rel_diff": 0.014409816823899746
+      },
+      "avgADE": {
+        "simulated": 1092.321533203125,
+        "real": 1103.6435546875,
+        "diff": 11.322086334228516,
+        "diff_ci95": [
+          9.897029876708984,
+          12.747142791748047
+        ],
+        "rel_diff": 0.010365159250795841
+      },
+      "avgFDE": {
+        "simulated": 2553.06103515625,
+        "real": 2562.3388671875,
+        "diff": 9.277914047241211,
+        "diff_ci95": [
+          6.8119916915893555,
+          11.743836402893066
+        ],
+        "rel_diff": 0.0036340353544801474
+      },
+      "consistent": false
+    },
+    "fp32_original_ms": 11.108938551694155
+  },
+  {
+    "model": "swi_dit_4_256",
+    "label": "SWI_DiT 4_256 (4 steps)",
+    "precision": "w4a16",
+    "timed_precision": "int4",
+    "weights": "PTQ",
+    "variant": "int4_fp16",
+    "accuracy_file": "results/eval/stage_6_precision/a16/progressive_4_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 2.5884361267089844,
+    "accuracy": {
+      "minADE": {
+        "mean": 1335.7175963991288,
+        "std": 629.7016895797727,
+        "n": 63016,
+        "ci95": [
+          1330.800989188986,
+          1340.6342036092715
+        ]
+      },
+      "minFDE": {
+        "mean": 1143.3634890345309,
+        "std": 1233.854755989433,
+        "n": 63016,
+        "ci95": [
+          1133.7297540613645,
+          1152.9972240076972
+        ]
+      },
+      "avgADE": {
+        "mean": 2088.235848398125,
+        "std": 1229.6444564903745,
+        "n": 63016,
+        "ci95": [
+          2078.634986750879,
+          2097.8367100453715
+        ]
+      },
+      "avgFDE": {
+        "mean": 3410.6666369949694,
+        "std": 2960.9467230263062,
+        "n": 63016,
+        "ci95": [
+          3387.548052039298,
+          3433.785221950641
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 9.666571724857203,
+      "mean_ci95": [
+        9.664849848426725,
+        9.668293601287681
+      ],
+      "p50_ms": 9.661458083428442,
+      "p99_ms": 9.748394843190908,
+      "ms_per_window": 9.666571724857203,
+      "lag1_autocorr": 0.4539253388789476
+    },
+    "backend": "torchao 0.14.1 Int4WeightOnlyConfig(group_size=64, version=1)",
+    "quantized_fraction_real": 0.992803833809264,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int4WeightOnlyConfig(group_size=64, version=1)",
+      "n": 2048,
+      "minADE": {
+        "simulated": 1316.9674072265625,
+        "real": 792.8968505859375,
+        "diff": -524.0706176757812,
+        "diff_ci95": [
+          -546.2434692382812,
+          -501.89776611328125
+        ],
+        "rel_diff": -0.3979374170303345
+      },
+      "minFDE": {
+        "simulated": 1104.6236572265625,
+        "real": 870.564208984375,
+        "diff": -234.05938720703125,
+        "diff_ci95": [
+          -271.4545593261719,
+          -196.66421508789062
+        ],
+        "rel_diff": -0.21189062297344208
+      },
+      "avgADE": {
+        "simulated": 2110.888427734375,
+        "real": 1506.085693359375,
+        "diff": -604.8026123046875,
+        "diff_ci95": [
+          -630.2169189453125,
+          -579.3883056640625
+        ],
+        "rel_diff": -0.2865156829357147
+      },
+      "avgFDE": {
+        "simulated": 3456.505615234375,
+        "real": 2969.94140625,
+        "diff": -486.5642395019531,
+        "diff_ci95": [
+          -529.9712524414062,
+          -443.1572570800781
+        ],
+        "rel_diff": -0.1407676637172699
+      },
+      "consistent": false
+    },
+    "fp32_original_ms": 11.108938551694155
+  },
+  {
+    "model": "swi_dit_4_256",
+    "label": "SWI_DiT 4_256 (4 steps)",
+    "precision": "w8a16_mixed",
+    "timed_precision": "w8a16_mixed",
+    "weights": "PTQ",
+    "variant": "int8_mixed_fp16",
+    "accuracy_file": "results/eval/stage_6_precision/wa/progressive_4_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 6.340343475341797,
+    "accuracy": {
+      "minADE": {
+        "mean": 339.12643003736156,
+        "std": 545.0579625738609,
+        "n": 63016,
+        "ci95": [
+          334.8707071243029,
+          343.3821529504202
+        ]
+      },
+      "minFDE": {
+        "mean": 584.743075977232,
+        "std": 1167.2009392538903,
+        "n": 63016,
+        "ci95": [
+          575.6297630409895,
+          593.8563889134746
+        ]
+      },
+      "avgADE": {
+        "mean": 1046.4458389659967,
+        "std": 1339.8582126074557,
+        "n": 63016,
+        "ci95": [
+          1035.9844464404803,
+          1056.9072314915131
+        ]
+      },
+      "avgFDE": {
+        "mean": 2484.397079957868,
+        "std": 3179.212979520762,
+        "n": 63016,
+        "ci95": [
+          2459.5743079749586,
+          2509.219851940777
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 2.6116679264232516,
+      "mean_ci95": [
+        2.6113893998815767,
+        2.6119464529649266
+      ],
+      "p50_ms": 2.6107081212103367,
+      "p99_ms": 2.6701489882543683,
+      "ms_per_window": 2.6116679264232516,
+      "lag1_autocorr": -0.013977194222355705
+    },
+    "backend": "torchao 0.14.1 Int8WeightOnlyConfig()",
+    "quantized_fraction_real": 0.67928683365897,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8WeightOnlyConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 335.3085021972656,
+        "real": 336.7867431640625,
+        "diff": 1.4782838821411133,
+        "diff_ci95": [
+          0.21022510528564453,
+          2.746342658996582
+        ],
+        "rel_diff": 0.004408727865666151
+      },
+      "minFDE": {
+        "simulated": 564.2044067382812,
+        "real": 564.4818725585938,
+        "diff": 0.27748721837997437,
+        "diff_ci95": [
+          -3.0881989002227783,
+          3.6431734561920166
+        ],
+        "rel_diff": 0.0004918203921988606
+      },
+      "avgADE": {
+        "simulated": 1081.337890625,
+        "real": 1080.927734375,
+        "diff": -0.4101989269256592,
+        "diff_ci95": [
+          -1.4517278671264648,
+          0.6313300132751465
+        ],
+        "rel_diff": -0.0003793438954744488
+      },
+      "avgFDE": {
+        "simulated": 2554.38427734375,
+        "real": 2552.8955078125,
+        "diff": -1.4888648986816406,
+        "diff_ci95": [
+          -3.5894081592559814,
+          0.6116783618927002
+        ],
+        "rel_diff": -0.0005828664288856089
+      },
+      "consistent": true
+    },
+    "fp32_original_ms": 11.108938551694155
+  },
+  {
+    "model": "swi_dit_4_256",
+    "label": "SWI_DiT 4_256 (4 steps)",
+    "precision": "w8a8",
+    "timed_precision": "w8a8",
+    "weights": "PTQ",
+    "variant": "int8_wa",
+    "accuracy_file": "results/eval/stage_6_precision/wa/progressive_4_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 4.912631988525391,
+    "accuracy": {
+      "minADE": {
+        "mean": 599.3271859713703,
+        "std": 503.2853228667933,
+        "n": 63016,
+        "ci95": [
+          595.3976169577994,
+          603.2567549849413
+        ]
+      },
+      "minFDE": {
+        "mean": 622.359901837926,
+        "std": 1150.6720261950818,
+        "n": 63016,
+        "ci95": [
+          613.3756439359411,
+          631.344159739911
+        ]
+      },
+      "avgADE": {
+        "mean": 1258.5145246470142,
+        "std": 1281.9264497339382,
+        "n": 63016,
+        "ci95": [
+          1248.5054537965918,
+          1268.5235954974366
+        ]
+      },
+      "avgFDE": {
+        "mean": 2583.8248540673203,
+        "std": 3121.9698093076377,
+        "n": 63016,
+        "ci95": [
+          2559.449027341282,
+          2608.2006807933585
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 169.68059031784068,
+      "mean_ci95": [
+        169.59364521293412,
+        169.76753542274724
+      ],
+      "p50_ms": 169.6476750075817,
+      "p99_ms": 171.8646252527833,
+      "ms_per_window": 169.68059031784068,
+      "lag1_autocorr": 0.7127313798896289
+    },
+    "backend": "torchao 0.14.1 Int8DynamicActivationInt8WeightConfig()",
+    "quantized_fraction_real": 0.992803833809264,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8DynamicActivationInt8WeightConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 594.6846923828125,
+        "real": 541.8824462890625,
+        "diff": -52.80231475830078,
+        "diff_ci95": [
+          -55.39063262939453,
+          -50.21399688720703
+        ],
+        "rel_diff": -0.08879043906927109
+      },
+      "minFDE": {
+        "simulated": 609.2781372070312,
+        "real": 595.8372802734375,
+        "diff": -13.44084644317627,
+        "diff_ci95": [
+          -22.35458755493164,
+          -4.527104377746582
+        ],
+        "rel_diff": -0.022060280665755272
+      },
+      "avgADE": {
+        "simulated": 1291.8773193359375,
+        "real": 1245.3018798828125,
+        "diff": -46.575477600097656,
+        "diff_ci95": [
+          -49.22214889526367,
+          -43.92880630493164
+        ],
+        "rel_diff": -0.036052554845809937
+      },
+      "avgFDE": {
+        "simulated": 2655.32080078125,
+        "real": 2631.6611328125,
+        "diff": -23.659564971923828,
+        "diff_ci95": [
+          -29.619035720825195,
+          -17.70009422302246
+        ],
+        "rel_diff": -0.00891024712473154
+      },
+      "consistent": false
+    },
+    "fp32_original_ms": 11.108938551694155
+  },
+  {
+    "model": "swi_dit_4_256",
+    "label": "SWI_DiT 4_256 (4 steps)",
+    "precision": "w8a8_mixed",
+    "timed_precision": "w8a8_mixed",
+    "weights": "PTQ",
+    "variant": "int8_mixed_wa_fp16",
+    "accuracy_file": "results/eval/stage_6_precision/wa/progressive_4_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 6.340343475341797,
+    "accuracy": {
+      "minADE": {
+        "mean": 451.29767889429866,
+        "std": 521.6391656717672,
+        "n": 63016,
+        "ci95": [
+          447.224806095202,
+          455.3705516933953
+        ]
+      },
+      "minFDE": {
+        "mean": 588.7313252103137,
+        "std": 1163.3922851225075,
+        "n": 63016,
+        "ci95": [
+          579.6477496190286,
+          597.8149008015988
+        ]
+      },
+      "avgADE": {
+        "mean": 1132.3923332095221,
+        "std": 1315.7865509009764,
+        "n": 63016,
+        "ci95": [
+          1122.1188882589681,
+          1142.6657781600761
+        ]
+      },
+      "avgFDE": {
+        "mean": 2509.8051569368295,
+        "std": 3167.714588015888,
+        "n": 63016,
+        "ci95": [
+          2485.072162503375,
+          2534.538151370284
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 2.607275112834759,
+      "mean_ci95": [
+        2.6068530435096298,
+        2.607697182159888
+      ],
+      "p50_ms": 2.6060999371111393,
+      "p99_ms": 2.6704006223008037,
+      "ms_per_window": 2.607275112834759,
+      "lag1_autocorr": 0.013174828799815437
+    },
+    "backend": "torchao 0.14.1 Int8DynamicActivationInt8WeightConfig()",
+    "quantized_fraction_real": 0.67928683365897,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8DynamicActivationInt8WeightConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 447.173828125,
+        "real": 447.8507080078125,
+        "diff": 0.6768618822097778,
+        "diff_ci95": [
+          -0.9109498262405396,
+          2.2646737098693848
+        ],
+        "rel_diff": 0.001513643772341311
+      },
+      "minFDE": {
+        "simulated": 568.7171020507812,
+        "real": 566.182861328125,
+        "diff": -2.5342507362365723,
+        "diff_ci95": [
+          -8.866532325744629,
+          3.7980308532714844
+        ],
+        "rel_diff": -0.004456083290278912
+      },
+      "avgADE": {
+        "simulated": 1165.847900390625,
+        "real": 1165.736572265625,
+        "diff": -0.11119771003723145,
+        "diff_ci95": [
+          -1.4942915439605713,
+          1.2718961238861084
+        ],
+        "rel_diff": -9.537926234770566e-05
+      },
+      "avgFDE": {
+        "simulated": 2578.572509765625,
+        "real": 2577.533935546875,
+        "diff": -1.038595199584961,
+        "diff_ci95": [
+          -4.309390068054199,
+          2.2321999073028564
+        ],
+        "rel_diff": -0.000402779143769294
+      },
+      "consistent": true
+    },
+    "fp32_original_ms": 11.108938551694155
+  },
+  {
+    "model": "swi_dit_4_256",
+    "label": "SWI_DiT 4_256 (4 steps)",
+    "precision": "w4a8_mixed",
+    "timed_precision": "w4a8_mixed",
+    "weights": "PTQ",
+    "variant": "int4_mixed_a8_fp16",
+    "accuracy_file": "results/eval/stage_6_precision/wa/progressive_4_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 4.795421600341797,
+    "accuracy": {
+      "minADE": {
+        "mean": 844.6286481620243,
+        "std": 515.0350291348758,
+        "n": 63016,
+        "ci95": [
+          840.6073393746674,
+          848.6499569493812
+        ]
+      },
+      "minFDE": {
+        "mean": 925.971039194163,
+        "std": 1193.379892684808,
+        "n": 63016,
+        "ci95": [
+          916.6533252958104,
+          935.2887530925157
+        ]
+      },
+      "avgADE": {
+        "mean": 1510.9444642531262,
+        "std": 1258.5789032511743,
+        "n": 63016,
+        "ci95": [
+          1501.117687205112,
+          1520.7712413011404
+        ]
+      },
+      "avgFDE": {
+        "mean": 3023.8334845019517,
+        "std": 3048.287685638992,
+        "n": 63016,
+        "ci95": [
+          3000.032955677257,
+          3047.6340133266463
+        ]
+      }
+    },
+    "latency_status": "no kernel",
+    "latency": null,
+    "backend": "no torchao config worked",
+    "quantized_fraction_real": null,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": false,
+      "info": {
+        "precision": "w4a8_mixed",
+        "error": "no torchao config worked",
+        "failed_configs": [
+          "Int8DynamicActivationInt4WeightConfig(group_size=64, MarlinQQQLayout) [torch.float16]: AssertionError: Unsupported groupsize = 64",
+          "Int8DynamicActivationInt4WeightConfig(group_size=64, MarlinQQQLayout) [torch.bfloat16]: AssertionError: Unsupported groupsize = 64"
+        ]
+      }
+    },
+    "fp32_original_ms": 11.108938551694155
+  },
+  {
+    "model": "gru3_1L_256",
+    "label": "GRU3 1L_256 (4 steps)",
+    "precision": "fp32",
+    "timed_precision": "fp32",
+    "weights": "PTQ",
+    "variant": "fp32",
+    "accuracy_file": "results/eval/stage_6_precision/wa/runs/progressive_gru3_1L_256_a0.5_e20_4step.json",
+    "accuracy_simulated": false,
+    "size_mb": 19.137718200683594,
+    "accuracy": {
+      "minADE": {
+        "mean": 329.0110686252425,
+        "std": 548.2991165736157,
+        "n": 63016,
+        "ci95": [
+          324.7300393149039,
+          333.2920979355811
+        ]
+      },
+      "minFDE": {
+        "mean": 573.6033407097256,
+        "std": 1171.9639302689786,
+        "n": 63016,
+        "ci95": [
+          564.4528391231203,
+          582.7538422963308
+        ]
+      },
+      "avgADE": {
+        "mean": 1019.5597883870763,
+        "std": 1323.9794988434558,
+        "n": 63016,
+        "ci95": [
+          1009.2223742466774,
+          1029.8972025274752
+        ]
+      },
+      "avgFDE": {
+        "mean": 2430.390135045068,
+        "std": 3144.8661891083316,
+        "n": 63016,
+        "ci95": [
+          2405.835537151861,
+          2454.9447329382747
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 12.271491822879762,
+      "mean_ci95": [
+        12.27016736445501,
+        12.272816281304513
+      ],
+      "p50_ms": 12.26671994663775,
+      "p99_ms": 12.370229267980903,
+      "ms_per_window": 12.271491822879762,
+      "lag1_autocorr": 0.07417971130521682
+    },
+    "backend": "pytorch fp32",
+    "quantized_fraction_real": 0.0,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "pytorch fp32",
+      "n": 2048,
+      "minADE": {
+        "simulated": 331.5396728515625,
+        "real": 331.5428466796875,
+        "diff": 0.003180304542183876,
+        "diff_ci95": [
+          -0.0294088963419199,
+          0.0357695072889328
+        ],
+        "rel_diff": 9.59253065957455e-06
+      },
+      "minFDE": {
+        "simulated": 573.726806640625,
+        "real": 573.8785400390625,
+        "diff": 0.151741161942482,
+        "diff_ci95": [
+          0.010104730725288391,
+          0.2933775782585144
+        ],
+        "rel_diff": 0.0002644833002705127
+      },
+      "avgADE": {
+        "simulated": 1058.4696044921875,
+        "real": 1058.47021484375,
+        "diff": 0.0006231293082237244,
+        "diff_ci95": [
+          -0.021122660487890244,
+          0.022368919104337692
+        ],
+        "rel_diff": 5.887077918487194e-07
+      },
+      "avgFDE": {
+        "simulated": 2505.125,
+        "real": 2505.094970703125,
+        "diff": -0.029922977089881897,
+        "diff_ci95": [
+          -0.08001819252967834,
+          0.02017224207520485
+        ],
+        "rel_diff": -1.1944704056077171e-05
+      },
+      "consistent": true
+    },
+    "fp32_original_ms": 14.546020347462036
+  },
+  {
+    "model": "gru3_1L_256",
+    "label": "GRU3 1L_256 (4 steps)",
+    "precision": "fp16",
+    "timed_precision": "fp16",
+    "weights": "PTQ",
+    "variant": "fp16",
+    "accuracy_file": "results/eval/stage_6_precision/wa/runs/progressive_gru3_1L_256_a0.5_e20_4step.json",
+    "accuracy_simulated": false,
+    "size_mb": 9.568859100341797,
+    "accuracy": {
+      "minADE": {
+        "mean": 330.3357682024084,
+        "std": 547.95471043187,
+        "n": 63016,
+        "ci95": [
+          326.0574279585718,
+          334.61410844624504
+        ]
+      },
+      "minFDE": {
+        "mean": 573.9503119433457,
+        "std": 1171.634948853831,
+        "n": 63016,
+        "ci95": [
+          564.8023789895144,
+          583.098244897177
+        ]
+      },
+      "avgADE": {
+        "mean": 1020.4992605424615,
+        "std": 1323.596758907757,
+        "n": 63016,
+        "ci95": [
+          1010.1648347725221,
+          1030.8336863124007
+        ]
+      },
+      "avgFDE": {
+        "mean": 2430.7756048563065,
+        "std": 3144.6277682548684,
+        "n": 63016,
+        "ci95": [
+          2406.2228685139044,
+          2455.3283411987086
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 5.537786120478995,
+      "mean_ci95": [
+        5.536961347905375,
+        5.538610893052615
+      ],
+      "p50_ms": 5.53667196072638,
+      "p99_ms": 5.583473483566195,
+      "ms_per_window": 5.537786120478995,
+      "lag1_autocorr": 0.013164277033357841
+    },
+    "backend": "fp16 weights + autocast",
+    "quantized_fraction_real": 1.0,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "fp16 weights + autocast",
+      "n": 2048,
+      "minADE": {
+        "simulated": 333.1309814453125,
+        "real": 332.21502685546875,
+        "diff": -0.9159793257713318,
+        "diff_ci95": [
+          -1.3749799728393555,
+          -0.4569786489009857
+        ],
+        "rel_diff": -0.0027496071998029947
+      },
+      "minFDE": {
+        "simulated": 574.645263671875,
+        "real": 573.7628173828125,
+        "diff": -0.88239586353302,
+        "diff_ci95": [
+          -2.175065755844116,
+          0.41027402877807617
+        ],
+        "rel_diff": -0.0015355488285422325
+      },
+      "avgADE": {
+        "simulated": 1059.243408203125,
+        "real": 1058.985595703125,
+        "diff": -0.2578697204589844,
+        "diff_ci95": [
+          -0.6068841218948364,
+          0.09114468097686768
+        ],
+        "rel_diff": -0.00024344708072021604
+      },
+      "avgFDE": {
+        "simulated": 2505.75,
+        "real": 2505.427978515625,
+        "diff": -0.32194048166275024,
+        "diff_ci95": [
+          -1.0613993406295776,
+          0.41751837730407715
+        ],
+        "rel_diff": -0.0001284806930925697
+      },
+      "consistent": true
+    },
+    "fp32_original_ms": 14.546020347462036
+  },
+  {
+    "model": "gru3_1L_256",
+    "label": "GRU3 1L_256 (4 steps)",
+    "precision": "bf16",
+    "timed_precision": "bf16",
+    "weights": "PTQ",
+    "variant": "bf16",
+    "accuracy_file": "results/eval/stage_6_precision/wa/runs/progressive_gru3_1L_256_a0.5_e20_4step.json",
+    "accuracy_simulated": false,
+    "size_mb": 9.568859100341797,
+    "accuracy": {
+      "minADE": {
+        "mean": 364.7125251656697,
+        "std": 539.7072540649857,
+        "n": 63016,
+        "ci95": [
+          360.4985797044894,
+          368.92647062685006
+        ]
+      },
+      "minFDE": {
+        "mean": 576.2998881391482,
+        "std": 1170.1448468292936,
+        "n": 63016,
+        "ci95": [
+          567.1635896568117,
+          585.4361866214846
+        ]
+      },
+      "avgADE": {
+        "mean": 1046.3261852334626,
+        "std": 1316.6378978518992,
+        "n": 63016,
+        "ci95": [
+          1036.0460931059572,
+          1056.606277360968
+        ]
+      },
+      "avgFDE": {
+        "mean": 2442.96088406615,
+        "std": 3140.8891518695127,
+        "n": 63016,
+        "ci95": [
+          2418.4373382255053,
+          2467.4844299067945
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 6.125238654366695,
+      "mean_ci95": [
+        6.12411543046373,
+        6.126361878269659
+      ],
+      "p50_ms": 6.1241870280355215,
+      "p99_ms": 6.152534221764654,
+      "ms_per_window": 6.125238654366695,
+      "lag1_autocorr": 0.09245734002657015
+    },
+    "backend": "bf16 weights + autocast",
+    "quantized_fraction_real": 1.0,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "bf16 weights + autocast",
+      "n": 2048,
+      "minADE": {
+        "simulated": 366.94671630859375,
+        "real": 379.20867919921875,
+        "diff": 12.262005805969238,
+        "diff_ci95": [
+          10.016648292541504,
+          14.507363319396973
+        ],
+        "rel_diff": 0.03341631218791008
+      },
+      "minFDE": {
+        "simulated": 577.8506469726562,
+        "real": 602.0203857421875,
+        "diff": 24.16977882385254,
+        "diff_ci95": [
+          17.208581924438477,
+          31.1309757232666
+        ],
+        "rel_diff": 0.04182703420519829
+      },
+      "avgADE": {
+        "simulated": 1084.8115234375,
+        "real": 1099.7464599609375,
+        "diff": 14.934850692749023,
+        "diff_ci95": [
+          12.611068725585938,
+          17.25863265991211
+        ],
+        "rel_diff": 0.01376723125576973
+      },
+      "avgFDE": {
+        "simulated": 2517.8369140625,
+        "real": 2545.49609375,
+        "diff": 27.659015655517578,
+        "diff_ci95": [
+          22.135761260986328,
+          33.18227005004883
+        ],
+        "rel_diff": 0.010985229164361954
+      },
+      "consistent": false
+    },
+    "fp32_original_ms": 14.546020347462036
+  },
+  {
+    "model": "gru3_1L_256",
+    "label": "GRU3 1L_256 (4 steps)",
+    "precision": "fp8",
+    "timed_precision": "fp8",
+    "weights": "PTQ",
+    "variant": "fp8",
+    "accuracy_file": "results/eval/stage_6_precision/wa/runs/progressive_gru3_1L_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 4.912631988525391,
+    "accuracy": {
+      "minADE": {
+        "mean": 453.98778802518905,
+        "std": 523.9314566592815,
+        "n": 63016,
+        "ci95": [
+          449.89701739512975,
+          458.07855865524834
+        ]
+      },
+      "minFDE": {
+        "mean": 606.5547284432228,
+        "std": 1165.291575724941,
+        "n": 63016,
+        "ci95": [
+          597.4563235033356,
+          615.6531333831099
+        ]
+      },
+      "avgADE": {
+        "mean": 1135.5727913781323,
+        "std": 1295.7463790904371,
+        "n": 63016,
+        "ci95": [
+          1125.4558167925886,
+          1145.6897659636759
+        ]
+      },
+      "avgFDE": {
+        "mean": 2497.284618440158,
+        "std": 3118.5422408302065,
+        "n": 63016,
+        "ci95": [
+          2472.935553604977,
+          2521.6336832753386
+        ]
+      }
+    },
+    "latency_status": "no kernel",
+    "latency": null,
+    "backend": "no native fp8 on this device (cuda, capability (8, 6); needs sm_89+, e.g. L40 / H100)",
+    "quantized_fraction_real": null,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": false,
+      "info": {
+        "precision": "fp8",
+        "error": "no native fp8 on this device (cuda, capability (8, 6); needs sm_89+, e.g. L40 / H100)"
+      }
+    },
+    "fp32_original_ms": 14.546020347462036
+  },
+  {
+    "model": "gru3_1L_256",
+    "label": "GRU3 1L_256 (4 steps)",
+    "precision": "w8a16",
+    "timed_precision": "w8a16",
+    "weights": "PTQ",
+    "variant": "int8_fp16",
+    "accuracy_file": "results/eval/stage_6_precision/a16/progressive_gru3_1L_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 4.849632263183594,
+    "accuracy": {
+      "minADE": {
+        "mean": 351.3203509017055,
+        "std": 543.7358426122227,
+        "n": 63016,
+        "ci95": [
+          347.07495088382666,
+          355.5657509195844
+        ]
+      },
+      "minFDE": {
+        "mean": 576.8340287895634,
+        "std": 1171.559395463556,
+        "n": 63016,
+        "ci95": [
+          567.6866857441753,
+          585.9813718349515
+        ]
+      },
+      "avgADE": {
+        "mean": 1044.461011513941,
+        "std": 1319.4056114393688,
+        "n": 63016,
+        "ci95": [
+          1034.1593095340165,
+          1054.7627134938655
+        ]
+      },
+      "avgFDE": {
+        "mean": 2441.683689335843,
+        "std": 3146.9432524951367,
+        "n": 63016,
+        "ci95": [
+          2417.112874073376,
+          2466.25450459831
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 6.534508841834031,
+      "mean_ci95": [
+        6.533917730294083,
+        6.535099953373979
+      ],
+      "p50_ms": 6.534508545883,
+      "p99_ms": 6.548235060181469,
+      "ms_per_window": 6.534508841834031,
+      "lag1_autocorr": -0.06994041561770342
+    },
+    "backend": "torchao 0.14.1 Int8WeightOnlyConfig()",
+    "quantized_fraction_real": 0.9934161717001825,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8WeightOnlyConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 353.7740783691406,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "minFDE": {
+        "simulated": 578.1231079101562,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "avgADE": {
+        "simulated": 1083.480224609375,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "avgFDE": {
+        "simulated": 2515.89697265625,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "consistent": false
+    },
+    "fp32_original_ms": 14.546020347462036
+  },
+  {
+    "model": "gru3_1L_256",
+    "label": "GRU3 1L_256 (4 steps)",
+    "precision": "w4a16",
+    "timed_precision": "int4",
+    "weights": "PTQ",
+    "variant": "int4_fp16",
+    "accuracy_file": "results/eval/stage_6_precision/a16/progressive_gru3_1L_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 2.5884361267089844,
+    "accuracy": {
+      "minADE": {
+        "mean": 1423.3625470614606,
+        "std": 614.77917026726,
+        "n": 63016,
+        "ci95": [
+          1418.5624524274463,
+          1428.162641695475
+        ]
+      },
+      "minFDE": {
+        "mean": 1218.4137497074155,
+        "std": 1353.3890598085495,
+        "n": 63016,
+        "ci95": [
+          1207.846710552695,
+          1228.980788862136
+        ]
+      },
+      "avgADE": {
+        "mean": 2222.1378036679175,
+        "std": 1306.9135540774662,
+        "n": 63016,
+        "ci95": [
+          2211.9336376170077,
+          2232.3419697188274
+        ]
+      },
+      "avgFDE": {
+        "mean": 3604.402228203948,
+        "std": 3100.764776720523,
+        "n": 63016,
+        "ci95": [
+          3580.191966884251,
+          3628.6124895236453
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 91.77290485461708,
+      "mean_ci95": [
+        91.76960807911155,
+        91.77620163012261
+      ],
+      "p50_ms": 91.77175862714648,
+      "p99_ms": 91.87955001136288,
+      "ms_per_window": 91.77290485461708,
+      "lag1_autocorr": 0.1975515487155322
+    },
+    "backend": "torchao 0.14.1 Int4WeightOnlyConfig(group_size=64, version=1)",
+    "quantized_fraction_real": 0.992803833809264,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int4WeightOnlyConfig(group_size=64, version=1)",
+      "n": 2048,
+      "minADE": {
+        "simulated": 1443.659423828125,
+        "real": 827.0965576171875,
+        "diff": -616.5629272460938,
+        "diff_ci95": [
+          -638.0178833007812,
+          -595.1079711914062
+        ],
+        "rel_diff": -0.4270833730697632
+      },
+      "minFDE": {
+        "simulated": 1236.4901123046875,
+        "real": 692.9458618164062,
+        "diff": -543.544189453125,
+        "diff_ci95": [
+          -584.6139526367188,
+          -502.47442626953125
+        ],
+        "rel_diff": -0.4395863711833954
+      },
+      "avgADE": {
+        "simulated": 2269.875,
+        "real": 1538.576171875,
+        "diff": -731.2987060546875,
+        "diff_ci95": [
+          -756.267333984375,
+          -706.330078125
+        ],
+        "rel_diff": -0.3221757709980011
+      },
+      "avgFDE": {
+        "simulated": 3679.36181640625,
+        "real": 2767.6796875,
+        "diff": -911.6820068359375,
+        "diff_ci95": [
+          -956.8557739257812,
+          -866.5082397460938
+        ],
+        "rel_diff": -0.2477826476097107
+      },
+      "consistent": false
+    },
+    "fp32_original_ms": 14.546020347462036
+  },
+  {
+    "model": "gru3_1L_256",
+    "label": "GRU3 1L_256 (4 steps)",
+    "precision": "w8a16_mixed",
+    "timed_precision": "w8a16_mixed",
+    "weights": "PTQ",
+    "variant": "int8_mixed_fp16",
+    "accuracy_file": "results/eval/stage_6_precision/wa/progressive_gru3_1L_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 5.844249725341797,
+    "accuracy": {
+      "minADE": {
+        "mean": 337.7993229615048,
+        "std": 545.9121147542032,
+        "n": 63016,
+        "ci95": [
+          333.53693096872485,
+          342.06171495428475
+        ]
+      },
+      "minFDE": {
+        "mean": 576.1499914053326,
+        "std": 1171.2649801347627,
+        "n": 63016,
+        "ci95": [
+          567.0049471064021,
+          585.295035704263
+        ]
+      },
+      "avgADE": {
+        "mean": 1028.827920996751,
+        "std": 1322.1593560873243,
+        "n": 63016,
+        "ci95": [
+          1018.5047182315895,
+          1039.1511237619122
+        ]
+      },
+      "avgFDE": {
+        "mean": 2439.7220105806464,
+        "std": 3144.946447213842,
+        "n": 63016,
+        "ci95": [
+          2415.1667860453535,
+          2464.277235115939
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 6.446736217103899,
+      "mean_ci95": [
+        6.446054682787698,
+        6.4474177514201
+      ],
+      "p50_ms": 6.446545012295246,
+      "p99_ms": 6.460753076244146,
+      "ms_per_window": 6.446736217103899,
+      "lag1_autocorr": -0.07979701073346687
+    },
+    "backend": "torchao 0.14.1 Int8WeightOnlyConfig()",
+    "quantized_fraction_real": 0.7837925003757347,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8WeightOnlyConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 340.20379638671875,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "minFDE": {
+        "simulated": 575.084716796875,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "avgADE": {
+        "simulated": 1067.097412109375,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "avgFDE": {
+        "simulated": 2513.17431640625,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "consistent": false
+    },
+    "fp32_original_ms": 14.546020347462036
+  },
+  {
+    "model": "gru3_1L_256",
+    "label": "GRU3 1L_256 (4 steps)",
+    "precision": "w8a8",
+    "timed_precision": "w8a8",
+    "weights": "PTQ",
+    "variant": "int8_wa",
+    "accuracy_file": "results/eval/stage_6_precision/wa/progressive_gru3_1L_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 4.912631988525391,
+    "accuracy": {
+      "minADE": {
+        "mean": 545.6952574854502,
+        "std": 507.92282788304107,
+        "n": 63016,
+        "ci95": [
+          541.7294795955537,
+          549.6610353753466
+        ]
+      },
+      "minFDE": {
+        "mean": 591.1535434701108,
+        "std": 1161.1924605139636,
+        "n": 63016,
+        "ci95": [
+          582.0871437475114,
+          600.2199431927102
+        ]
+      },
+      "avgADE": {
+        "mean": 1195.4744193810898,
+        "std": 1275.8218866609586,
+        "n": 63016,
+        "ci95": [
+          1185.5130119549776,
+          1205.435826807202
+        ]
+      },
+      "avgFDE": {
+        "mean": 2509.539757511981,
+        "std": 3109.2624059176715,
+        "n": 63016,
+        "ci95": [
+          2485.263148101321,
+          2533.816366922641
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 1220.323338482948,
+      "mean_ci95": [
+        1216.7404649510042,
+        1223.9062120148917
+      ],
+      "p50_ms": 1218.2804030599073,
+      "p99_ms": 1361.987016373314,
+      "ms_per_window": 1220.323338482948,
+      "lag1_autocorr": 0.37901439083379085
+    },
+    "backend": "torchao 0.14.1 Int8DynamicActivationInt8WeightConfig()",
+    "quantized_fraction_real": 0.992803833809264,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8DynamicActivationInt8WeightConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 549.047119140625,
+        "real": 466.7262268066406,
+        "diff": -82.32090759277344,
+        "diff_ci95": [
+          -85.0340347290039,
+          -79.60778045654297
+        ],
+        "rel_diff": -0.14993414282798767
+      },
+      "minFDE": {
+        "simulated": 599.2762451171875,
+        "real": 587.9019775390625,
+        "diff": -11.374258995056152,
+        "diff_ci95": [
+          -20.438695907592773,
+          -2.3098220825195312
+        ],
+        "rel_diff": -0.0189799927175045
+      },
+      "avgADE": {
+        "simulated": 1234.177978515625,
+        "real": 1162.18896484375,
+        "diff": -71.98899841308594,
+        "diff_ci95": [
+          -74.66685485839844,
+          -69.31114196777344
+        ],
+        "rel_diff": -0.0583295114338398
+      },
+      "avgFDE": {
+        "simulated": 2584.78857421875,
+        "real": 2546.53369140625,
+        "diff": -38.25483703613281,
+        "diff_ci95": [
+          -44.00337600708008,
+          -32.50629806518555
+        ],
+        "rel_diff": -0.014799986965954304
+      },
+      "consistent": false
+    },
+    "fp32_original_ms": 14.546020347462036
+  },
+  {
+    "model": "gru3_1L_256",
+    "label": "GRU3 1L_256 (4 steps)",
+    "precision": "w8a8_mixed",
+    "timed_precision": "w8a8_mixed",
+    "weights": "PTQ",
+    "variant": "int8_mixed_wa_fp16",
+    "accuracy_file": "results/eval/stage_6_precision/wa/progressive_gru3_1L_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 5.844249725341797,
+    "accuracy": {
+      "minADE": {
+        "mean": 444.0714073980219,
+        "std": 523.0078047127068,
+        "n": 63016,
+        "ci95": [
+          439.98784849042636,
+          448.15496630561745
+        ]
+      },
+      "minFDE": {
+        "mean": 580.1529265013053,
+        "std": 1165.8204173062636,
+        "n": 63016,
+        "ci95": [
+          571.0503924533423,
+          589.2554605492683
+        ]
+      },
+      "avgADE": {
+        "mean": 1109.8457004905003,
+        "std": 1300.209890498167,
+        "n": 63016,
+        "ci95": [
+          1099.6938755421056,
+          1119.997525438895
+        ]
+      },
+      "avgFDE": {
+        "mean": 2473.719842480481,
+        "std": 3130.9852396177425,
+        "n": 63016,
+        "ci95": [
+          2449.273624757565,
+          2498.166060203397
+        ]
+      }
+    },
+    "latency_status": "ok",
+    "latency": {
+      "mean_ms": 6.871028518700041,
+      "mean_ci95": [
+        6.870040985189976,
+        6.872016052210106
+      ],
+      "p50_ms": 6.8707093596458435,
+      "p99_ms": 6.890256889164448,
+      "ms_per_window": 6.871028518700041,
+      "lag1_autocorr": 0.45135749149156645
+    },
+    "backend": "torchao 0.14.1 Int8DynamicActivationInt8WeightConfig()",
+    "quantized_fraction_real": 0.7837925003757347,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8DynamicActivationInt8WeightConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 447.7010803222656,
+        "real": 446.4032897949219,
+        "diff": -1.297791838645935,
+        "diff_ci95": [
+          -2.868469715118408,
+          0.2728860378265381
+        ],
+        "rel_diff": -0.0028987908735871315
+      },
+      "minFDE": {
+        "simulated": 582.6234130859375,
+        "real": 580.9469604492188,
+        "diff": -1.6764516830444336,
+        "diff_ci95": [
+          -8.367286682128906,
+          5.014382839202881
+        ],
+        "rel_diff": -0.002877419115975499
+      },
+      "avgADE": {
+        "simulated": 1147.4232177734375,
+        "real": 1145.066650390625,
+        "diff": -2.3565733432769775,
+        "diff_ci95": [
+          -3.51962947845459,
+          -1.1935173273086548
+        ],
+        "rel_diff": -0.0020537960808724165
+      },
+      "avgFDE": {
+        "simulated": 2545.12646484375,
+        "real": 2539.074951171875,
+        "diff": -6.051281929016113,
+        "diff_ci95": [
+          -9.24131965637207,
+          -2.8612442016601562
+        ],
+        "rel_diff": -0.002377595752477646
+      },
+      "consistent": true
+    },
+    "fp32_original_ms": 14.546020347462036
+  },
+  {
+    "model": "gru3_1L_256",
+    "label": "GRU3 1L_256 (4 steps)",
+    "precision": "w4a8_mixed",
+    "timed_precision": "w4a8_mixed",
+    "weights": "PTQ",
+    "variant": "int4_mixed_a8_fp16",
+    "accuracy_file": "results/eval/stage_6_precision/wa/progressive_gru3_1L_256_a0.5_e20_4step.json",
+    "accuracy_simulated": true,
+    "size_mb": 4.061046600341797,
+    "accuracy": {
+      "minADE": {
+        "mean": 847.7373070430525,
+        "std": 505.29288803230537,
+        "n": 63016,
+        "ci95": [
+          843.7920632909015,
+          851.6825507952035
+        ]
+      },
+      "minFDE": {
+        "mean": 709.1898589774075,
+        "std": 1197.7741400556636,
+        "n": 63016,
+        "ci95": [
+          699.8378355184102,
+          718.5418824364049
+        ]
+      },
+      "avgADE": {
+        "mean": 1499.7953397996143,
+        "std": 1240.9684562183904,
+        "n": 63016,
+        "ci95": [
+          1490.1060622252207,
+          1509.484617374008
+        ]
+      },
+      "avgFDE": {
+        "mean": 2708.211009158388,
+        "std": 3068.801371564749,
+        "n": 63016,
+        "ci95": [
+          2684.250312848362,
+          2732.1717054684145
+        ]
+      }
+    },
+    "latency_status": "no kernel",
+    "latency": null,
+    "backend": "no torchao config worked",
+    "quantized_fraction_real": null,
+    "hardware": "NVIDIA A40",
+    "crosscheck": {
+      "available": false,
+      "info": {
+        "precision": "w4a8_mixed",
+        "error": "no torchao config worked",
+        "failed_configs": [
+          "Int8DynamicActivationInt4WeightConfig(group_size=64, MarlinQQQLayout) [torch.float16]: AssertionError: Unsupported groupsize = 64",
+          "Int8DynamicActivationInt4WeightConfig(group_size=64, MarlinQQQLayout) [torch.bfloat16]: AssertionError: Unsupported groupsize = 64"
+        ]
+      }
+    },
+    "fp32_original_ms": 14.546020347462036
+  }
+]

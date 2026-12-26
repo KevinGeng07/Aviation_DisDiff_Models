@@ -1,0 +1,71 @@
+{
+  "model": "shlora_fp16_w4a8_ptq_gru3_4step",
+  "folder": "finished_ckpt/7_lora/shared/gru3/ptq/shlora_fp16_w4a8_ptq_gru3/model",
+  "settings": {
+    "ckpt": "best.pt",
+    "nc_path": "/global/scratch/users/kevingeng/aviation-bayen/data/trajectories_adsblol_seq86_stage2.nc",
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "group_size": 64,
+    "accuracy": {
+      "n_samples": 20,
+      "max_batches": null,
+      "turn_deg": 45.0
+    },
+    "latency": null,
+    "bf16_native": false
+  },
+  "steps": 4,
+  "params": 5025030,
+  "n_windows": 63016,
+  "n_turning": 15023,
+  "results": {
+    "fp32": {
+      "precision": "fp32",
+      "simulated": false,
+      "quantized_fraction": 0.0,
+      "size_mb": 19.168968200683594,
+      "accuracy": {
+        "minADE": 530.5527852518359,
+        "minFDE": 625.9531495628343,
+        "avgADE": 1196.6762080389306,
+        "avgFDE": 2566.0187425118224,
+        "minFDE_turn": 1372.26107747255,
+        "avgFDE_turn": 4976.741505732876,
+        "minADE_std": 522.0619696624743,
+        "minADE_p1": 254.64697799682617,
+        "minADE_p99": 2731.6294921874864,
+        "minFDE_std": 1176.5029363618398,
+        "minFDE_p1": 23.44164047241211,
+        "minFDE_p99": 5752.480737304685,
+        "avgADE_std": 1293.2311007431235,
+        "avgFDE_std": 3111.6417080833708,
+        "minFDE_turn_std": 1868.9771251993063,
+        "avgFDE_turn_std": 4256.494485216827
+      }
+    },
+    "fp16": {
+      "precision": "fp16",
+      "simulated": false,
+      "quantized_fraction": 1.0,
+      "size_mb": 9.584484100341797,
+      "accuracy": {
+        "minADE": 530.60563168605,
+        "minFDE": 625.6374733946537,
+        "avgADE": 1197.0088921489184,
+        "avgFDE": 2565.946620699505,
+        "minFDE_turn": 1370.5473856427957,
+        "avgFDE_turn": 4977.196498962008,
+        "minADE_std": 521.7823555263502,
+        "minADE_p1": 254.31822204589844,
+        "minADE_p99": 2705.24298095703,
+        "minFDE_std": 1176.8729800697988,
+        "minFDE_p1": 23.048895645141602,
+        "minFDE_p99": 5711.868920898432,
+        "avgADE_std": 1293.0251983281917,
+        "avgFDE_std": 3111.9672034488412,
+        "minFDE_turn_std": 1870.5093361864294,
+        "avgFDE_turn_std": 4256.542144451945
+      }
+    }
+  }
+}

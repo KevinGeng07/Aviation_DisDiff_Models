@@ -1,0 +1,783 @@
+{
+  "settings": {
+    "n_windows": 2048,
+    "subset_seed": 1234,
+    "k": 20,
+    "seed": 0,
+    "group_size": 64
+  },
+  "results": {
+    "swi_dit_4_256/fp32": {
+      "available": true,
+      "backend": "pytorch fp32",
+      "n": 2048,
+      "minADE": {
+        "simulated": 328.4965515136719,
+        "real": 328.4964904785156,
+        "diff": -8.006952702999115e-05,
+        "diff_ci95": [
+          -0.00014116353122517467,
+          -1.897551555885002e-05
+        ],
+        "rel_diff": -2.4374540430471825e-07
+      },
+      "minFDE": {
+        "simulated": 563.380615234375,
+        "real": 563.3804931640625,
+        "diff": -0.00015275063924491405,
+        "diff_ci95": [
+          -0.00039421027759090066,
+          8.870898454915732e-05
+        ],
+        "rel_diff": -2.711322224513424e-07
+      },
+      "avgADE": {
+        "simulated": 1076.1142578125,
+        "real": 1076.1141357421875,
+        "diff": -9.934231638908386e-05,
+        "diff_ci95": [
+          -0.00014351523714140058,
+          -5.5169399274745956e-05
+        ],
+        "rel_diff": -9.231577280388592e-08
+      },
+      "avgFDE": {
+        "simulated": 2552.08251953125,
+        "real": 2552.08251953125,
+        "diff": 5.0373375415802e-05,
+        "diff_ci95": [
+          -3.6362856917548925e-05,
+          0.00013710960047319531
+        ],
+        "rel_diff": 1.973814534039775e-08
+      },
+      "consistent": true
+    },
+    "swi_dit_4_256/fp16": {
+      "available": true,
+      "backend": "fp16 weights + autocast",
+      "n": 2048,
+      "minADE": {
+        "simulated": 329.46844482421875,
+        "real": 329.4251403808594,
+        "diff": -0.043328240513801575,
+        "diff_ci95": [
+          -0.12969709932804108,
+          0.04304061830043793
+        ],
+        "rel_diff": -0.00013150952872820199
+      },
+      "minFDE": {
+        "simulated": 563.4391479492188,
+        "real": 563.5804443359375,
+        "diff": 0.14129939675331116,
+        "diff_ci95": [
+          -0.3755269944667816,
+          0.6581257581710815
+        ],
+        "rel_diff": 0.00025078022736124694
+      },
+      "avgADE": {
+        "simulated": 1076.6390380859375,
+        "real": 1076.607666015625,
+        "diff": -0.03143976628780365,
+        "diff_ci95": [
+          -0.0701514184474945,
+          0.0072718895971775055
+        ],
+        "rel_diff": -2.9201770303188823e-05
+      },
+      "avgFDE": {
+        "simulated": 2552.2548828125,
+        "real": 2552.18701171875,
+        "diff": -0.06767289340496063,
+        "diff_ci95": [
+          -0.20057088136672974,
+          0.06522509455680847
+        ],
+        "rel_diff": -2.6514942874200642e-05
+      },
+      "consistent": true
+    },
+    "swi_dit_4_256/bf16": {
+      "available": true,
+      "backend": "bf16 weights + autocast",
+      "n": 2048,
+      "minADE": {
+        "simulated": 367.9690856933594,
+        "real": 368.016357421875,
+        "diff": 0.04726850986480713,
+        "diff_ci95": [
+          -0.5342201590538025,
+          0.6287571787834167
+        ],
+        "rel_diff": 0.00012845783203374594
+      },
+      "minFDE": {
+        "simulated": 569.6134643554688,
+        "real": 569.2987060546875,
+        "diff": -0.314769983291626,
+        "diff_ci95": [
+          -3.7432374954223633,
+          3.1136975288391113
+        ],
+        "rel_diff": -0.0005526027525775135
+      },
+      "avgADE": {
+        "simulated": 1108.880859375,
+        "real": 1109.11376953125,
+        "diff": 0.23291808366775513,
+        "diff_ci95": [
+          -0.13630777597427368,
+          0.6021439433097839
+        ],
+        "rel_diff": 0.00021004788868594915
+      },
+      "avgFDE": {
+        "simulated": 2575.0966796875,
+        "real": 2575.2607421875,
+        "diff": 0.16406145691871643,
+        "diff_ci95": [
+          -0.9752248525619507,
+          1.3033477067947388
+        ],
+        "rel_diff": 6.371079507516697e-05
+      },
+      "consistent": true
+    },
+    "swi_dit_4_256/fp8": {
+      "available": false,
+      "info": {
+        "precision": "fp8",
+        "error": "no native fp8 on this device (cuda, capability (8, 6); needs sm_89+, e.g. L40 / H100)"
+      }
+    },
+    "swi_dit_4_256/w8a16": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8WeightOnlyConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 349.31146240234375,
+        "real": 359.9429931640625,
+        "diff": 10.631549835205078,
+        "diff_ci95": [
+          9.018715858459473,
+          12.244383811950684
+        ],
+        "rel_diff": 0.030435731634497643
+      },
+      "minFDE": {
+        "simulated": 566.7972412109375,
+        "real": 574.9647216796875,
+        "diff": 8.167444229125977,
+        "diff_ci95": [
+          4.276297569274902,
+          12.05859088897705
+        ],
+        "rel_diff": 0.014409816823899746
+      },
+      "avgADE": {
+        "simulated": 1092.321533203125,
+        "real": 1103.6435546875,
+        "diff": 11.322086334228516,
+        "diff_ci95": [
+          9.897029876708984,
+          12.747142791748047
+        ],
+        "rel_diff": 0.010365159250795841
+      },
+      "avgFDE": {
+        "simulated": 2553.06103515625,
+        "real": 2562.3388671875,
+        "diff": 9.277914047241211,
+        "diff_ci95": [
+          6.8119916915893555,
+          11.743836402893066
+        ],
+        "rel_diff": 0.0036340353544801474
+      },
+      "consistent": false
+    },
+    "swi_dit_4_256/w4a16": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int4WeightOnlyConfig(group_size=64, version=1)",
+      "n": 2048,
+      "minADE": {
+        "simulated": 1316.9674072265625,
+        "real": 792.8968505859375,
+        "diff": -524.0706176757812,
+        "diff_ci95": [
+          -546.2434692382812,
+          -501.89776611328125
+        ],
+        "rel_diff": -0.3979374170303345
+      },
+      "minFDE": {
+        "simulated": 1104.6236572265625,
+        "real": 870.564208984375,
+        "diff": -234.05938720703125,
+        "diff_ci95": [
+          -271.4545593261719,
+          -196.66421508789062
+        ],
+        "rel_diff": -0.21189062297344208
+      },
+      "avgADE": {
+        "simulated": 2110.888427734375,
+        "real": 1506.085693359375,
+        "diff": -604.8026123046875,
+        "diff_ci95": [
+          -630.2169189453125,
+          -579.3883056640625
+        ],
+        "rel_diff": -0.2865156829357147
+      },
+      "avgFDE": {
+        "simulated": 3456.505615234375,
+        "real": 2969.94140625,
+        "diff": -486.5642395019531,
+        "diff_ci95": [
+          -529.9712524414062,
+          -443.1572570800781
+        ],
+        "rel_diff": -0.1407676637172699
+      },
+      "consistent": false
+    },
+    "swi_dit_4_256/w8a16_mixed": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8WeightOnlyConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 335.3085021972656,
+        "real": 336.7867431640625,
+        "diff": 1.4782838821411133,
+        "diff_ci95": [
+          0.21022510528564453,
+          2.746342658996582
+        ],
+        "rel_diff": 0.004408727865666151
+      },
+      "minFDE": {
+        "simulated": 564.2044067382812,
+        "real": 564.4818725585938,
+        "diff": 0.27748721837997437,
+        "diff_ci95": [
+          -3.0881989002227783,
+          3.6431734561920166
+        ],
+        "rel_diff": 0.0004918203921988606
+      },
+      "avgADE": {
+        "simulated": 1081.337890625,
+        "real": 1080.927734375,
+        "diff": -0.4101989269256592,
+        "diff_ci95": [
+          -1.4517278671264648,
+          0.6313300132751465
+        ],
+        "rel_diff": -0.0003793438954744488
+      },
+      "avgFDE": {
+        "simulated": 2554.38427734375,
+        "real": 2552.8955078125,
+        "diff": -1.4888648986816406,
+        "diff_ci95": [
+          -3.5894081592559814,
+          0.6116783618927002
+        ],
+        "rel_diff": -0.0005828664288856089
+      },
+      "consistent": true
+    },
+    "swi_dit_4_256/w8a8": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8DynamicActivationInt8WeightConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 594.6846923828125,
+        "real": 541.8824462890625,
+        "diff": -52.80231475830078,
+        "diff_ci95": [
+          -55.39063262939453,
+          -50.21399688720703
+        ],
+        "rel_diff": -0.08879043906927109
+      },
+      "minFDE": {
+        "simulated": 609.2781372070312,
+        "real": 595.8372802734375,
+        "diff": -13.44084644317627,
+        "diff_ci95": [
+          -22.35458755493164,
+          -4.527104377746582
+        ],
+        "rel_diff": -0.022060280665755272
+      },
+      "avgADE": {
+        "simulated": 1291.8773193359375,
+        "real": 1245.3018798828125,
+        "diff": -46.575477600097656,
+        "diff_ci95": [
+          -49.22214889526367,
+          -43.92880630493164
+        ],
+        "rel_diff": -0.036052554845809937
+      },
+      "avgFDE": {
+        "simulated": 2655.32080078125,
+        "real": 2631.6611328125,
+        "diff": -23.659564971923828,
+        "diff_ci95": [
+          -29.619035720825195,
+          -17.70009422302246
+        ],
+        "rel_diff": -0.00891024712473154
+      },
+      "consistent": false
+    },
+    "swi_dit_4_256/w8a8_mixed": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8DynamicActivationInt8WeightConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 447.173828125,
+        "real": 447.8507080078125,
+        "diff": 0.6768618822097778,
+        "diff_ci95": [
+          -0.9109498262405396,
+          2.2646737098693848
+        ],
+        "rel_diff": 0.001513643772341311
+      },
+      "minFDE": {
+        "simulated": 568.7171020507812,
+        "real": 566.182861328125,
+        "diff": -2.5342507362365723,
+        "diff_ci95": [
+          -8.866532325744629,
+          3.7980308532714844
+        ],
+        "rel_diff": -0.004456083290278912
+      },
+      "avgADE": {
+        "simulated": 1165.847900390625,
+        "real": 1165.736572265625,
+        "diff": -0.11119771003723145,
+        "diff_ci95": [
+          -1.4942915439605713,
+          1.2718961238861084
+        ],
+        "rel_diff": -9.537926234770566e-05
+      },
+      "avgFDE": {
+        "simulated": 2578.572509765625,
+        "real": 2577.533935546875,
+        "diff": -1.038595199584961,
+        "diff_ci95": [
+          -4.309390068054199,
+          2.2321999073028564
+        ],
+        "rel_diff": -0.000402779143769294
+      },
+      "consistent": true
+    },
+    "swi_dit_4_256/w4a8_mixed": {
+      "available": false,
+      "info": {
+        "precision": "w4a8_mixed",
+        "error": "no torchao config worked",
+        "failed_configs": [
+          "Int8DynamicActivationInt4WeightConfig(group_size=64, MarlinQQQLayout) [torch.float16]: AssertionError: Unsupported groupsize = 64",
+          "Int8DynamicActivationInt4WeightConfig(group_size=64, MarlinQQQLayout) [torch.bfloat16]: AssertionError: Unsupported groupsize = 64"
+        ]
+      }
+    },
+    "gru3_1L_256/fp32": {
+      "available": true,
+      "backend": "pytorch fp32",
+      "n": 2048,
+      "minADE": {
+        "simulated": 331.5396728515625,
+        "real": 331.5428466796875,
+        "diff": 0.003180304542183876,
+        "diff_ci95": [
+          -0.0294088963419199,
+          0.0357695072889328
+        ],
+        "rel_diff": 9.59253065957455e-06
+      },
+      "minFDE": {
+        "simulated": 573.726806640625,
+        "real": 573.8785400390625,
+        "diff": 0.151741161942482,
+        "diff_ci95": [
+          0.010104730725288391,
+          0.2933775782585144
+        ],
+        "rel_diff": 0.0002644833002705127
+      },
+      "avgADE": {
+        "simulated": 1058.4696044921875,
+        "real": 1058.47021484375,
+        "diff": 0.0006231293082237244,
+        "diff_ci95": [
+          -0.021122660487890244,
+          0.022368919104337692
+        ],
+        "rel_diff": 5.887077918487194e-07
+      },
+      "avgFDE": {
+        "simulated": 2505.125,
+        "real": 2505.094970703125,
+        "diff": -0.029922977089881897,
+        "diff_ci95": [
+          -0.08001819252967834,
+          0.02017224207520485
+        ],
+        "rel_diff": -1.1944704056077171e-05
+      },
+      "consistent": true
+    },
+    "gru3_1L_256/fp16": {
+      "available": true,
+      "backend": "fp16 weights + autocast",
+      "n": 2048,
+      "minADE": {
+        "simulated": 333.1309814453125,
+        "real": 332.21502685546875,
+        "diff": -0.9159793257713318,
+        "diff_ci95": [
+          -1.3749799728393555,
+          -0.4569786489009857
+        ],
+        "rel_diff": -0.0027496071998029947
+      },
+      "minFDE": {
+        "simulated": 574.645263671875,
+        "real": 573.7628173828125,
+        "diff": -0.88239586353302,
+        "diff_ci95": [
+          -2.175065755844116,
+          0.41027402877807617
+        ],
+        "rel_diff": -0.0015355488285422325
+      },
+      "avgADE": {
+        "simulated": 1059.243408203125,
+        "real": 1058.985595703125,
+        "diff": -0.2578697204589844,
+        "diff_ci95": [
+          -0.6068841218948364,
+          0.09114468097686768
+        ],
+        "rel_diff": -0.00024344708072021604
+      },
+      "avgFDE": {
+        "simulated": 2505.75,
+        "real": 2505.427978515625,
+        "diff": -0.32194048166275024,
+        "diff_ci95": [
+          -1.0613993406295776,
+          0.41751837730407715
+        ],
+        "rel_diff": -0.0001284806930925697
+      },
+      "consistent": true
+    },
+    "gru3_1L_256/bf16": {
+      "available": true,
+      "backend": "bf16 weights + autocast",
+      "n": 2048,
+      "minADE": {
+        "simulated": 366.94671630859375,
+        "real": 379.20867919921875,
+        "diff": 12.262005805969238,
+        "diff_ci95": [
+          10.016648292541504,
+          14.507363319396973
+        ],
+        "rel_diff": 0.03341631218791008
+      },
+      "minFDE": {
+        "simulated": 577.8506469726562,
+        "real": 602.0203857421875,
+        "diff": 24.16977882385254,
+        "diff_ci95": [
+          17.208581924438477,
+          31.1309757232666
+        ],
+        "rel_diff": 0.04182703420519829
+      },
+      "avgADE": {
+        "simulated": 1084.8115234375,
+        "real": 1099.7464599609375,
+        "diff": 14.934850692749023,
+        "diff_ci95": [
+          12.611068725585938,
+          17.25863265991211
+        ],
+        "rel_diff": 0.01376723125576973
+      },
+      "avgFDE": {
+        "simulated": 2517.8369140625,
+        "real": 2545.49609375,
+        "diff": 27.659015655517578,
+        "diff_ci95": [
+          22.135761260986328,
+          33.18227005004883
+        ],
+        "rel_diff": 0.010985229164361954
+      },
+      "consistent": false
+    },
+    "gru3_1L_256/fp8": {
+      "available": false,
+      "info": {
+        "precision": "fp8",
+        "error": "no native fp8 on this device (cuda, capability (8, 6); needs sm_89+, e.g. L40 / H100)"
+      }
+    },
+    "gru3_1L_256/w8a16": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8WeightOnlyConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 353.7740783691406,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "minFDE": {
+        "simulated": 578.1231079101562,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "avgADE": {
+        "simulated": 1083.480224609375,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "avgFDE": {
+        "simulated": 2515.89697265625,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "consistent": false
+    },
+    "gru3_1L_256/w4a16": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int4WeightOnlyConfig(group_size=64, version=1)",
+      "n": 2048,
+      "minADE": {
+        "simulated": 1443.659423828125,
+        "real": 827.0965576171875,
+        "diff": -616.5629272460938,
+        "diff_ci95": [
+          -638.0178833007812,
+          -595.1079711914062
+        ],
+        "rel_diff": -0.4270833730697632
+      },
+      "minFDE": {
+        "simulated": 1236.4901123046875,
+        "real": 692.9458618164062,
+        "diff": -543.544189453125,
+        "diff_ci95": [
+          -584.6139526367188,
+          -502.47442626953125
+        ],
+        "rel_diff": -0.4395863711833954
+      },
+      "avgADE": {
+        "simulated": 2269.875,
+        "real": 1538.576171875,
+        "diff": -731.2987060546875,
+        "diff_ci95": [
+          -756.267333984375,
+          -706.330078125
+        ],
+        "rel_diff": -0.3221757709980011
+      },
+      "avgFDE": {
+        "simulated": 3679.36181640625,
+        "real": 2767.6796875,
+        "diff": -911.6820068359375,
+        "diff_ci95": [
+          -956.8557739257812,
+          -866.5082397460938
+        ],
+        "rel_diff": -0.2477826476097107
+      },
+      "consistent": false
+    },
+    "gru3_1L_256/w8a16_mixed": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8WeightOnlyConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 340.20379638671875,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "minFDE": {
+        "simulated": 575.084716796875,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "avgADE": {
+        "simulated": 1067.097412109375,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "avgFDE": {
+        "simulated": 2513.17431640625,
+        "real": NaN,
+        "diff": NaN,
+        "diff_ci95": [
+          NaN,
+          NaN
+        ],
+        "rel_diff": NaN
+      },
+      "consistent": false
+    },
+    "gru3_1L_256/w8a8": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8DynamicActivationInt8WeightConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 549.047119140625,
+        "real": 466.7262268066406,
+        "diff": -82.32090759277344,
+        "diff_ci95": [
+          -85.0340347290039,
+          -79.60778045654297
+        ],
+        "rel_diff": -0.14993414282798767
+      },
+      "minFDE": {
+        "simulated": 599.2762451171875,
+        "real": 587.9019775390625,
+        "diff": -11.374258995056152,
+        "diff_ci95": [
+          -20.438695907592773,
+          -2.3098220825195312
+        ],
+        "rel_diff": -0.0189799927175045
+      },
+      "avgADE": {
+        "simulated": 1234.177978515625,
+        "real": 1162.18896484375,
+        "diff": -71.98899841308594,
+        "diff_ci95": [
+          -74.66685485839844,
+          -69.31114196777344
+        ],
+        "rel_diff": -0.0583295114338398
+      },
+      "avgFDE": {
+        "simulated": 2584.78857421875,
+        "real": 2546.53369140625,
+        "diff": -38.25483703613281,
+        "diff_ci95": [
+          -44.00337600708008,
+          -32.50629806518555
+        ],
+        "rel_diff": -0.014799986965954304
+      },
+      "consistent": false
+    },
+    "gru3_1L_256/w8a8_mixed": {
+      "available": true,
+      "backend": "torchao 0.14.1 Int8DynamicActivationInt8WeightConfig()",
+      "n": 2048,
+      "minADE": {
+        "simulated": 447.7010803222656,
+        "real": 446.4032897949219,
+        "diff": -1.297791838645935,
+        "diff_ci95": [
+          -2.868469715118408,
+          0.2728860378265381
+        ],
+        "rel_diff": -0.0028987908735871315
+      },
+      "minFDE": {
+        "simulated": 582.6234130859375,
+        "real": 580.9469604492188,
+        "diff": -1.6764516830444336,
+        "diff_ci95": [
+          -8.367286682128906,
+          5.014382839202881
+        ],
+        "rel_diff": -0.002877419115975499
+      },
+      "avgADE": {
+        "simulated": 1147.4232177734375,
+        "real": 1145.066650390625,
+        "diff": -2.3565733432769775,
+        "diff_ci95": [
+          -3.51962947845459,
+          -1.1935173273086548
+        ],
+        "rel_diff": -0.0020537960808724165
+      },
+      "avgFDE": {
+        "simulated": 2545.12646484375,
+        "real": 2539.074951171875,
+        "diff": -6.051281929016113,
+        "diff_ci95": [
+          -9.24131965637207,
+          -2.8612442016601562
+        ],
+        "rel_diff": -0.002377595752477646
+      },
+      "consistent": true
+    },
+    "gru3_1L_256/w4a8_mixed": {
+      "available": false,
+      "info": {
+        "precision": "w4a8_mixed",
+        "error": "no torchao config worked",
+        "failed_configs": [
+          "Int8DynamicActivationInt4WeightConfig(group_size=64, MarlinQQQLayout) [torch.float16]: AssertionError: Unsupported groupsize = 64",
+          "Int8DynamicActivationInt4WeightConfig(group_size=64, MarlinQQQLayout) [torch.bfloat16]: AssertionError: Unsupported groupsize = 64"
+        ]
+      }
+    }
+  }
+}
