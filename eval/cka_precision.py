@@ -23,6 +23,8 @@ those of eval/cka_compression.py. Accuracy is copied from the stage 6 eval JSONs
 Run (repo root, GPU; on Savio: sbatch savio/cka_precision.sh):
     python eval/cka_precision.py
     python eval/cka_precision.py --max_batches 4 --groups 2 --out /tmp/cka_test.json      # quick check
+    python eval/cka_precision.py --precs w8a8 w4a8 --pairs qat_w4a8:qat_w8a8 ptq_w4a8:ptq_w8a8 \\
+        --out results/eval/cka/cka_cross_precision.json                                   # across precisions
 """
 import argparse
 import json
@@ -104,6 +106,9 @@ def run_arch(a, args, device):
         comps[f"{p}_fp32_vs_ptq"] = ("fp32", f"ptq_{p}")
         comps[f"{p}_fp32_vs_qat"] = ("fp32", f"qat_{p}")
         comps[f"{p}_ptq_vs_qat"] = (f"ptq_{p}", f"qat_{p}")
+    for pair in args.pairs:                                     # e.g. qat_w4a8:qat_w8a8 (checked in main)
+        X, Y = pair.split(":")
+        comps[f"{X}_vs_{Y}"] = (X, Y)
     S, N, G = args.n_steps, len(sites), args.groups
     quant = [k for k in models if k != "fp32"]
     src, n_batches = test_batches(args, seed)
@@ -176,6 +181,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--archs", nargs="+", default=list(ARCHS), choices=list(ARCHS))
     p.add_argument("--precs", nargs="+", default=list(PRECS), choices=list(PRECS))
+    p.add_argument("--pairs", nargs="*", default=[], metavar="X:Y",
+                   help="extra comparisons between any two loaded models (fp32, ptq_<prec>, qat_<prec>; <prec> in "
+                        "--precs), e.g. qat_w4a8:qat_w8a8 → comparisons[qat_w4a8_vs_qat_w8a8], rows = X, columns = Y")
     p.add_argument("--group_size", type=int, default=64, help="int4 weights: inputs per scale")
     p.add_argument("--n_steps", type=int, default=4)
     p.add_argument("--groups", type=int, default=20, help="contiguous test-window groups for the std / CI")
@@ -188,6 +196,12 @@ def main():
     p.add_argument("--out", default=str(ROOT / "results" / "eval" / "cka" / "cka_precision.json"))
     p.add_argument("--synthetic", type=int, default=0, help="smoke test: N random batches instead of the test set")
     args = p.parse_args()
+
+    names = list(specs_for(args.archs[0], args.precs))
+    for pair in args.pairs:
+        xy = pair.split(":")
+        if len(xy) != 2 or any(k not in names for k in xy):
+            p.error(f"--pairs {pair}: expected X:Y with X, Y in {', '.join(names)}")
 
     need = {s["folder"] for a in args.archs for s in specs_for(a, args.precs).values()}
     missing = sorted(f for f in need if not (ROOT / f / "best.pt").is_file())

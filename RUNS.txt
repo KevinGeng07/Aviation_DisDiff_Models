@@ -55,6 +55,9 @@ git push
 
 2. On Savio, pull, restore the teacher, check it, and submit:
 cd /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models
+
+squeue -u $USER -o "%.10i %.25j %.9P %.20q %.8T %.10l %.20R %.20S"
+
 git pull
 python finished_ckpt/decompress_ckpts.py 1_teacher   # training needs the plain best.pt
 bash savio/stage1_teacher.sh                          # should print "Teacher OK: ... (331 MB)"
