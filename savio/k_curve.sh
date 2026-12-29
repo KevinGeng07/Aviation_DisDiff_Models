@@ -1,7 +1,7 @@
 #!/bin/bash
 # ---------------------------------------------------------------------------
 # K-curve on Savio: accuracy (every metric + 95% bootstrap CIs) at K = 1, 5, 10, 20, 50
-# sampled futures, for 7 models (eval/k_curve.py), split seed 42 and noise seed 42: one GPU job per model,
+# sampled futures, for 7 models (eval/k_curve.py), split seed 42 and noise seed 0 (as the other evals): one GPU job per model,
 # then one collector job (afterany on all) that writes $OUT_DIR/summary.json with paired differences vs. the 7M.
 #     dit_cfm_7M (Flow Small, fp32)  4_256_full  gru3_full (fp16)             (20 steps)
 #     4_256_w4a16  4_256_w8a8  gru3_w4a16  gru3_w8a8                           (4 steps)

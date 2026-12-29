@@ -14,7 +14,7 @@ points (results/eval/k_curve/), whose activations were not quantized.
 
 Seeds: --split_seed (42) picks the test aircraft, and a checkpoint that recorded another split is refused; one
 that recorded none (the CITRIS teacher) is reported, since its training split cannot be checked here.
---seed (42) seeds the sampling noise and the bootstrap.
+--seed (0, as in evaluate.py / precision_eval.py) seeds the sampling noise and the bootstrap.
 
 How K is varied: each test window is sampled ONCE with K_max = max(--ks) futures (torch.manual_seed(--seed)
 before the first batch, the same for every model), and the metrics at each K use the first K of those
@@ -77,7 +77,7 @@ MODELS = {                       # label → (folder, precision it is scored and
     "gru3_w8a8":   ("finished_ckpt/7_lora/split/gru3/ptq/lora_fp16_w8a8_ptq_gru3/model", "fp16"),
 }
 METRICS = ("minADE", "minFDE", "avgADE", "avgFDE", "minFDE_turn", "avgFDE_turn")
-OUT_DIR = ROOT / "results" / "eval" / "k_curve_s42"     # k_curve/ = the earlier noise-seed-0 runs
+OUT_DIR = ROOT / "results" / "eval" / "k_curve_s42"     # s42 = data split; k_curve/ = the earlier runs
 
 
 def bootstrap_ci(x, n_boot, rng, paired_with=None):
@@ -322,7 +322,7 @@ if __name__ == "__main__":
     p.add_argument("--max_batches", type=int, default=None, help="limit for a quick check")
     p.add_argument("--turn_deg", type=float, default=45.0)
     p.add_argument("--n_boot", type=int, default=1000, help="bootstrap resamples for the CIs")
-    p.add_argument("--seed", type=int, default=42, help="sampling noise and bootstrap")
+    p.add_argument("--seed", type=int, default=0, help="sampling noise and bootstrap (0 = the other evals)")
     p.add_argument("--split_seed", type=int, default=42, help="aircraft split (42 throughout the pipeline)")
     part = p.add_mutually_exclusive_group()
     part.add_argument("--no_latency", action="store_true", help="metrics only")
