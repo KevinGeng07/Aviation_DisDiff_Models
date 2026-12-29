@@ -2,15 +2,21 @@
 Accuracy and latency vs. the number of sampled futures K, for the deployment models and their references.
 
 Models (label → folder; steps are read from the checkpoint, 20 if it stores none):
-    dit_cfm_7M              finished_ckpt/1_teacher/dit_cfm_7M                                 teacher, 20 steps
-    4_256_full              finished_ckpt/alpha/distill_4_256_a0.5/model                       20-step student
-    gru3_full               finished_ckpt/3_gru/gru3_1L_256_a0.5/model                         20-step student
-    4_256_int8ptq_lora      7_lora/split/4_256/ptq/lora_fp16_ptq_int8_…                        4 steps
-    4_256_int4qat_shmoe     7_moelora/shared/4_256/OLD_qat/sharedmoelora_n12_k6_r16_fp16_qat_int4_… 4 steps
-    gru3_int8ptq_lora       same, gru3
-    gru3_int4qat_shmoe      same, gru3
+    dit_cfm_7M         "Flow Small": 1_teacher/dit_cfm_7M                        20 steps, fp32
+    4_256_full         SWDiT 4-256: alpha/distill_4_256_a0.5                     20 steps, fp16
+    4_256_w4a16        7_moelora/shared/4_256/qat/shmoe_n12k6r16_fp16_w4a16_qat   4 steps, fp16
+    4_256_w8a8         7_lora/split/4_256/ptq/lora_fp16_w8a8_ptq                  4 steps, fp16
+    gru3_full / gru3_w4a16 / gru3_w8a8     the same three for GRU-SWDiT
+fp16 = weights in fp16 + autocast (precision_eval's CastModel). For the W/A models it applies to everything
+that is not int4 / int8, i.e. they are scored as W4A16 / W8A8 (simulated quantization, 16-bit sensitive
+layers for W8A8). Their training used the same adapters as the earlier int4qat_shmoe / int8ptq_lora
+points (results/eval/k_curve/), whose activations were not quantized.
 
-How K is varied: each test window is sampled ONCE with K_max = max(--ks) futures (torch.manual_seed(0)
+Seeds: --split_seed (42) picks the test aircraft, and a checkpoint that recorded another split is refused; one
+that recorded none (the CITRIS teacher) is reported, since its training split cannot be checked here.
+--seed (42) seeds the sampling noise and the bootstrap.
+
+How K is varied: each test window is sampled ONCE with K_max = max(--ks) futures (torch.manual_seed(--seed)
 before the first batch, the same for every model), and the metrics at each K use the first K of those
 futures. So the curves are nested (K=5 ⊂ K=10 ⊂ …) and differ only by K, not by noise draws.
 
@@ -20,20 +26,25 @@ Metrics at every K (test split, ground truth, metres), as in eval/evaluate.py:
     <metric>_std                                std over windows
     <metric>_p1 / _p99                          1st / 99th percentile over windows (every metric)
     <metric>_ci95                               95% bootstrap CI of the mean (--n_boot resamples of windows)
-plus, unless --no_latency, latency per K: --lat_n_calls timed calls, each sampling K futures for --lat_batch_size test windows
-(whole batch in one model call, as eval/latency.py), → ms per call, ms per window, windows/s.
+plus, unless --no_latency, latency per K: --lat_n_calls timed calls, each sampling K futures for --lat_batch_size test
+windows (whole batch in one eager model call, as eval/latency.py), → ms per call, ms per window, windows/s.
+Every custom model is timed in fp16, Flow Small in fp32. The W/A models are timed as fp16 models with their
+adapters and activation rounding off: simulated quantization only adds rounding work, so its time means
+nothing. Real int8 / int4 kernels: latency_evals/savio/quant_tradeoff.sh (base models, no adapters).
 
 Output, per model (rewritten after each part, so a job cut off by its time limit resumes):
-    results/eval/k_curve/<label>.json     metrics + latency per K
-    results/eval/k_curve/<label>.npz      per-window arrays <metric>_k<K> (+ "turning" mask), for paired tests
-and with --collect (no GPU): results/eval/k_curve/summary.json + tables, including, per K and metric, the
+    results/eval/k_curve_s42/<label>.json           metrics per K
+    results/eval/k_curve_s42/<label>.npz            per-window arrays <metric>_k<K> (+ "turning" mask), for paired tests
+    results/eval/k_curve_s42/<label>_latency.json   latency per K (own file: may come from another GPU)
+and with --collect (no GPU): results/eval/k_curve_s42/summary.json + tables, including, per K and metric, the
 paired difference of every model vs. --ref (default dit_cfm_7M) with a 95% bootstrap CI over the same
 windows (the test loader is unshuffled and every model uses split seed 42, so window i is the same aircraft).
 
 Usage (from the repo root; on Savio use savio/k_curve.sh):
     python eval/k_curve.py                                  # all 7 models
     python eval/k_curve.py --models gru3_full dit_cfm_7M
-    python eval/k_curve.py --models gru3_int4qat_shmoe --max_batches 2 --lat_n_calls 5 --device cpu   # quick check
+    python eval/k_curve.py --models gru3_w4a16 --max_batches 2 --lat_n_calls 5 --device cpu   # quick check
+    python eval/k_curve.py --latency_only --lat_batch_size 1  # timing only
     python eval/k_curve.py --collect
 """
 import argparse
@@ -50,23 +61,23 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from DataLoaders.ADSBdataset import get_dataloaders
-from evaluate import load_model, pick_device, sample
+from evaluate import load_checkpoint, load_model, pick_device, sample
 from latency import real_windows, time_model, summarize
+from precision_eval import build_variant
+import act_quant
 from training.loss_weighting import turn_angle
 
-MODELS = {
-    "dit_cfm_7M":          "finished_ckpt/1_teacher/dit_cfm_7M",
-    "4_256_full":          "finished_ckpt/alpha/distill_4_256_a0.5/model",
-    "gru3_full":           "finished_ckpt/3_gru/gru3_1L_256_a0.5/model",
-    "4_256_int8ptq_lora":  "finished_ckpt/7_lora/split/4_256/ptq/lora_fp16_ptq_int8_4_256_steps04_a0.5/model",
-    "4_256_int4qat_shmoe": "finished_ckpt/7_moelora/shared/4_256/OLD_qat/"
-                           "sharedmoelora_n12_k6_r16_fp16_qat_int4_4_256_steps04_a0.5/model",
-    "gru3_int8ptq_lora":   "finished_ckpt/7_lora/split/gru3/ptq/lora_fp16_ptq_int8_gru3_steps04_a0.5/model",
-    "gru3_int4qat_shmoe":  "finished_ckpt/7_moelora/shared/gru3/OLD_qat/"
-                           "sharedmoelora_n12_k6_r16_fp16_qat_int4_gru3_steps04_a0.5/model",
+MODELS = {                       # label → (folder, precision it is scored and timed in)
+    "dit_cfm_7M":  ("finished_ckpt/1_teacher/dit_cfm_7M", "fp32"),
+    "4_256_full":  ("finished_ckpt/alpha/distill_4_256_a0.5/model", "fp16"),
+    "4_256_w4a16": ("finished_ckpt/7_moelora/shared/4_256/qat/shmoe_n12k6r16_fp16_w4a16_qat_4_256/model", "fp16"),
+    "4_256_w8a8":  ("finished_ckpt/7_lora/split/4_256/ptq/lora_fp16_w8a8_ptq_4_256/model", "fp16"),
+    "gru3_full":   ("finished_ckpt/3_gru/gru3_1L_256_a0.5/model", "fp16"),
+    "gru3_w4a16":  ("finished_ckpt/7_moelora/shared/gru3/qat/shmoe_n12k6r16_fp16_w4a16_qat_gru3/model", "fp16"),
+    "gru3_w8a8":   ("finished_ckpt/7_lora/split/gru3/ptq/lora_fp16_w8a8_ptq_gru3/model", "fp16"),
 }
 METRICS = ("minADE", "minFDE", "avgADE", "avgFDE", "minFDE_turn", "avgFDE_turn")
-OUT_DIR = ROOT / "results" / "eval" / "k_curve"
+OUT_DIR = ROOT / "results" / "eval" / "k_curve_s42"     # k_curve/ = the earlier noise-seed-0 runs
 
 
 def bootstrap_ci(x, n_boot, rng, paired_with=None):
@@ -76,6 +87,12 @@ def bootstrap_ci(x, n_boot, rng, paired_with=None):
                             for i in range(0, n_boot, 50)])         # 50 resamples at a time: bounded memory
     lo, hi = np.percentile(means, [2.5, 97.5])
     return [float(lo), float(hi)]
+
+
+def recorded_split(folder, ckpt_name):
+    """The split seed the checkpoint says it was trained with, or None if it doesn't say."""
+    cfg = load_checkpoint(folder, ckpt_name, "cpu")[0].get("train_config") or {}
+    return cfg.get("split_seed", cfg.get("seed"))
 
 
 def stats(x, n_boot, rng):
@@ -92,7 +109,7 @@ def accuracy(model, loader, feat_std, feat_mean, device, ks, n_steps, args):
     k_max, chunk = max(ks), args.chunk
     per = {f"{m}_k{k}": [] for k in ks for m in ("minADE", "minFDE", "avgADE", "avgFDE")}
     turning_all = []
-    torch.manual_seed(0)
+    torch.manual_seed(args.seed)
     with torch.no_grad():
         for b, batch in enumerate(loader):
             if args.max_batches is not None and b >= args.max_batches:
@@ -114,7 +131,7 @@ def accuracy(model, loader, feat_std, feat_mean, device, ks, n_steps, args):
     return arrays
 
 
-def metrics_from_arrays(arrays, ks, n_boot, seed=0):
+def metrics_from_arrays(arrays, ks, n_boot, seed):
     rng = np.random.default_rng(seed)
     turn = arrays["turning"]
     out = {}
@@ -142,70 +159,88 @@ def run(args):
     ds = nc.Dataset(args.nc_path, "r")
     feat_mean, feat_std = np.array(ds.feature_mean), np.array(ds.feature_std)
     ds.close()
-    settings = {"nc_path": args.nc_path, "device": gpu, "ckpt": args.ckpt, "ks": ks, "noise_seed": 0,
-                "max_batches": args.max_batches, "turn_deg": args.turn_deg, "n_boot": args.n_boot}
-    lat_settings = {"n_calls": args.lat_n_calls, "batch_size": args.lat_batch_size, "n_warmup": args.lat_n_warmup}
+    settings = {"nc_path": args.nc_path, "device": gpu, "ckpt": args.ckpt, "ks": ks, "noise_seed": args.seed,
+                "split_seed": args.split_seed, "max_batches": args.max_batches, "turn_deg": args.turn_deg,
+                "n_boot": args.n_boot}
+    lat_settings = {"device": gpu, "ckpt": args.ckpt, "n_calls": args.lat_n_calls, "seed": args.seed,
+                    "batch_size": args.lat_batch_size, "n_warmup": args.lat_n_warmup}
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     if device.type == "cuda":
         torch.backends.cudnn.benchmark = False
-    loaders, pools = {}, {}
+    loader = pool = None
+
+    def resume(path, want):
+        """The saved state if it was made with the same settings, folder, precision and steps."""
+        if not path.exists() or args.redo:
+            return None
+        prev = json.loads(path.read_text())
+        if any(prev.get(k) != v for k, v in want.items()):
+            sys.exit(f"{path} was made with other settings; delete it, pass --redo, or use --out_dir")
+        return prev
+
+    def save(path, state):
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(json.dumps(state, indent=2))
+        tmp.replace(path)
 
     for label in labels:
-        folder = ROOT / MODELS[label]
+        rel, prec = MODELS[label]
+        folder = ROOT / rel
         if not folder.is_dir():
-            print(f"!! {label}: {folder} not found, skipped")
-            continue
-        out, npz = out_dir / f"{label}.json", out_dir / f"{label}.npz"
-        print(f"\n=== {label}: {MODELS[label]} ===")
-        model, seed, ckpt_steps = load_model(folder, args.ckpt, device)
+            sys.exit(f"{label}: {folder} not found")
+        print(f"\n=== {label}: {rel} ({prec}) ===")
+        trained_split = recorded_split(folder, args.ckpt)
+        if trained_split is None:
+            print(f"!! {label}: the checkpoint records no split seed, so whether its training aircraft overlap the "
+                  f"split-{args.split_seed} test set cannot be checked")
+        elif trained_split != args.split_seed:
+            sys.exit(f"{label}: trained with split seed {trained_split}, test split is {args.split_seed}: "
+                     "training aircraft would leak into the test set")
+        model, _, ckpt_steps = load_model(folder, args.ckpt, device)
         n_steps = ckpt_steps or args.n_steps
-        state = {"model": label, "folder": MODELS[label], "steps": n_steps, "split_seed": seed,
-                 "params": sum(p.numel() for p in model.parameters()), "settings": settings,
-                 "n_windows": None, "n_turning": None, "accuracy": None, "latency_settings": None, "latency": {}}
-        if out.exists() and not args.redo:
-            prev = json.loads(out.read_text())
-            if prev.get("settings") != settings or prev.get("steps") != n_steps:
-                sys.exit(f"{out} was made with other settings; delete it, pass --redo, or use --out_dir")
-            state = prev
+        n_params = sum(p.numel() for p in model.parameters())
+        model, _ = build_variant(model, prec, 64)
+        ident = {"model": label, "folder": rel, "precision": prec, "steps": n_steps}
 
-        def save():
-            tmp = out.with_name(out.name + ".tmp")
-            tmp.write_text(json.dumps(state, indent=2))
-            tmp.replace(out)
-
-        if state["accuracy"] is None or not npz.exists():
-            if seed not in loaders:
-                _, _, loaders[seed] = get_dataloaders(args.nc_path, batch_size=args.batch_size, seed=seed,
-                                                      num_workers=args.num_workers)
-            print(f"accuracy: {n_steps} steps, K_max={max(ks)}, K in {ks}")
-            arrays = accuracy(model, loaders[seed], feat_std, feat_mean, device, ks, n_steps, args)
-            np.savez_compressed(npz, **arrays)
-            state["n_windows"], state["n_turning"] = int(arrays["turning"].size), int(arrays["turning"].sum())
-            state["accuracy"] = metrics_from_arrays(arrays, ks, args.n_boot)
-            save()
-        for k in ks:
-            r = state["accuracy"][str(k)]
-            print(f"  K={k:<3} " + " | ".join(f"{m} {r[m]:.1f}" for m in METRICS))
+        if not args.latency_only:
+            out, npz = out_dir / f"{label}.json", out_dir / f"{label}.npz"
+            state = resume(out, {**ident, "settings": settings})
+            if state is None or not npz.exists():
+                if loader is None:
+                    _, _, loader = get_dataloaders(args.nc_path, batch_size=args.batch_size, seed=args.split_seed,
+                                                   num_workers=args.num_workers)
+                print(f"accuracy: {n_steps} steps, K_max={max(ks)}, K in {ks}")
+                arrays = accuracy(model, loader, feat_std, feat_mean, device, ks, n_steps, args)
+                np.savez_compressed(npz, **arrays)
+                state = {**ident, "split_seed": args.split_seed, "checkpoint_split_seed": trained_split,
+                         "params": n_params, "settings": settings,
+                         "n_windows": int(arrays["turning"].size), "n_turning": int(arrays["turning"].sum()),
+                         "accuracy": metrics_from_arrays(arrays, ks, args.n_boot, args.seed)}
+                save(out, state)
+                print(f"Saved {out}")
+            for k in ks:
+                a = state["accuracy"][str(k)]
+                print(f"  K={k:<3} " + " | ".join(f"{m} {a[m]:.1f}" for m in METRICS))
 
         if not args.no_latency:
-            if state.get("latency_settings") not in (None, lat_settings):     # latency is resumable separately
-                print(f"latency was measured with {state['latency_settings']}; re-measuring with {lat_settings}")
-                state["latency"] = {}
-            state["latency_settings"] = lat_settings
+            out = out_dir / f"{label}_latency.json"
+            state = resume(out, {**ident, "settings": lat_settings}) or \
+                {**ident, "params": n_params, "timed_as": prec, "settings": lat_settings, "latency": {}}
+            act_quant.set_prec(model, None)          # W8A8: time the fp16 model, not the simulated rounding
             for k in ks:
                 if str(k) in state["latency"]:
                     continue
-                if seed not in pools:
-                    pools[seed] = real_windows(args.nc_path, seed, args.lat_n_calls * args.lat_batch_size, device)
+                if pool is None:
+                    pool = real_windows(args.nc_path, args.split_seed, args.lat_n_calls * args.lat_batch_size, device)
                 print(f"latency K={k}")
-                torch.manual_seed(0)
-                times = time_model(model, *pools[seed], device, args.lat_batch_size, args.lat_n_calls, k,
+                torch.manual_seed(args.seed)
+                times = time_model(model, *pool, device, args.lat_batch_size, args.lat_n_calls, k,
                                    n_steps, args.lat_n_warmup, False)
                 state["latency"][str(k)] = {q: float(v) for q, v in summarize(times, args.lat_batch_size).items()}
-                save()
-                print(f"  {state['latency'][str(k)]['ms_per_window']:.3f} ms/window")
-        print(f"Saved {out}")
+                save(out, state)
+                print(f"  {state['latency'][str(k)]['mean_ms']:.3f} ms/call")
+            print(f"Saved {out}")
         del model
         if device.type == "cuda":
             torch.cuda.empty_cache()
@@ -216,13 +251,18 @@ def collect(args):
     found = {l: json.loads((out_dir / f"{l}.json").read_text()) for l in MODELS if (out_dir / f"{l}.json").exists()}
     if not found:
         sys.exit(f"No results in {out_dir}")
+    for l, r in found.items():
+        lat = out_dir / f"{l}_latency.json"
+        lat = json.loads(lat.read_text()) if lat.exists() else {}
+        r["latency"], r["latency_settings"] = lat.get("latency", {}), lat.get("settings")
     ks = sorted({int(k) for r in found.values() for k in (r.get("accuracy") or {})})
     arrays = {l: np.load(out_dir / f"{l}.npz") for l in found if (out_dir / f"{l}.npz").exists()}
     ref = args.ref if args.ref in arrays else None
-    rng = np.random.default_rng(0)
+    rng = np.random.default_rng(args.seed)
     summary = {"ref": ref, "ks": ks, "models": {}, "paired_vs_ref": {}}
     for l, r in found.items():
-        summary["models"][l] = {"folder": r["folder"], "steps": r["steps"], "params": r["params"],
+        summary["models"][l] = {"folder": r["folder"], "steps": r["steps"], "precision": r["precision"],
+                                "params": r["params"], "latency_settings": r["latency_settings"],
                                 "n_windows": r["n_windows"], "accuracy": r["accuracy"], "latency": r["latency"]}
     if ref:
         for l in arrays:
@@ -282,8 +322,11 @@ if __name__ == "__main__":
     p.add_argument("--max_batches", type=int, default=None, help="limit for a quick check")
     p.add_argument("--turn_deg", type=float, default=45.0)
     p.add_argument("--n_boot", type=int, default=1000, help="bootstrap resamples for the CIs")
-    p.add_argument("--no_latency", action="store_true", help="metrics only (latency can be added later: "
-                   "re-running without it keeps the metrics and only times)")
+    p.add_argument("--seed", type=int, default=42, help="sampling noise and bootstrap")
+    p.add_argument("--split_seed", type=int, default=42, help="aircraft split (42 throughout the pipeline)")
+    part = p.add_mutually_exclusive_group()
+    part.add_argument("--no_latency", action="store_true", help="metrics only")
+    part.add_argument("--latency_only", action="store_true", help="timing only")
     p.add_argument("--lat_n_calls", type=int, default=200)
     p.add_argument("--lat_batch_size", type=int, default=64)
     p.add_argument("--lat_n_warmup", type=int, default=20)
