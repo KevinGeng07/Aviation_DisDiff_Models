@@ -2,23 +2,24 @@
 Accuracy and latency vs. the number of sampled futures K, for the deployment models and their references.
 
 Models (label → folder; steps are read from the checkpoint, 20 if it stores none):
-    dit_cfm_7M         "Flow Small": 1_teacher/dit_cfm_7M                        20 steps, fp32
-    4_256_full         SWDiT 4-256: alpha/distill_4_256_a0.5                     20 steps, fp16
-    4_256_w4a16        7_moelora/shared/4_256/qat/shmoe_n12k6r16_fp16_w4a16_qat   4 steps, fp16
-    4_256_w8a8         7_lora/split/4_256/ptq/lora_fp16_w8a8_ptq                  4 steps, fp16
+    dit_cfm_7M         "Flow Small": 1_teacher/dit_cfm_7M                        20 steps, scored fp32, timed fp32
+    4_256_full         SWDiT 4-256: alpha/distill_4_256_a0.5                     20 steps, scored fp32, timed fp16
+    4_256_w4a16        7_moelora/shared/4_256/qat/shmoe_n12k6r16_fp16_w4a16_qat   4 steps, scored fp16, timed fp16
+    4_256_w8a8         7_lora/split/4_256/ptq/lora_fp16_w8a8_ptq                  4 steps, scored fp16, timed fp16
     gru3_full / gru3_w4a16 / gru3_w8a8     the same three for GRU-SWDiT
-fp16 = weights in fp16 + autocast (precision_eval's CastModel). For the W/A models it applies to everything
-that is not int4 / int8, i.e. they are scored as W4A16 / W8A8 (simulated quantization, 16-bit sensitive
-layers for W8A8). Their training used the same adapters as the earlier int4qat_shmoe / int8ptq_lora
-points (results/eval/k_curve/), whose activations were not quantized.
+Scoring precision = the one of the matching stage 1-5 (fp32) / stage 7 (fp16 row) evals. fp16 = weights in fp16
++ autocast (precision_eval's CastModel); for the W/A models it applies to everything that is not int4 / int8,
+i.e. they are scored as W4A16 / W8A8 (simulated quantization, 16-bit sensitive layers for W8A8).
 
 Seeds: --split_seed (42) picks the test aircraft, and a checkpoint that recorded another split is refused; one
 that recorded none (the CITRIS teacher) is reported, since its training split cannot be checked here.
 --seed (0, as in evaluate.py / precision_eval.py) seeds the sampling noise and the bootstrap.
 
-How K is varied: each test window is sampled ONCE with K_max = max(--ks) futures (torch.manual_seed(--seed)
-before the first batch, the same for every model), and the metrics at each K use the first K of those
-futures. So the curves are nested (K=5 ⊂ K=10 ⊂ …) and differ only by K, not by noise draws.
+How K is varied: each test window is sampled ONCE and the metrics at each K use the first K futures, so the
+curves are nested (K=5 ⊂ K=10 ⊂ …) and differ only by K, not by noise draws. The first 20 futures are
+drawn exactly as evaluate.py / precision_eval.py draw their K = 20 (same seed, batch size and order), so K=20 here
+is the same experiment as those tables; futures beyond 20 come from a second random stream (--seed + 1) that
+leaves the first untouched. Keep --batch_size 256 (their default) for this to hold.
 
 Metrics at every K (test split, ground truth, metres), as in eval/evaluate.py:
     minADE, minFDE, avgADE, avgFDE              means over the 63,016 test windows
@@ -67,15 +68,16 @@ from precision_eval import build_variant
 import act_quant
 from training.loss_weighting import turn_angle
 
-MODELS = {                       # label → (folder, precision it is scored and timed in)
-    "dit_cfm_7M":  ("finished_ckpt/1_teacher/dit_cfm_7M", "fp32"),
-    "4_256_full":  ("finished_ckpt/alpha/distill_4_256_a0.5/model", "fp16"),
-    "4_256_w4a16": ("finished_ckpt/7_moelora/shared/4_256/qat/shmoe_n12k6r16_fp16_w4a16_qat_4_256/model", "fp16"),
-    "4_256_w8a8":  ("finished_ckpt/7_lora/split/4_256/ptq/lora_fp16_w8a8_ptq_4_256/model", "fp16"),
-    "gru3_full":   ("finished_ckpt/3_gru/gru3_1L_256_a0.5/model", "fp16"),
-    "gru3_w4a16":  ("finished_ckpt/7_moelora/shared/gru3/qat/shmoe_n12k6r16_fp16_w4a16_qat_gru3/model", "fp16"),
-    "gru3_w8a8":   ("finished_ckpt/7_lora/split/gru3/ptq/lora_fp16_w8a8_ptq_gru3/model", "fp16"),
+MODELS = {                       # label → (folder, precision it is scored in, precision it is timed in)
+    "dit_cfm_7M":  ("finished_ckpt/1_teacher/dit_cfm_7M", "fp32", "fp32"),
+    "4_256_full":  ("finished_ckpt/alpha/distill_4_256_a0.5/model", "fp32", "fp16"),
+    "4_256_w4a16": ("finished_ckpt/7_moelora/shared/4_256/qat/shmoe_n12k6r16_fp16_w4a16_qat_4_256/model", "fp16", "fp16"),
+    "4_256_w8a8":  ("finished_ckpt/7_lora/split/4_256/ptq/lora_fp16_w8a8_ptq_4_256/model", "fp16", "fp16"),
+    "gru3_full":   ("finished_ckpt/3_gru/gru3_1L_256_a0.5/model", "fp32", "fp16"),
+    "gru3_w4a16":  ("finished_ckpt/7_moelora/shared/gru3/qat/shmoe_n12k6r16_fp16_w4a16_qat_gru3/model", "fp16", "fp16"),
+    "gru3_w8a8":   ("finished_ckpt/7_lora/split/gru3/ptq/lora_fp16_w8a8_ptq_gru3/model", "fp16", "fp16"),
 }
+BASE_K = 20                      # futures per window in the other evals
 METRICS = ("minADE", "minFDE", "avgADE", "avgFDE", "minFDE_turn", "avgFDE_turn")
 OUT_DIR = ROOT / "results" / "eval" / "k_curve_s42"     # s42 = data split; k_curve/ = the earlier runs
 
@@ -102,20 +104,41 @@ def stats(x, n_boot, rng):
             "p1": float(p1), "p99": float(p99), "ci95": bootstrap_ci(x, n_boot, rng)}
 
 
+def rng_state(device):
+    return (torch.get_rng_state(), torch.cuda.get_rng_state(device) if device.type == "cuda" else None)
+
+
+def set_rng_state(state, device):
+    torch.set_rng_state(state[0])
+    if state[1] is not None:
+        torch.cuda.set_rng_state(state[1], device)
+
+
 def accuracy(model, loader, feat_std, feat_mean, device, ks, n_steps, args):
-    """Per-window arrays {metric_k<K>: (N,) float32} + turning mask, from one K_max sampling pass."""
+    """Per-window arrays {metric_k<K>: (N,) float32} + turning mask, from one sampling pass (see "How K is varied")."""
+    if device.type not in ("cuda", "cpu"):
+        sys.exit("k_curve accuracy: use --device cuda or cpu")
     std_t = torch.tensor(feat_std, device=device, dtype=torch.float32)
     mean_t = torch.tensor(feat_mean, device=device, dtype=torch.float32)
     k_max, chunk = max(ks), args.chunk
     per = {f"{m}_k{k}": [] for k in ks for m in ("minADE", "minFDE", "avgADE", "avgFDE")}
     turning_all = []
+    torch.manual_seed(args.seed + 1)
+    extra_stream = rng_state(device)
     torch.manual_seed(args.seed)
     with torch.no_grad():
         for b, batch in enumerate(loader):
             if args.max_batches is not None and b >= args.max_batches:
                 break
             obs, fut, t_rel = (batch[k].to(device) for k in ("obs", "fut", "t_rel"))
-            preds, chunk = sample(model, obs, t_rel, k_max, n_steps, device, chunk)    # (K_max, B, 43, 6)
+            preds, chunk = sample(model, obs, t_rel, BASE_K, n_steps, device, chunk)   # (20, B, 43, 6), as evaluate.py
+            if k_max > BASE_K:
+                main_stream = rng_state(device)
+                set_rng_state(extra_stream, device)
+                more, chunk = sample(model, obs, t_rel, k_max - BASE_K, n_steps, device, chunk)
+                extra_stream = rng_state(device)
+                set_rng_state(main_stream, device)
+                preds = torch.cat([preds, more])                                       # (K_max, B, 43, 6)
             err = torch.norm((preds[..., :2] - fut[None, ..., :2]) * std_t[:2], dim=-1)  # (K_max, B, 43) m
             ade, fde = err.mean(-1), err[..., -1]                                      # (K_max, B)
             for k in ks:
@@ -160,6 +183,7 @@ def run(args):
     feat_mean, feat_std = np.array(ds.feature_mean), np.array(ds.feature_std)
     ds.close()
     settings = {"nc_path": args.nc_path, "device": gpu, "ckpt": args.ckpt, "ks": ks, "noise_seed": args.seed,
+                "noise_streams": f"first {BASE_K} futures as evaluate.py, rest from seed + 1", "batch_size": args.batch_size,
                 "split_seed": args.split_seed, "max_batches": args.max_batches, "turn_deg": args.turn_deg,
                 "n_boot": args.n_boot}
     lat_settings = {"device": gpu, "ckpt": args.ckpt, "n_calls": args.lat_n_calls, "seed": args.seed,
@@ -185,11 +209,11 @@ def run(args):
         tmp.replace(path)
 
     for label in labels:
-        rel, prec = MODELS[label]
+        rel, acc_prec, lat_prec = MODELS[label]
         folder = ROOT / rel
         if not folder.is_dir():
             sys.exit(f"{label}: {folder} not found")
-        print(f"\n=== {label}: {rel} ({prec}) ===")
+        print(f"\n=== {label}: {rel} (scored {acc_prec}, timed {lat_prec}) ===")
         trained_split = recorded_split(folder, args.ckpt)
         if trained_split is None:
             print(f"!! {label}: the checkpoint records no split seed, so whether its training aircraft overlap the "
@@ -197,23 +221,24 @@ def run(args):
         elif trained_split != args.split_seed:
             sys.exit(f"{label}: trained with split seed {trained_split}, test split is {args.split_seed}: "
                      "training aircraft would leak into the test set")
-        model, _, ckpt_steps = load_model(folder, args.ckpt, device)
+        base, _, ckpt_steps = load_model(folder, args.ckpt, device)
         n_steps = ckpt_steps or args.n_steps
-        n_params = sum(p.numel() for p in model.parameters())
-        model, _ = build_variant(model, prec, 64)
-        ident = {"model": label, "folder": rel, "precision": prec, "steps": n_steps}
+        n_params = sum(p.numel() for p in base.parameters())
+        ident = {"model": label, "folder": rel, "steps": n_steps}
 
         if not args.latency_only:
             out, npz = out_dir / f"{label}.json", out_dir / f"{label}.npz"
-            state = resume(out, {**ident, "settings": settings})
+            ident_acc = {**ident, "precision": acc_prec}
+            state = resume(out, {**ident_acc, "settings": settings})
             if state is None or not npz.exists():
                 if loader is None:
                     _, _, loader = get_dataloaders(args.nc_path, batch_size=args.batch_size, seed=args.split_seed,
                                                    num_workers=args.num_workers)
                 print(f"accuracy: {n_steps} steps, K_max={max(ks)}, K in {ks}")
+                model, _ = build_variant(base, acc_prec, 64)
                 arrays = accuracy(model, loader, feat_std, feat_mean, device, ks, n_steps, args)
                 np.savez_compressed(npz, **arrays)
-                state = {**ident, "split_seed": args.split_seed, "checkpoint_split_seed": trained_split,
+                state = {**ident_acc, "split_seed": args.split_seed, "checkpoint_split_seed": trained_split,
                          "params": n_params, "settings": settings,
                          "n_windows": int(arrays["turning"].size), "n_turning": int(arrays["turning"].sum()),
                          "accuracy": metrics_from_arrays(arrays, ks, args.n_boot, args.seed)}
@@ -225,8 +250,10 @@ def run(args):
 
         if not args.no_latency:
             out = out_dir / f"{label}_latency.json"
-            state = resume(out, {**ident, "settings": lat_settings}) or \
-                {**ident, "params": n_params, "timed_as": prec, "settings": lat_settings, "latency": {}}
+            ident_lat = {**ident, "precision": lat_prec}
+            state = resume(out, {**ident_lat, "settings": lat_settings}) or \
+                {**ident_lat, "params": n_params, "settings": lat_settings, "latency": {}}
+            model, _ = build_variant(base, lat_prec, 64)
             act_quant.set_prec(model, None)          # W8A8: time the fp16 model, not the simulated rounding
             for k in ks:
                 if str(k) in state["latency"]:
@@ -241,7 +268,7 @@ def run(args):
                 save(out, state)
                 print(f"  {state['latency'][str(k)]['mean_ms']:.3f} ms/call")
             print(f"Saved {out}")
-        del model
+        model = base = None
         if device.type == "cuda":
             torch.cuda.empty_cache()
 
@@ -254,6 +281,7 @@ def collect(args):
     for l, r in found.items():
         lat = out_dir / f"{l}_latency.json"
         lat = json.loads(lat.read_text()) if lat.exists() else {}
+        r["latency_precision"] = lat.get("precision")
         r["latency"], r["latency_settings"] = lat.get("latency", {}), lat.get("settings")
     ks = sorted({int(k) for r in found.values() for k in (r.get("accuracy") or {})})
     arrays = {l: np.load(out_dir / f"{l}.npz") for l in found if (out_dir / f"{l}.npz").exists()}
@@ -262,7 +290,7 @@ def collect(args):
     summary = {"ref": ref, "ks": ks, "models": {}, "paired_vs_ref": {}}
     for l, r in found.items():
         summary["models"][l] = {"folder": r["folder"], "steps": r["steps"], "precision": r["precision"],
-                                "params": r["params"], "latency_settings": r["latency_settings"],
+                                "params": r["params"], "latency_precision": r["latency_precision"], "latency_settings": r["latency_settings"],
                                 "n_windows": r["n_windows"], "accuracy": r["accuracy"], "latency": r["latency"]}
     if ref:
         for l in arrays:
