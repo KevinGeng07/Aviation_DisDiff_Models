@@ -19,13 +19,15 @@ Subcommands (from the repo root):
   on the device, synchronized calls, 50 warmup calls, a batch-means 95% CI on the mean, and
   order-statistic CIs on p50/p99.
 - One call = euler_sample for 32 windows × K futures (--n_samples, default 20 = the K the accuracy
-  is scored at), fp32, at the point's step count, the whole batch in one model call.
+  is scored at), at the point's step count, the whole batch in one model call.
 - --batch_size (default 32) and --compile_mode: eager (default; the model as trained), default or
   reduce-overhead (attention / GRU rewritten as nn.Linear like quant_tradeoff.py, checked equal to the
   original, torch.compile'd; reduce-overhead = CUDA graphs). Deployment setting: --batch_size 1 --n_samples 20
   --compile_mode reduce-overhead, the same as quant_tradeoff.py's headline deployment point.
-- Writes latency_evals/results/tradeoff/latency/<model>_s<NN>_b<B>[_k<K>][_c|_ro].{json,npy}; plot files
+- Writes latency_evals/results/tradeoff/latency/<model>_s<NN>_b<B>[_k<K>][_c|_ro][_fp16].{json,npy}; plot files
   get the same suffix except for batch 32, K 20, eager (steps.md, steps.json, steps_tradeoff.png).
+- --precision fp32 (default) or fp16 (weights in fp16 + autocast, the Euler update in fp32: the same fp16
+  model quant_tradeoff.py times); fp16 files get a further _fp16 suffix. Accuracy is always the fp32 eval.
 - Resumable: partial timings are saved every 250 calls, and finished points are skipped.
 
 `plot` compiles accuracy from existing results (test split, K = 20 futures, metres):
@@ -34,7 +36,7 @@ Subcommands (from the repo root):
                             If a point is missing there, it falls back to the means in
                             stage5_<model>_e20.json, with no std and a flag in the table.
     4_256, 20 steps         results/eval/stage_2_architecture/full_alpha.json  (distill_4_256_a0.5)
-    GRU3, 20 steps          results/eval/k_curve/summary.json                   (gru3_full, K = 20)
+    GRU3, 20 steps          results/eval/seeds/gru3_s42.json                    (gru3_1L_256_a0.5)
 Writes latency_evals/results/tradeoff/steps.json, steps.md and steps_tradeoff[_<x>].png:
 - x axis: avgFDE (default) with its 95% CI (1.96·std/√n);
 - y axis: ms per call (log scale) with its 95% CI;
@@ -83,7 +85,7 @@ MODELS = {
         "config": "configs/students/gru3_1L_256.json",
         "prog_name": "progressive_gru3_1L_256_a0.5_e20",
         "stage5_file": "stage5_gru3_1L_256_a0.5_e20.json",
-        "base_source": ("k_curve/summary.json", "gru3_full"),
+        "base_source": ("seeds/gru3_s42.json", "gru3_1L_256_a0.5"),
     },
 }
 METRICS = ("minADE", "minFDE", "avgADE", "avgFDE")
@@ -102,7 +104,8 @@ MODE_TAGS = {"eager": "", "default": "_c", "reduce-overhead": "_ro"}
 
 def tag(args):
     """b<batch>, plus _k<K> unless K = 1 (the earliest files keep their names), plus the compile-mode tag."""
-    return f"b{args.batch_size}" + ("" if args.n_samples == 1 else f"_k{args.n_samples}") + MODE_TAGS[args.compile_mode]
+    return (f"b{args.batch_size}" + ("" if args.n_samples == 1 else f"_k{args.n_samples}") + MODE_TAGS[args.compile_mode]
+            + ("" if args.precision == "fp32" else f"_{args.precision}"))
 
 
 def out_suffix(args):
@@ -138,6 +141,8 @@ def cmd_time(args):
     settings = {k: getattr(args, k) for k in ("n_calls", "n_warmup", "batch_size", "synthetic",
                                               "random_weights", "ckpt", "n_blocks")}
     settings.update(n_samples=args.n_samples, amp=False)
+    if args.precision != "fp32":                    # key left out for fp32, so earlier files still match
+        settings["precision"] = args.precision
     if args.compile_mode != "eager":                # key left out for eager, so earlier files still match
         settings.update(compile_mode=args.compile_mode, strict_fp32=True)
         strict_fp32()
@@ -171,13 +176,17 @@ def cmd_time(args):
             obs, t_rel = pools[key]
             targs = SimpleNamespace(n_samples=args.n_samples, n_steps=steps, amp=False, n_warmup=args.n_warmup,
                                     n_calls=args.n_calls, save_every=args.save_every)
-            info, runner = {"compile_mode": args.compile_mode}, model
+            info, runner = {"compile_mode": args.compile_mode, "precision": args.precision}, model
             if args.compile_mode != "eager":
                 from torch._dynamo.utils import counters
                 runner = qm.rewrite(model)[0]
                 eq = qm.max_abs_diff(model, runner, obs[:256], t_rel[:256], steps)
                 if eq["sample_max_abs"] > 1e-3:
                     sys.exit(f"{name}: rewrite differs from the original by {eq['sample_max_abs']:.2e}")
+            if args.precision != "fp32":
+                runner, pinfo = qm.make_precision(runner, args.precision, None)
+                info["backend"] = pinfo["backend"]
+            if args.compile_mode != "eager":
                 skips0, breaks0 = counters["inductor"].get("cudagraph_skips", 0), sum(counters["graph_break"].values())
                 runner = torch.compile(runner, **({} if args.compile_mode == "default" else {"mode": args.compile_mode}))
                 info["rewrite_max_abs"] = eq["sample_max_abs"]
@@ -214,8 +223,8 @@ def accuracy(m, steps):
     if steps == 20:
         rel, key = spec["base_source"]
         d = json.loads((EVAL / rel).read_text())
-        if "k_curve" in rel:
-            acc, n = d["models"][key]["accuracy"]["20"], d["models"][key]["n_windows"]
+        if "results_m" in d:                                    # evaluate.py's format
+            acc, n = d["results_m"][key], d["n_windows"]
         else:
             acc, n = d["results"][key]["accuracy"], d["n_windows"]
         return pack(acc, n), f"results/eval/{rel} [{key}]"
@@ -264,9 +273,9 @@ def cmd_plot(args):
     # table
     hws = sorted({r["hardware"] for r in rows if r["hardware"]})
     fmt = lambda a: f"{a['mean']:.1f} ± {a['std']:.1f}" if a["std"] is not None else f"{a['mean']:.1f} (no std)"
-    lines = [f"# Accuracy vs latency across step counts (batch {args.batch_size}, K = {args.n_samples}, {args.compile_mode})", "",
+    lines = [f"# Accuracy vs latency across step counts (batch {args.batch_size}, K = {args.n_samples}, {args.compile_mode}, {args.precision})", "",
              f"Latency hardware: {', '.join(hws) or 'not timed yet'}. Accuracy: test split, K = 20, metres, "
-             f"mean ± std over windows. Latency: ms per call of {args.batch_size} windows × {args.n_samples} futures, mean [95% CI].", "",
+             f"mean ± std over windows. Latency: ms per call of {args.batch_size} windows × {args.n_samples} futures in {args.precision}, mean [95% CI] (accuracy: fp32).", "",
              "| model | steps | minADE | minFDE | avgADE | avgFDE | ms/call [95% CI] | p50 | p99 | ms/window |",
              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in rows:
@@ -309,7 +318,7 @@ def cmd_plot(args):
                         color=INK_MUTED)
     ax.set_yscale("log")
     ax.set_xlabel(f"{args.x} (m, test split, K = 20; bars: 95% CI)")
-    ax.set_ylabel(f"latency per call, {args.batch_size} windows × {args.n_samples} futures (ms, log; bars: 95% CI)")
+    ax.set_ylabel(f"latency per call, {args.batch_size} windows × {args.n_samples} futures, {args.precision} (ms, log; bars: 95% CI)")
     ax.set_title(f"Accuracy vs latency across Euler step counts — {', '.join(hws) or 'latency not timed'}",
                  fontsize=10, loc="left")
     ax.grid(True, which="major", color=GRID, lw=0.8)
@@ -348,6 +357,7 @@ def main():
     t.add_argument("--batch_size", type=int, default=BATCH)
     t.add_argument("--compile_mode", choices=list(MODE_TAGS), default="eager",
                    help="eager (as trained) | default | reduce-overhead (CUDA graphs; deployment setting with batch 1)")
+    t.add_argument("--precision", choices=("fp32", "fp16"), default="fp32")
     t.add_argument("--n_samples", type=int, default=20, help="futures per window (K) in each timed call")
     t.add_argument("--n_calls", type=int, default=10000)
     t.add_argument("--n_warmup", type=int, default=50)
@@ -360,6 +370,7 @@ def main():
     t.add_argument("--nc_path", default=str(ROOT / "Data" / "trajectories_adsblol_seq86_stage2.nc"))
     pl = sub.add_parser("plot")
     pl.add_argument("--x", default="avgFDE", choices=METRICS)
+    pl.add_argument("--precision", choices=("fp32", "fp16"), default="fp32")
     pl.add_argument("--n_samples", type=int, default=20, help="K of the latency files to plot")
     pl.add_argument("--batch_size", type=int, default=BATCH, help="batch of the latency files to plot")
     pl.add_argument("--compile_mode", choices=list(MODE_TAGS), default="eager")
