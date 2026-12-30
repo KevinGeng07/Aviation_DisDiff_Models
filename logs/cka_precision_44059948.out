@@ -1,0 +1,60 @@
+
+=== SWI_DiT 4_256: w8a8, w4a16, w4a8
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04/best.pt (epoch 18)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/6_qat/w8a8/qat_w8a8_mixed_progressive_4_256_a0.5_e20/model/best.pt (epoch 17)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/6_qat/w4a16/qat_w4a16_progressive_4_256_a0.5_e20/model/best.pt (epoch 18)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/6_qat/w4a8/qat_w4a8_mixed_progressive_4_256_a0.5_e20/model/best.pt (epoch 11)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  batch 1/247 | 256 windows | 2 s
+  batch 21/247 | 5376 windows | 25 s
+  batch 41/247 | 10496 windows | 49 s
+  batch 61/247 | 15616 windows | 73 s
+  batch 81/247 | 20736 windows | 97 s
+  batch 101/247 | 25856 windows | 121 s
+  batch 121/247 | 30976 windows | 146 s
+  batch 141/247 | 36096 windows | 170 s
+  batch 161/247 | 41216 windows | 194 s
+  batch 181/247 | 46336 windows | 218 s
+  batch 201/247 | 51456 windows | 243 s
+  batch 221/247 | 56576 windows | 267 s
+  batch 241/247 | 61696 windows | 291 s
+  w8a8  ptq  CKA to fp32, FFN 1-4: 0.9998  0.9996  0.9995  0.9977   rel L2: 0.021  0.031  0.039  0.018
+  w8a8  qat  CKA to fp32, FFN 1-4: 0.9802  0.9931  0.9985  0.9190   rel L2: 0.533  0.392  0.394  1.210
+  w4a16 ptq  CKA to fp32, FFN 1-4: 0.9988  0.9949  0.9850  0.9604   rel L2: 0.076  0.156  0.244  0.082
+  w4a16 qat  CKA to fp32, FFN 1-4: 0.9852  0.9830  0.9871  0.9360   rel L2: 0.203  0.362  0.518  0.986
+  w4a8  ptq  CKA to fp32, FFN 1-4: 0.9987  0.9957  0.9904  0.9661   rel L2: 0.074  0.149  0.227  0.078
+  w4a8  qat  CKA to fp32, FFN 1-4: 0.9791  0.9927  0.9945  0.9403   rel L2: 0.349  0.276  0.206  0.805
+
+=== GRU3 1L_256: w8a8, w4a16, w4a8
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04/best.pt (epoch 18)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/6_qat/w8a8/qat_w8a8_mixed_progressive_gru3_1L_256_a0.5_e20/model/best.pt (epoch 9)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/6_qat/w4a16/qat_w4a16_progressive_gru3_1L_256_a0.5_e20/model/best.pt (epoch 19)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/6_qat/w4a8/qat_w4a8_mixed_progressive_gru3_1L_256_a0.5_e20/model/best.pt (epoch 16)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  batch 1/247 | 256 windows | 2 s
+  batch 21/247 | 5376 windows | 46 s
+  batch 41/247 | 10496 windows | 89 s
+  batch 61/247 | 15616 windows | 133 s
+  batch 81/247 | 20736 windows | 177 s
+  batch 101/247 | 25856 windows | 222 s
+  batch 121/247 | 30976 windows | 266 s
+  batch 141/247 | 36096 windows | 310 s
+  batch 161/247 | 41216 windows | 355 s
+  batch 181/247 | 46336 windows | 399 s
+  batch 201/247 | 51456 windows | 443 s
+  batch 221/247 | 56576 windows | 488 s
+  batch 241/247 | 61696 windows | 532 s
+  w8a8  ptq  CKA to fp32, FFN 1-4: 0.9995  0.9997  0.9994  0.9962   rel L2: 0.021  0.034  0.046  0.013
+  w8a8  qat  CKA to fp32, FFN 1-4: 0.9240  0.9963  0.9975  0.9446   rel L2: 0.395  0.229  0.308  0.614
+  w4a16 ptq  CKA to fp32, FFN 1-4: 0.9959  0.9959  0.9747  0.9384   rel L2: 0.088  0.178  0.278  0.064
+  w4a16 qat  CKA to fp32, FFN 1-4: 0.9809  0.9709  0.9672  0.9152   rel L2: 0.191  0.302  0.389  0.690
+  w4a8  ptq  CKA to fp32, FFN 1-4: 0.9959  0.9963  0.9809  0.9426   rel L2: 0.087  0.175  0.268  0.062
+  w4a8  qat  CKA to fp32, FFN 1-4: 0.9593  0.9882  0.9879  0.9447   rel L2: 0.199  0.204  0.238  0.375
+
+→ results/eval/cka/cka_cross_precision.json

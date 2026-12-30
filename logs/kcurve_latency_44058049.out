@@ -1,0 +1,94 @@
+
+=== dit_cfm_7M: finished_ckpt/1_teacher/dit_cfm_7M (fp32) ===
+Decompressing 2 parts: best.pt.gz.part000, best.pt.gz.part001
+!! dit_cfm_7M: the checkpoint records no split seed, so whether its training aircraft overlap the split-42 test set cannot be checked
+Decompressing 2 parts: best.pt.gz.part000, best.pt.gz.part001
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/1_teacher/dit_cfm_7M/best.pt (epoch 188)
+Model: dit_cfm {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 6, 'dropout': 0.1, 'use_pos_emb': True, 'use_attn_mask': True} | 7,125,766 params
+latency K=1
+  1000/1000 calls | running mean 84.75 ms
+  84.750 ms/call
+latency K=5
+  1000/1000 calls | running mean 84.67 ms
+  84.673 ms/call
+latency K=10
+  1000/1000 calls | running mean 84.87 ms
+  84.870 ms/call
+latency K=20
+  1000/1000 calls | running mean 84.52 ms
+  84.521 ms/call
+latency K=50
+  1000/1000 calls | running mean 128.54 ms
+  128.543 ms/call
+Saved results/eval/k_curve_s42/dit_cfm_7M_latency.json
+
+=== 4_256_full: finished_ckpt/alpha/distill_4_256_a0.5/model (fp16) ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/alpha/distill_4_256_a0.5/model/best.pt (epoch 99)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+latency K=1
+  1000/1000 calls | running mean 78.72 ms
+  78.719 ms/call
+latency K=5
+  1000/1000 calls | running mean 81.17 ms
+  81.171 ms/call
+latency K=10
+  1000/1000 calls | running mean 80.77 ms
+  80.771 ms/call
+latency K=20
+  1000/1000 calls | running mean 83.98 ms
+  83.977 ms/call
+latency K=50
+  1000/1000 calls | running mean 81.84 ms
+  81.843 ms/call
+Saved results/eval/k_curve_s42/4_256_full_latency.json
+
+=== 4_256_w4a16: finished_ckpt/7_moelora/shared/4_256/qat/shmoe_n12k6r16_fp16_w4a16_qat_4_256/model (fp16) ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/7_moelora/shared/4_256/qat/shmoe_n12k6r16_fp16_w4a16_qat_4_256/model/best.pt (epoch 8)
+Model: swi_dit_lora {'base_arch': 'swi_dit', 'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3, 'lora_rank': 16, 'lora_alpha': 32, 'lora_input_dropout': 0.1, 'lora_dropout': 0.05, 'lora_blocks': None, 'lora_dtype': 'fp16', 'lora_shared': True, 'lora_experts': 12, 'lora_top_k': 6} | 5,121,286 params
+latency K=1
+  1000/1000 calls | running mean 23.61 ms
+  23.614 ms/call
+latency K=5
+  1000/1000 calls | running mean 24.37 ms
+  24.366 ms/call
+latency K=10
+  1000/1000 calls | running mean 24.07 ms
+  24.072 ms/call
+latency K=20
+  1000/1000 calls | running mean 24.66 ms
+  24.659 ms/call
+latency K=50
+  1000/1000 calls | running mean 24.19 ms
+  24.191 ms/call
+Saved results/eval/k_curve_s42/4_256_w4a16_latency.json
+
+=== 4_256_w8a8: finished_ckpt/7_lora/split/4_256/ptq/lora_fp16_w8a8_ptq_4_256/model (fp16) ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/7_lora/split/4_256/ptq/lora_fp16_w8a8_ptq_4_256/model/best.pt (epoch 5)
+Model: swi_dit_lora {'base_arch': 'swi_dit', 'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3, 'lora_rank': 16, 'lora_alpha': 32, 'lora_input_dropout': 0.1, 'lora_dropout': 0.05, 'lora_blocks': None, 'lora_dtype': 'fp16'} | 5,049,606 params
+latency K=1
+  1000/1000 calls | running mean 18.75 ms
+  18.745 ms/call
+latency K=5
+  1000/1000 calls | running mean 19.64 ms
+  19.639 ms/call
+latency K=10
+  1000/1000 calls | running mean 19.46 ms
+  19.464 ms/call
+latency K=20
+  1000/1000 calls | running mean 19.79 ms
+  19.795 ms/call
+latency K=50
+  1000/1000 calls | running mean 19.44 ms
+  19.438 ms/call
+Saved results/eval/k_curve_s42/4_256_w8a8_latency.json
+
+=== gru3_full: finished_ckpt/3_gru/gru3_1L_256_a0.5/model (fp16) ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/3_gru/gru3_1L_256_a0.5/model/best.pt (epoch 99)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+latency K=1
+  1000/1000 calls | running mean 103.22 ms
+  103.221 ms/call
+latency K=5
+  1000/1000 calls | running mean 106.74 ms
+  106.735 ms/call
+latency K=10
