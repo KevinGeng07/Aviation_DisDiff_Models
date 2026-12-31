@@ -1,0 +1,66 @@
+{
+  "model": "dit_cfm_7M",
+  "mode": "eager",
+  "folder": "finished_ckpt/1_teacher/dit_cfm_7M",
+  "params": 7125766,
+  "settings": {
+    "n_calls": 10000,
+    "n_warmup": 50,
+    "batch_size": 1,
+    "n_samples": 20,
+    "n_blocks": 50,
+    "synthetic": false,
+    "random_weights": false,
+    "precision": "fp32",
+    "strict_fp32": true,
+    "n_steps": 20
+  },
+  "hardware": {
+    "host": "n0263.savio3",
+    "cpu": "AMD EPYC 7302P 16-Core Processor",
+    "torch": "2.14.1+cu130",
+    "slurm_job": "44111820",
+    "gpu": "NVIDIA A40",
+    "cuda": "13.0"
+  },
+  "info": {
+    "mode": "eager"
+  },
+  "wall_s": 843.6,
+  "calls": 10000,
+  "mean_ms": 83.85127678040881,
+  "mean_ci95": [
+    83.76471492152012,
+    83.9378386392975
+  ],
+  "iid_ci95_halfwidth": 0.008256681283254333,
+  "std_ms": 0.4212592491456293,
+  "min_ms": 82.63790293131024,
+  "max_ms": 85.39959602057934,
+  "lag1_autocorr": 0.8383637815688167,
+  "ms_per_window": 83.85127678040881,
+  "ms_per_window_ci95": [
+    83.76471492152012,
+    83.9378386392975
+  ],
+  "windows_per_s": 11.925876842863318,
+  "windows_per_s_ci95": [
+    11.91357814557577,
+    11.93820095892296
+  ],
+  "p50_ms": 83.81748653482646,
+  "p50_ci95": [
+    83.80457607563585,
+    83.8292760308832
+  ],
+  "p90_ms": 84.42596747772768,
+  "p90_ci95": [
+    84.41271306946874,
+    84.44266195874661
+  ],
+  "p99_ms": 84.76734151481651,
+  "p99_ci95": [
+    84.7448130371049,
+    84.7936620702967
+  ]
+}

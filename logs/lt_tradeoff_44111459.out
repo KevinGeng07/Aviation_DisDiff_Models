@@ -1,0 +1,190 @@
+name, driver_version
+NVIDIA A40, 580.196.11
+=== 1/3 accuracy with std (progressive e20, all rounds)
+Device: cuda
+Resuming results/eval/stage_5_stepwise/stage5_std_e20.json: 10 model(s) already done
+
+=== finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_01 === already in results/eval/stage_5_stepwise/stage5_std_e20.json, skipping
+
+=== finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_02 === already in results/eval/stage_5_stepwise/stage5_std_e20.json, skipping
+
+=== finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04 === already in results/eval/stage_5_stepwise/stage5_std_e20.json, skipping
+
+=== finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_08 === already in results/eval/stage_5_stepwise/stage5_std_e20.json, skipping
+
+=== finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_16 === already in results/eval/stage_5_stepwise/stage5_std_e20.json, skipping
+
+=== finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_01 === already in results/eval/stage_5_stepwise/stage5_std_e20.json, skipping
+
+=== finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_02 === already in results/eval/stage_5_stepwise/stage5_std_e20.json, skipping
+
+=== finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04 === already in results/eval/stage_5_stepwise/stage5_std_e20.json, skipping
+
+=== finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_08 === already in results/eval/stage_5_stepwise/stage5_std_e20.json, skipping
+
+=== finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_16 === already in results/eval/stage_5_stepwise/stage5_std_e20.json, skipping
+
+Test set: 63,016 windows (15,023 turning >= 45°) | K=20 samples | 20 Euler steps (progressive: own) | metres
+model                                           minADE       minFDE       avgADE       avgFDE  minFDE_turn  avgFDE_turn   minADE_std    minADE_p1   minADE_p99   minFDE_std    minFDE_p1   minFDE_p99   avgADE_std   avgFDE_stdminFDE_turn_stdavgFDE_turn_std
+progressive_4_256_a0.5_e20_1step                 479.2        648.5       1153.3       2582.4       1454.0       5078.8        572.9        129.0       2858.2       1213.7         18.5       5879.6       1331.1       3166.4       1875.8       4225.5
+progressive_4_256_a0.5_e20_2step                 375.1        601.1       1076.3       2523.9       1368.8       5011.1        553.3         74.5       2645.4       1169.2         16.3       5623.0       1338.3       3170.5       1826.6       4229.4
+progressive_4_256_a0.5_e20_4step                 331.6        583.6       1041.1       2481.9       1345.7       4970.6        546.7         46.7       2565.7       1167.1         13.7       5601.3       1341.4       3179.7       1815.4       4245.3
+progressive_4_256_a0.5_e20_8step                 314.4        574.1       1026.0       2463.1       1330.8       4953.4        542.5         33.8       2557.2       1159.2         12.5       5558.6       1342.7       3183.9       1802.3       4240.8
+progressive_4_256_a0.5_e20_16step                306.8        565.7       1020.2       2458.8       1310.2       4957.9        543.4         27.6       2556.2       1162.7         11.4       5491.2       1355.4       3219.6       1827.7       4266.2
+progressive_gru3_1L_256_a0.5_e20_1step           485.6        634.1       1148.5       2557.7       1413.4       5002.0        561.3        130.8       2794.2       1179.9         19.8       5646.9       1311.3       3125.0       1848.0       4216.4
+progressive_gru3_1L_256_a0.5_e20_2step           374.2        588.4       1059.1       2475.7       1352.4       4946.5        549.0         75.3       2675.2       1170.8         14.9       5629.3       1325.0       3149.6       1858.6       4259.0
+progressive_gru3_1L_256_a0.5_e20_4step           328.7        573.6       1020.7       2433.4       1332.2       4916.2        548.4         45.7       2639.0       1173.7         13.3       5617.9       1330.7       3164.8       1864.7       4272.2
+progressive_gru3_1L_256_a0.5_e20_8step           313.7        568.1       1006.9       2416.9       1326.7       4905.7        549.3         33.7       2630.2       1180.2         11.7       5632.2       1334.8       3175.2       1870.1       4280.5
+progressive_gru3_1L_256_a0.5_e20_16step          306.7        563.1        999.7       2408.1       1319.9       4898.3        547.8         28.0       2613.7       1174.3         11.5       5601.6       1336.0       3176.2       1859.0       4278.0
+
+Saved results to results/eval/stage_5_stepwise/stage5_std_e20.json
+=== 2/3 latency, batch 1 × K 20, reduce-overhead, fp32, 10000 calls per point
+Device: NVIDIA A40 | settings {'n_calls': 10000, 'n_warmup': 50, 'batch_size': 1, 'synthetic': False, 'random_weights': False, 'ckpt': 'best.pt', 'n_blocks': 50, 'n_samples': 20, 'amp': False, 'compile_mode': 'reduce-overhead', 'strict_fp32': True}
+
+=== swi_dit_4_256 | 1 steps | finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_01 ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_01/best.pt (epoch 19)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  10,000/10,000 calls | running mean 2.10 ms
+  reduce-overhead (graph breaks 0, cudagraph skips 0) | mean 2.099 ms [2.096, 2.103] | p50 2.099 | p99 2.182 | lag-1 r 0.41
+
+=== swi_dit_4_256 | 2 steps | finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_02 ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_02/best.pt (epoch 18)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  10,000/10,000 calls | running mean 3.70 ms
+  reduce-overhead (graph breaks 0, cudagraph skips 0) | mean 3.703 ms [3.700, 3.706] | p50 3.703 | p99 3.782 | lag-1 r 0.38
+
+=== swi_dit_4_256 | 4 steps | finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04 ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_04/best.pt (epoch 18)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  8,471/10,000 calls | running mean 6.97 ms
+  10,000/10,000 calls | running mean 6.98 ms
+  reduce-overhead (graph breaks 0, cudagraph skips 0) | mean 6.977 ms [6.973, 6.980] | p50 6.971 | p99 7.056 | lag-1 r 0.38
+
+=== swi_dit_4_256 | 8 steps | finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_08 ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_08/best.pt (epoch 19)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  4,406/10,000 calls | running mean 13.52 ms
+  8,799/10,000 calls | running mean 13.53 ms
+  10,000/10,000 calls | running mean 13.53 ms
+  reduce-overhead (graph breaks 0, cudagraph skips 0) | mean 13.531 ms [13.526, 13.536] | p50 13.531 | p99 13.661 | lag-1 r 0.46
+
+=== swi_dit_4_256 | 16 steps | finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_16 ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_4_256_a0.5_e20/model/steps_16/best.pt (epoch 19)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  2,241/10,000 calls | running mean 26.68 ms
+  4,479/10,000 calls | running mean 26.69 ms
+  6,715/10,000 calls | running mean 26.70 ms
+  8,953/10,000 calls | running mean 26.69 ms
+  10,000/10,000 calls | running mean 26.69 ms
+  reduce-overhead (graph breaks 0, cudagraph skips 0) | mean 26.693 ms [26.686, 26.699] | p50 26.680 | p99 26.928 | lag-1 r 0.58
+
+=== swi_dit_4_256 | 20 steps | finished_ckpt/alpha/distill_4_256_a0.5 ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/alpha/distill_4_256_a0.5/model/best.pt (epoch 99)
+Model: swi_dit {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 4, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  1,799/10,000 calls | running mean 33.25 ms
+  3,599/10,000 calls | running mean 33.25 ms
+  5,398/10,000 calls | running mean 33.25 ms
+  7,196/10,000 calls | running mean 33.25 ms
+  8,992/10,000 calls | running mean 33.26 ms
+  10,000/10,000 calls | running mean 33.26 ms
+  reduce-overhead (graph breaks 0, cudagraph skips 0) | mean 33.258 ms [33.253, 33.263] | p50 33.242 | p99 33.600 | lag-1 r 0.44
+
+=== gru3_1L_256 | 1 steps | finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_01 ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_01/best.pt (epoch 17)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  10,000/10,000 calls | running mean 3.46 ms
+  reduce-overhead (graph breaks 0, cudagraph skips 0) | mean 3.462 ms [3.459, 3.465] | p50 3.463 | p99 3.546 | lag-1 r 0.43
+
+=== gru3_1L_256 | 2 steps | finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_02 ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_02/best.pt (epoch 15)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  9,117/10,000 calls | running mean 6.42 ms
+  10,000/10,000 calls | running mean 6.41 ms
+  reduce-overhead (graph breaks 0, cudagraph skips 0) | mean 6.415 ms [6.411, 6.419] | p50 6.413 | p99 6.497 | lag-1 r 0.14
+
+=== gru3_1L_256 | 4 steps | finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04 ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_04/best.pt (epoch 18)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  4,852/10,000 calls | running mean 12.26 ms
+  9,710/10,000 calls | running mean 12.25 ms
+  10,000/10,000 calls | running mean 12.25 ms
+  reduce-overhead (graph breaks 0, cudagraph skips 0) | mean 12.252 ms [12.248, 12.256] | p50 12.240 | p99 12.397 | lag-1 r 0.42
+
+=== gru3_1L_256 | 8 steps | finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_08 ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_08/best.pt (epoch 13)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  2,493/10,000 calls | running mean 23.96 ms
+  4,988/10,000 calls | running mean 23.95 ms
+  7,446/10,000 calls | running mean 23.95 ms
+  9,932/10,000 calls | running mean 23.97 ms
+  10,000/10,000 calls | running mean 23.97 ms
+  reduce-overhead (graph breaks 0, cudagraph skips 0) | mean 23.968 ms [23.959, 23.977] | p50 23.940 | p99 24.335 | lag-1 r 0.33
+
+=== gru3_1L_256 | 16 steps | finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_16 ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_16/best.pt (epoch 12)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  1,261/10,000 calls | running mean 47.47 ms
+  2,523/10,000 calls | running mean 47.45 ms
+  3,785/10,000 calls | running mean 47.45 ms
+  5,046/10,000 calls | running mean 47.46 ms
+  6,308/10,000 calls | running mean 47.46 ms
+  7,569/10,000 calls | running mean 47.46 ms
+  8,830/10,000 calls | running mean 47.46 ms
+  10,000/10,000 calls | running mean 47.45 ms
+  reduce-overhead (graph breaks 0, cudagraph skips 0) | mean 47.454 ms [47.446, 47.462] | p50 47.407 | p99 47.825 | lag-1 r 0.67
+
+=== gru3_1L_256 | 20 steps | finished_ckpt/3_gru/gru3_1L_256_a0.5 ===
+Checkpoint: /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/finished_ckpt/3_gru/gru3_1L_256_a0.5/model/best.pt (epoch 99)
+Model: gru_swi_dit_3 {'obs_len': 43, 'fut_len': 43, 'in_dim': 6, 'd_model': 256, 'n_heads': 8, 'n_layers': 1, 'dropout': 0.1, 'ff_expansion': 3} | 5,016,838 params
+  1,013/10,000 calls | running mean 59.14 ms
+  2,025/10,000 calls | running mean 59.16 ms
+  3,037/10,000 calls | running mean 59.17 ms
+  4,049/10,000 calls | running mean 59.17 ms
+  5,061/10,000 calls | running mean 59.18 ms
+  6,073/10,000 calls | running mean 59.17 ms
+  7,086/10,000 calls | running mean 59.17 ms
+  8,099/10,000 calls | running mean 59.17 ms
+  9,111/10,000 calls | running mean 59.17 ms
+  10,000/10,000 calls | running mean 59.17 ms
+  reduce-overhead (graph breaks 0, cudagraph skips 0) | mean 59.166 ms [59.156, 59.177] | p50 59.114 | p99 59.560 | lag-1 r 0.55
+=== 3/3 table + plot
+# Accuracy vs latency across step counts (batch 1, K = 20, reduce-overhead, fp32)
+
+Latency hardware: NVIDIA A40. Accuracy: test split, K = 20, metres, mean ± std over windows. Latency: ms per call of 1 windows × 20 futures in fp32, mean [95% CI] (accuracy: fp32).
+
+| model | steps | minADE | minFDE | avgADE | avgFDE | ms/call [95% CI] | p50 | p99 | ms/window |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SWI_DiT 4_256 | 1 | 479.2 ± 572.9 | 648.5 ± 1213.7 | 1153.3 ± 1331.1 | 2582.4 ± 3166.4 | 2.10 [2.10, 2.10] | 2.10 | 2.18 | 2.099 |
+| SWI_DiT 4_256 | 2 | 375.1 ± 553.3 | 601.1 ± 1169.2 | 1076.3 ± 1338.3 | 2523.9 ± 3170.5 | 3.70 [3.70, 3.71] | 3.70 | 3.78 | 3.703 |
+| SWI_DiT 4_256 | 4 | 331.6 ± 546.7 | 583.6 ± 1167.1 | 1041.1 ± 1341.4 | 2481.9 ± 3179.7 | 6.98 [6.97, 6.98] | 6.97 | 7.06 | 6.977 |
+| SWI_DiT 4_256 | 8 | 314.4 ± 542.5 | 574.1 ± 1159.2 | 1026.0 ± 1342.7 | 2463.1 ± 3183.9 | 13.53 [13.53, 13.54] | 13.53 | 13.66 | 13.531 |
+| SWI_DiT 4_256 | 16 | 306.8 ± 543.4 | 565.7 ± 1162.7 | 1020.2 ± 1355.4 | 2458.8 ± 3219.6 | 26.69 [26.69, 26.70] | 26.68 | 26.93 | 26.693 |
+| SWI_DiT 4_256 | 20 | 300.4 ± 536.9 | 563.5 ± 1147.4 | 1012.8 ± 1349.9 | 2460.0 ± 3210.3 | 33.26 [33.25, 33.26] | 33.24 | 33.60 | 33.258 |
+| GRU3 1L_256 | 1 | 485.6 ± 561.3 | 634.1 ± 1179.9 | 1148.5 ± 1311.3 | 2557.7 ± 3125.0 | 3.46 [3.46, 3.47] | 3.46 | 3.55 | 3.462 |
+| GRU3 1L_256 | 2 | 374.2 ± 549.0 | 588.4 ± 1170.8 | 1059.1 ± 1325.0 | 2475.7 ± 3149.6 | 6.41 [6.41, 6.42] | 6.41 | 6.50 | 6.415 |
+| GRU3 1L_256 | 4 | 328.7 ± 548.4 | 573.6 ± 1173.7 | 1020.7 ± 1330.7 | 2433.4 ± 3164.8 | 12.25 [12.25, 12.26] | 12.24 | 12.40 | 12.252 |
+| GRU3 1L_256 | 8 | 313.7 ± 549.3 | 568.1 ± 1180.2 | 1006.9 ± 1334.8 | 2416.9 ± 3175.2 | 23.97 [23.96, 23.98] | 23.94 | 24.34 | 23.968 |
+| GRU3 1L_256 | 16 | 306.7 ± 547.8 | 563.1 ± 1174.3 | 999.7 ± 1336.0 | 2408.1 ± 3176.2 | 47.45 [47.45, 47.46] | 47.41 | 47.83 | 47.454 |
+| GRU3 1L_256 | 20 | 301.6 ± 546.8 | 561.5 ± 1168.3 | 986.0 ± 1332.0 | 2389.9 ± 3169.2 | 59.17 [59.16, 59.18] | 59.11 | 59.56 | 59.166 |
+
+→ /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/latency_evals/results/tradeoff/steps_b1_k20_ro.md, steps_b1_k20_ro.json, steps_tradeoff_b1_k20_ro.png
+# Accuracy vs latency across step counts (batch 1, K = 20, reduce-overhead, fp32)
+
+Latency hardware: NVIDIA A40. Accuracy: test split, K = 20, metres, mean ± std over windows. Latency: ms per call of 1 windows × 20 futures in fp32, mean [95% CI] (accuracy: fp32).
+
+| model | steps | minADE | minFDE | avgADE | avgFDE | ms/call [95% CI] | p50 | p99 | ms/window |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SWI_DiT 4_256 | 1 | 479.2 ± 572.9 | 648.5 ± 1213.7 | 1153.3 ± 1331.1 | 2582.4 ± 3166.4 | 2.10 [2.10, 2.10] | 2.10 | 2.18 | 2.099 |
+| SWI_DiT 4_256 | 2 | 375.1 ± 553.3 | 601.1 ± 1169.2 | 1076.3 ± 1338.3 | 2523.9 ± 3170.5 | 3.70 [3.70, 3.71] | 3.70 | 3.78 | 3.703 |
+| SWI_DiT 4_256 | 4 | 331.6 ± 546.7 | 583.6 ± 1167.1 | 1041.1 ± 1341.4 | 2481.9 ± 3179.7 | 6.98 [6.97, 6.98] | 6.97 | 7.06 | 6.977 |
+| SWI_DiT 4_256 | 8 | 314.4 ± 542.5 | 574.1 ± 1159.2 | 1026.0 ± 1342.7 | 2463.1 ± 3183.9 | 13.53 [13.53, 13.54] | 13.53 | 13.66 | 13.531 |
+| SWI_DiT 4_256 | 16 | 306.8 ± 543.4 | 565.7 ± 1162.7 | 1020.2 ± 1355.4 | 2458.8 ± 3219.6 | 26.69 [26.69, 26.70] | 26.68 | 26.93 | 26.693 |
+| SWI_DiT 4_256 | 20 | 300.4 ± 536.9 | 563.5 ± 1147.4 | 1012.8 ± 1349.9 | 2460.0 ± 3210.3 | 33.26 [33.25, 33.26] | 33.24 | 33.60 | 33.258 |
+| GRU3 1L_256 | 1 | 485.6 ± 561.3 | 634.1 ± 1179.9 | 1148.5 ± 1311.3 | 2557.7 ± 3125.0 | 3.46 [3.46, 3.47] | 3.46 | 3.55 | 3.462 |
+| GRU3 1L_256 | 2 | 374.2 ± 549.0 | 588.4 ± 1170.8 | 1059.1 ± 1325.0 | 2475.7 ± 3149.6 | 6.41 [6.41, 6.42] | 6.41 | 6.50 | 6.415 |
+| GRU3 1L_256 | 4 | 328.7 ± 548.4 | 573.6 ± 1173.7 | 1020.7 ± 1330.7 | 2433.4 ± 3164.8 | 12.25 [12.25, 12.26] | 12.24 | 12.40 | 12.252 |
+| GRU3 1L_256 | 8 | 313.7 ± 549.3 | 568.1 ± 1180.2 | 1006.9 ± 1334.8 | 2416.9 ± 3175.2 | 23.97 [23.96, 23.98] | 23.94 | 24.34 | 23.968 |
+| GRU3 1L_256 | 16 | 306.7 ± 547.8 | 563.1 ± 1174.3 | 999.7 ± 1336.0 | 2408.1 ± 3176.2 | 47.45 [47.45, 47.46] | 47.41 | 47.83 | 47.454 |
+| GRU3 1L_256 | 20 | 301.6 ± 546.8 | 561.5 ± 1168.3 | 986.0 ± 1332.0 | 2389.9 ± 3169.2 | 59.17 [59.16, 59.18] | 59.11 | 59.56 | 59.166 |
+
+→ /global/scratch/users/kevingeng/aviation-bayen/Aviation_DisDiff_Models/latency_evals/results/tradeoff/steps_b1_k20_ro.md, steps_b1_k20_ro.json, steps_tradeoff_minFDE_b1_k20_ro.png

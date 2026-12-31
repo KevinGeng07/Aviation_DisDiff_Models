@@ -1,0 +1,73 @@
+{
+  "model": "gru3_1L_256",
+  "info": {
+    "compile_mode": "reduce-overhead",
+    "precision": "fp32",
+    "rewrite_max_abs": 5.0067901611328125e-06,
+    "graph_breaks": 0,
+    "cudagraph_skips": 0
+  },
+  "steps": 1,
+  "folder": "finished_ckpt/5_stepwise_distillation/progressive_gru3_1L_256_a0.5_e20/model/steps_01",
+  "batch_size": 1,
+  "n_samples": 20,
+  "params": 5016838,
+  "settings": {
+    "n_calls": 10000,
+    "n_warmup": 50,
+    "batch_size": 1,
+    "synthetic": false,
+    "random_weights": false,
+    "ckpt": "best.pt",
+    "n_blocks": 50,
+    "n_samples": 20,
+    "amp": false,
+    "compile_mode": "reduce-overhead",
+    "strict_fp32": true
+  },
+  "hardware": {
+    "host": "n0281.savio3",
+    "cpu": "Intel(R) Xeon(R) Gold 6338 CPU @ 2.00GHz",
+    "torch": "2.14.1+cu130",
+    "slurm_job": "44111459",
+    "gpu": "NVIDIA A40",
+    "cuda": "13.0"
+  },
+  "wall_s_last_link": 78.0,
+  "calls": 10000,
+  "mean_ms": 3.462239551637322,
+  "mean_ci95": [
+    3.4592272174010974,
+    3.4652518858735464
+  ],
+  "iid_ci95_halfwidth": 0.0006944577856673804,
+  "std_ms": 0.035431519676907164,
+  "min_ms": 3.4040999598801136,
+  "max_ms": 4.844218026846647,
+  "lag1_autocorr": 0.429180192391499,
+  "ms_per_window": 3.462239551637322,
+  "ms_per_window_ci95": [
+    3.4592272174010974,
+    3.4652518858735464
+  ],
+  "windows_per_s": 288.8303900078467,
+  "windows_per_s_ci95": [
+    288.57931051898487,
+    289.08190678243324
+  ],
+  "p50_ms": 3.4626286942511797,
+  "p50_ci95": [
+    3.4621120430529118,
+    3.463110188022256
+  ],
+  "p90_ms": 3.49361055996269,
+  "p90_ci95": [
+    3.492614021524787,
+    3.4950519911944866
+  ],
+  "p99_ms": 3.546085562556982,
+  "p99_ci95": [
+    3.5401610657572746,
+    3.552332054823637
+  ]
+}
